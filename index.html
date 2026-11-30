@@ -1,891 +1,242 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>সাহিত্য বাতায়ন | অনলাইন সংবাদপত্র</title>
-<meta name="description" content="সাহিত্য বাতায়ন — সাহিত্য, সংবাদ ও মননের দর্পণ।">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>সাহিত্য বাতায়ন | অনলাইন সংবাদপত্র</title>
+<meta name="description" content="সাহিত্য বাতায়ন — সাহিত্যের আলোয়, সমাজের পথে...">
+<meta property="og:type" content="website"><meta property="og:site_name" content="সাহিত্য বাতায়ন">
+<meta property="og:title" content="সাহিত্য বাতায়ন | অনলাইন সংবাদপত্র"><meta property="og:description" content="সাহিত্যের আলোয়, সমাজের পথে...">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQCKGVL5H3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MQCKGVL5H3');</script>
+<script type="application/ld+json" id="ldJson">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"সাহিত্য বাতায়ন","email":"sahityabatayan@gmail.com"}</script>
 <style>
-:root{
-  --red:#941f2b;
-  --red-dark:#741721;
-  --navy:#172b46;
-  --gold:#b99651;
-  --ink:#20242a;
-  --muted:#73777d;
-  --line:#e6e2dc;
-  --paper:#fff;
-  --soft:#f7f5f1;
-  --max:1200px;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Noto Sans Bengali",sans-serif;
-  line-height:1.7;
-}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-.container{width:min(var(--max),calc(100% - 32px));margin:auto}
-
-/* Top information bar */
-.topbar{background:var(--navy);color:#fff;font-size:12px}
-.topbar .container{
-  min-height:36px;display:flex;justify-content:space-between;
-  align-items:center;gap:12px
-}
-.top-links{display:flex;gap:17px;flex-wrap:wrap}
-.top-links a:hover{color:#e8c77f}
-
-/* Masthead */
-.masthead{border-bottom:1px solid var(--line)}
-.masthead-inner{
-  min-height:128px;display:grid;
-  grid-template-columns:1fr auto 1fr;align-items:center;gap:15px;
-  padding:16px 0
-}
-.mast-left,.mast-right{display:flex;align-items:center;gap:12px}
-.mast-right{justify-content:flex-end}
-.date-box{font-size:12px;color:var(--muted)}
-.brand{text-align:center;line-height:1.2}
-.brand-name{
-  font-family:"Noto Serif Bengali",serif;
-  font-size:clamp(35px,5vw,56px);
-  font-weight:800;letter-spacing:-2px;
-  color:var(--red);white-space:nowrap;
-  text-shadow:0 1px 0 rgba(0,0,0,.04)
-}
-.brand-tag{
-  color:var(--navy);font-size:11px;
-  letter-spacing:2px;margin-top:8px;font-weight:700
-}
-.brand-rule{
-  width:78px;height:3px;background:var(--gold);
-  margin:9px auto 0
-}
-.tool-btn{
-  border:1px solid var(--line);background:white;
-  color:var(--navy);padding:8px 12px;cursor:pointer;
-  font-size:13px;border-radius:3px
-}
-.tool-btn:hover{background:var(--soft);border-color:var(--gold)}
-.search-box{display:none;padding:12px 0;border-top:1px solid var(--line)}
-.search-box.open{display:block}
-.search-box input{
-  width:100%;padding:12px;border:1px solid var(--line);
-  outline:none;border-radius:3px
-}
-
-/* Navigation */
-.nav-wrap{
-  background:#fff;border-bottom:3px solid var(--red);
-  position:sticky;top:0;z-index:50
-}
-.nav-inner{display:flex;align-items:center;gap:10px}
-.menu-toggle{
-  display:none;border:0;background:none;font-size:23px;
-  color:var(--navy);padding:8px;cursor:pointer
-}
-.nav{
-  display:flex;align-items:center;gap:0;
-  overflow-x:auto;scrollbar-width:none;flex:1
-}
-.nav::-webkit-scrollbar{display:none}
-.nav a{
-  white-space:nowrap;padding:12px 13px;
-  font-size:14px;font-weight:700;color:#292d33;
-  border-bottom:3px solid transparent;margin-bottom:-3px
-}
-.nav a:hover,.nav a.active{
-  color:var(--red);border-color:var(--red)
-}
-
-/* সাহিত্য বাতায়ন পরিবার dropdown */
-.family-menu{position:relative;flex:0 0 auto}
-.family-menu>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:10px 14px;font-size:22px;line-height:1;color:var(--navy);border:1px solid var(--line);border-radius:50%;margin:4px 0;letter-spacing:1px}
-.family-menu>summary::-webkit-details-marker{display:none}
-.family-menu>summary::marker{content:""}
-.family-menu>summary:hover{background:var(--soft)}
-.family-menu[open]>summary,.family-menu>summary:hover{color:var(--red);border-color:var(--red)}
-.family-dropdown{position:absolute;right:0;top:100%;min-width:240px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.14);padding:7px;z-index:80;display:flex;flex-direction:column}
-.family-dropdown a,.family-dropdown button,.family-dropdown span{display:block;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer}
-.family-dropdown a:hover,.family-dropdown button:hover{background:var(--soft);color:var(--red)}
-.family-dropdown .family-future{color:var(--muted);cursor:default;border-bottom:0}
-@media(max-width:600px){
-  .family-menu{width:100%}
-  .family-menu>summary{padding:10px;border-bottom:1px solid var(--line);margin:0}
-  .family-dropdown{position:static;box-shadow:none;border:0;border-left:3px solid var(--gold);margin:0 8px 8px}
-  .family-dropdown a,.family-dropdown button,.family-dropdown span{white-space:normal}
-}
-/* সাহিত্যভিত্তিক নেভিগেশন dropdown */
-.nav-dropdown{position:relative;flex:0 0 auto}
-.nav-dropdown>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:12px 13px;font-size:14px;font-weight:700;color:#292d33;border-bottom:3px solid transparent;margin-bottom:-3px}
-.nav-dropdown>summary::-webkit-details-marker{display:none}
-.nav-dropdown[open]>summary,.nav-dropdown>summary:hover{color:var(--red);border-color:var(--red)}
-.nav-dropdown-panel{position:absolute;left:0;top:100%;min-width:205px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.14);padding:7px;z-index:80;display:flex;flex-direction:column}
-.nav-dropdown-panel a{display:block;padding:9px 11px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}
-.nav-dropdown-panel a:last-child{border-bottom:0}
-.nav-dropdown-panel a:hover{background:var(--soft);color:var(--red)}
-@media(max-width:600px){
- .nav-dropdown{width:100%}
- .nav-dropdown>summary{padding:10px;border-bottom:1px solid var(--line);margin:0}
- .nav-dropdown-panel{position:static;box-shadow:none;border:0;border-left:3px solid var(--gold);margin:0 8px 8px}
- .nav-dropdown-panel a{white-space:normal}
-}
-
-/* Compact top navigation + expandable three-line category directory */
-.nav-wrap{border-bottom:3px solid var(--red)}
-.nav-inner{min-height:54px;display:flex;align-items:center;gap:14px}
-.menu-toggle{display:block;border:0;background:#fff;color:var(--navy);font-size:16px;font-weight:800;padding:10px 13px;cursor:pointer;border-radius:4px}
-.menu-toggle:hover{background:var(--soft);color:var(--red)}
-.nav-quick{display:flex;align-items:center;gap:22px;flex:1;overflow:auto;white-space:nowrap}
-.nav-quick a{font-size:14px;font-weight:700;padding:10px 0}
-.nav-quick a:hover,.nav-quick a.active{color:var(--red)}
-.category-mega{background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px rgba(20,30,45,.12);padding:16px;margin-top:0;margin-bottom:14px}
-.category-mega[hidden]{display:none!important}
-.mega-heading{display:flex;justify-content:space-between;align-items:center;color:var(--navy);border-bottom:2px solid var(--red);padding:0 0 10px;margin-bottom:12px}
-.mega-heading button{border:0;background:var(--soft);font-size:24px;width:34px;height:34px;cursor:pointer;color:var(--red)}
-.mega-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.mega-group{border-bottom:1px solid var(--line);padding:7px 0}
-.mega-group>summary{cursor:pointer;font-weight:800;color:var(--navy);padding:7px 5px;list-style:none}
-.mega-group>summary:before{content:"＋";display:inline-block;width:24px;color:var(--red)}
-.mega-group[open]>summary:before{content:"−"}
-.mega-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;padding:5px 8px 10px 28px}
-.mega-links a{font-size:13px;color:#505762;padding:4px 0}
-.mega-links a:hover{color:var(--red);text-decoration:underline}
-.family-menu{position:relative;margin-left:auto;flex:0 0 auto}
-.family-trigger{min-height:40px;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--navy);padding:7px 11px;font:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer}
-.family-trigger-dots{font-size:25px;line-height:16px;font-weight:400}
-@media(max-width:650px){.family-trigger{max-width:100%;padding:8px 10px}.family-trigger-label{font-size:12px}}
-.family-trigger:hover,.family-trigger[aria-expanded=true]{border-color:var(--red);color:var(--red)}
-.family-dropdown{position:absolute;right:0;top:calc(100% + 8px);width:230px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 25px rgba(0,0,0,.16);z-index:100;padding:7px;display:flex;flex-direction:column}
-.family-dropdown[hidden]{display:none!important}
-.family-dropdown a,.family-dropdown button{border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;padding:10px 11px;font:inherit;font-size:13px;color:var(--navy);cursor:pointer}
-.family-dropdown a:hover,.family-dropdown button:hover{background:var(--soft);color:var(--red)}
-.family-divider{height:1px;background:var(--gold);margin:5px 0}
-.privileged-link[hidden]{display:none!important}
-@media(max-width:650px){
- .nav-inner{flex-wrap:wrap;gap:7px;padding:5px 0}
- .menu-toggle{order:1}
- .nav-quick{order:2;gap:14px;flex:1;min-width:0}
- .family-menu{order:3;margin-left:auto}
- .category-mega{padding:12px}
- .mega-grid{grid-template-columns:1fr;gap:4px}
- .mega-links{grid-template-columns:1fr 1fr}
- .family-dropdown{position:absolute;right:0;top:calc(100% + 5px)}
-}
-
-/* Breaking */
-.breaking{margin:16px auto 0;border:1px solid #eadfda;
-  display:flex;align-items:center;overflow:hidden;min-height:43px}
-.breaking-label{
-  background:var(--red);color:#fff;padding:8px 15px;
-  font-weight:700;font-size:13px;white-space:nowrap
-}
-.breaking-text{
-  padding:6px 14px;font-size:13px;
-  white-space:nowrap;overflow:hidden;text-overflow:clip;flex:1;animation:tickerMove 24s linear infinite
-}
-.breaking:hover .breaking-text{animation-play-state:paused}
-@keyframes tickerMove{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
-
-/* Main layout */
-main{padding:22px 0 50px}
-.section-heading{
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:2px solid var(--red);margin:28px 0 17px
-}
-.section-heading h2{
-  font-size:21px;color:var(--navy);margin:0;
-  padding:0 0 8px;font-weight:800
-}
-.section-heading a{font-size:12px;color:var(--red);font-weight:700}
-
-/* সাহিত্য বাতায়ন সাহিত্য-বিভাগ হাব */
-.literary-hub{border:1px solid var(--line);border-radius:18px;padding:18px;margin:8px 0 28px;background:#fff}
-.hub-brand{background:linear-gradient(135deg,#172b46,#314b67);color:#fff;text-align:center;border-radius:13px;padding:17px 12px;margin-bottom:16px}
-.hub-brand h1{font-family:"Noto Serif Bengali",serif;font-size:clamp(29px,4vw,43px);line-height:1.35;margin:0;font-weight:800}
-.hub-brand p{color:#e8e4dc;margin:4px 0 0;font-size:15px}
-.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.hub-card{display:block;background:#f2f2f2;border-radius:13px;padding:16px 17px;min-height:116px;transition:transform .2s,background .2s}
-.hub-card:hover{background:#eee9e3;transform:translateY(-2px)}
-.hub-card h2{font-family:"Noto Serif Bengali",serif;color:#17191d;font-size:clamp(18px,2vw,24px);margin:0 0 8px;font-weight:800}
-.hub-card p{font-size:14px;line-height:1.65;color:#737373;margin:0}
-.hub-card-wide{grid-column:1/-1;background:#fff;border:1px solid var(--line);min-height:auto}
-@media(max-width:600px){.literary-hub{padding:12px;border-radius:15px;margin-top:4px}.hub-grid{gap:9px}.hub-card{padding:13px 12px;min-height:108px}.hub-card h2{font-size:18px}.hub-card p{font-size:12px}.hub-card-wide{min-height:auto}}
-/* Featured news */
-.featured{
-  display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);
-  gap:22px
-}
-.lead{cursor:pointer}
-.lead-image,.news-image{
-  background:#e9e5df;overflow:hidden;position:relative
-}
-.lead-image{aspect-ratio:16/9}
-.lead-image img,.news-image img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .35s
-}
-.lead:hover img,.news-card:hover img{transform:scale(1.035)}
-.image-placeholder{
-  height:100%;display:flex;align-items:center;justify-content:center;
-  color:#8d8982;font-size:13px
-}
-.category{
-  display:inline-block;color:var(--red);
-  font-size:12px;font-weight:800;margin:10px 0 3px
-}
-.lead h1{
-  font-family:"Noto Serif Bengali",serif;
-  font-size:clamp(25px,3.1vw,38px);
-  line-height:1.45;margin:4px 0 8px;font-weight:800
-}
-.summary{font-size:14px;color:#62666b;margin:0 0 8px}
-.meta{font-size:11px;color:#929292}
-.side-news{display:flex;flex-direction:column}
-.side-card{
-  display:grid;grid-template-columns:112px 1fr;
-  gap:12px;padding:0 0 13px;margin-bottom:13px;
-  border-bottom:1px solid var(--line);cursor:pointer
-}
-.side-card:last-child{border:0}
-.side-card .news-image{aspect-ratio:4/3}
-.side-card h3{font-size:15px;line-height:1.55;margin:2px 0 6px}
-.side-card:hover h3,.news-card:hover h3{color:var(--red)}
-
-/* News grid */
-.news-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px
-}
-.news-card{cursor:pointer;min-width:0}
-.news-card .news-image{aspect-ratio:16/9}
-.news-card h3{
-  font-family:"Noto Serif Bengali",serif;
-  font-size:18px;line-height:1.55;margin:4px 0 7px
-}
-.news-card p{font-size:13px;color:var(--muted);margin:0 0 7px}
-
-/* Category blocks */
-.category-section{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:22px
-}
-.category-block{border-top:3px solid var(--navy);padding-top:10px}
-.category-block h2{font-size:20px;color:var(--red);margin:0 0 12px}
-.category-story{
-  padding:11px 0;border-bottom:1px solid var(--line);
-  font-weight:700;font-size:15px;line-height:1.6
-}
-.category-story:first-of-type{font-size:18px}
-.category-story small{
-  display:block;color:var(--muted);font-weight:400;font-size:11px
-}
-
-/* Quote / literary feature */
-.literary-banner{
-  background:var(--navy);color:#fff;padding:28px;
-  display:grid;grid-template-columns:1.4fr 1fr;gap:20px;
-  align-items:center;margin:35px 0
-}
-.literary-banner h2{
-  font-family:"Noto Serif Bengali",serif;
-  font-size:25px;margin:0 0 8px
-}
-.literary-banner p{color:#e1e5eb;font-size:14px;margin:0}
-.literary-banner a{
-  justify-self:end;background:var(--gold);color:#172b46;
-  padding:10px 17px;font-size:13px;font-weight:800
-}
-
-/* Footer */
-footer{background:#14253c;color:#e8edf4;padding:35px 0 20px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
-.footer-brand{font-family:"Noto Serif Bengali",serif;
-  font-size:30px;font-weight:800;color:#fff}
-footer h3{font-size:15px;color:#e4c37c}
-footer p,footer a{font-size:13px;color:#c4cbd4}
-.footer-links{display:grid;gap:7px}
-.copyright{
-  border-top:1px solid #34445a;margin-top:25px;
-  padding-top:15px;text-align:center;font-size:11px;color:#aeb8c5
-}
-
-/* Responsive */
-@media(max-width:850px){
-  .masthead-inner{grid-template-columns:1fr auto;min-height:100px}
-  .brand{grid-column:1/-1;grid-row:1}
-  .mast-left{grid-column:1;grid-row:2}
-  .mast-right{grid-column:2;grid-row:2}
-  .brand-name{font-size:39px}
-  .featured{grid-template-columns:1fr}
-  .side-news{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .side-card{grid-template-columns:95px 1fr}
-}
-@media(max-width:600px){
-  .container{width:calc(100% - 22px)}
-  .topbar .container{justify-content:center}
-  .top-links{display:none}
-  .masthead-inner{padding:12px 0;min-height:auto}
-  .brand-name{font-size:34px;letter-spacing:-1px}
-  .brand-tag{font-size:9px}
-  .date-box{font-size:10px}
-  .tool-btn{font-size:11px;padding:6px 8px}
-  .menu-toggle{display:block}
-  .nav-inner{align-items:flex-start}
-  .nav{display:none;flex-direction:column;align-items:stretch}
-  .nav.open{display:flex}
-  .nav a{padding:10px;border-bottom:1px solid var(--line)}
-  .nav-inner{flex-wrap:wrap}
-  .menu-toggle{width:100%;text-align:left}
-  .breaking{margin-top:10px}
-  .breaking-label{padding:7px 9px;font-size:11px}
-  .breaking-text{font-size:11px}
-  main{padding-top:12px}
-  .lead h1{font-size:25px}
-  .side-news{grid-template-columns:1fr}
-  .side-card{grid-template-columns:105px 1fr}
-  .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-  .news-card h3{font-size:15px}
-  .news-card p{display:none}
-  .category-section{grid-template-columns:1fr;gap:25px}
-  .literary-banner{grid-template-columns:1fr;padding:20px}
-  .literary-banner a{justify-self:start}
-  .footer-grid{grid-template-columns:1fr;gap:15px}
-}
-
-.system-status{margin:14px 0;padding:9px 12px;border:1px solid var(--line);background:var(--soft);font-size:12px;color:var(--muted)}
-.system-status.error{color:#9b2525;background:#fff0f0;border-color:#efcaca}
-.system-status.ok{color:#17643a;background:#eef8f0;border-color:#cce7d1}
-.image-placeholder{min-height:100px;background:#eee9e2}
-.news-card,.side-card,.lead,.category-story{cursor:pointer}
-.news-card:hover h3,.side-card:hover h3,.category-story:hover{color:var(--red)}
-.news-card:focus-visible,.side-card:focus-visible,.category-story:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.category-list .category-story{cursor:pointer}
-.empty-state{padding:22px 12px;color:var(--muted);font-size:13px;border:1px dashed var(--line);text-align:center}
-.all-section{margin-top:32px}
-.article-view{max-width:920px;margin:0 auto 36px;padding:clamp(16px,3vw,34px);background:#fff;border:1px solid var(--line);box-shadow:0 2px 12px rgba(20,30,45,.05)}
-.article-view .tool-btn{margin-bottom:16px}
-.article-view article{max-width:790px;margin:0 auto}
-.article-view h1{font-family:"Noto Serif Bengali",serif;font-size:clamp(28px,4.3vw,44px);line-height:1.45;color:#172b46;margin:12px 0 10px;font-weight:800}
-.article-view .category{display:inline-block;background:#941f2b;color:#fff;padding:3px 10px;font-size:12px}
-.article-view .article-cover{display:block;width:100%;max-height:560px;object-fit:contain;background:#f4f1ec;margin:20px auto}
-.article-view .article-body{font-family:"Noto Serif Bengali",serif;font-size:clamp(17px,1.45vw,20px);line-height:2.05;color:#24272c}
-.article-view .article-cover{width:100%;max-height:480px;object-fit:cover;margin:12px 0}
-.article-body{font-family:"Noto Serif Bengali",serif;font-size:18px;line-height:2.05;white-space:normal;overflow-wrap:anywhere}
-.article-body p{margin:0 0 1em}
-.article-meta{color:var(--muted);font-size:12px;margin:8px 0 20px}
-.preview-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.preview-tools button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 10px;border-radius:4px;cursor:pointer;font-size:12px}
-.preview-panel{display:none;background:#fffaf0;border:1px solid #e6d6b4;padding:12px;margin:10px 0}
-.preview-panel.open{display:block}
-.preview-panel input{padding:9px;border:1px solid var(--line);margin:4px;max-width:230px}
-.preview-panel button{padding:9px 12px;background:var(--navy);color:white;border:0;cursor:pointer}
-.preview-label{display:inline-block;background:#8a5a00;color:#fff;padding:3px 8px;font-size:11px;border-radius:3px;margin-left:8px}
-[hidden]{display:none!important}
-@media(max-width:600px){.article-view{padding:13px}.article-body{font-size:16px}}
-
-.admin-access{margin-top:14px;font-size:12px}.admin-access a{color:inherit;text-decoration:underline}
-@media(prefers-reduced-motion:reduce){.breaking-text{animation:none;transform:none}}
-
-/* Digital e-paper archive */
-.epaper-section{margin:34px 0;padding:22px;background:linear-gradient(135deg,#fbfaf7,#fff);border:1px solid var(--line);border-top:4px solid var(--navy)}
-.epaper-kicker{font-size:12px;color:var(--gold);font-weight:800}.epaper-intro{color:var(--muted);font-size:14px;margin:0 0 12px}
-.epaper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:15px}
-.epaper-card{border:1px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 3px 12px rgba(20,30,45,.06);display:flex;flex-direction:column}
-.epaper-cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:#f0eee9}.epaper-cover-empty{aspect-ratio:3/4;display:grid;place-items:center;background:linear-gradient(145deg,#172b46,#941f2b);color:#f5d98f;font:800 25px 'Noto Serif Bengali',serif;text-align:center;padding:20px}
-.epaper-card-body{padding:13px;display:flex;flex-direction:column;gap:6px;flex:1}.epaper-card h3{font:700 18px 'Noto Serif Bengali',serif;color:var(--navy);margin:0}.epaper-card p{font-size:12px;color:var(--muted);margin:0}.epaper-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:9px}.epaper-actions button,.epaper-actions a{border:1px solid var(--navy);background:var(--navy);color:#fff;padding:7px 10px;font-size:12px;border-radius:3px;cursor:pointer}.epaper-actions .pdf{background:#fff;color:var(--navy)}
-.epaper-reader{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:#f3f5f8;overflow:hidden;box-shadow:0 8px 28px rgba(20,30,45,.08)}.epaper-reader-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}.epaper-reader-head strong{display:block;color:var(--navy)}.epaper-reader-head span{display:block;color:var(--muted);font-size:12px}.epaper-reader-actions{display:flex;gap:8px;flex-wrap:wrap}.epaper-reader iframe{display:block;width:100%;height:min(86vh,1120px);min-height:620px;border:0;background:#fff}.epaper-section .system-status{margin:0;padding:7px 0;font-size:12px}
-@media(max-width:600px){.epaper-section{padding:13px}.epaper-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.epaper-card h3{font-size:15px}.epaper-reader iframe{height:78vh;min-height:520px}}
-
+:root{--bg:#FBF8F3;--ink:#1A1A1A;--mut:#5F5A52;--line:#D9D2C5;--red:#C0392B;--navy:#1F3A5F;--gold:#D9A520;--card:#fff;--ph:#E6DFD2}
+:root[data-theme=dark]{--bg:#121417;--ink:#ECE8E1;--mut:#A8A296;--line:#33373D;--red:#E8786B;--navy:#2B4D7A;--card:#1A1D22;--ph:#23272D}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#ECE8E1;--mut:#A8A296;--line:#33373D;--red:#E8786B;--navy:#2B4D7A;--card:#1A1D22;--ph:#23272D}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Bengali',sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button{font:inherit;color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}.m{color:var(--mut);font-size:13px;margin:0}.sf{font-family:'Noto Serif Bengali',serif}[hidden]{display:none!important}
+.top{background:var(--navy);color:#fff;font-size:14px}.top .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;padding-top:9px;padding-bottom:9px}.top a,.top button{color:#fff;background:none;border:0;cursor:pointer;padding:0}.top a:hover,.top button:hover{color:var(--gold)}.top .r{display:flex;gap:16px;flex-wrap:wrap}
+.mast{text-align:center;padding:16px 0 10px}.brand{font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(38px,7vw,66px);color:var(--red);line-height:1.3;display:block}.tag{color:var(--mut);font-size:14px}.rule{height:3px;width:90px;background:var(--gold);margin:8px auto 0}
+.sbox{display:none;border-top:1px solid var(--line);padding:10px 0}.sbox.open{display:block}.sbox input{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.nav{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--card);position:sticky;top:0;z-index:20}.nav .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding-top:4px;padding-bottom:4px;font-weight:600;font-size:17px;position:relative}.nav a,.nav button{padding:9px 0;min-height:32px}
+.bt{display:inline-flex;gap:8px;align-items:center;background:var(--red);color:#fff!important;border:0;font-weight:700;padding:9px 16px!important;cursor:pointer}
+.fam{margin-left:auto;position:relative}.fam>button{border:1px solid var(--line);background:var(--bg);padding:6px 12px;font-size:14px;color:var(--navy);cursor:pointer}:root[data-theme=dark] .fam>button{color:var(--ink)}
+.dd{position:absolute;right:0;top:100%;width:250px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30}.dd a,.dd button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;font-size:14px;cursor:pointer}.dd p{margin:0;padding:8px 14px;background:var(--bg)}
+.mg{background:var(--card);border-bottom:3px solid var(--red);max-height:75vh;overflow:auto}.mg .grid{padding:18px 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 26px}.mg h5{margin:0 0 6px;font-size:16px;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:5px;cursor:pointer}.mg a{display:block;font-size:14px;padding:2px 0;cursor:pointer}
+.tk{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tk b{background:var(--red);color:#fff;padding:2px 12px;white-space:nowrap}.tk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sys{font-size:13px;color:var(--mut);padding:8px 0}.sys.error{color:var(--red)}
+.im{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--ph)}.imph{aspect-ratio:16/10;background:var(--ph);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:13px}
+.h{font-family:'Noto Serif Bengali',serif;margin:0 0 12px;font-size:23px;border-bottom:2px solid var(--red);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}.h a,.h button{font-size:14px;font-family:'Noto Sans Bengali',sans-serif;color:var(--mut);background:none;border:0;cursor:pointer}
+.cols{display:flex;flex-wrap:wrap;gap:28px;padding:24px 0}.cols>*{min-width:0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.c{cursor:pointer}.c h3{font-family:'Noto Serif Bengali',serif;font-size:19px;line-height:1.5;margin:6px 0 2px}.k{color:var(--red);font-size:13px;font-weight:700;margin:8px 0 0}.c p.ex{margin:2px 0;font-size:15px;color:var(--mut)}
+.row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.row .th{width:92px;flex:none}.row .th .im,.row .th .imph{aspect-ratio:1}.row h4{margin:0;font-family:'Noto Serif Bengali',serif;font-size:17px;line-height:1.5}
+.lead{cursor:pointer}.lead h1{font-family:'Noto Serif Bengali',serif;font-size:clamp(28px,4vw,40px);line-height:1.4;margin:6px 0 8px}.lead p.lx{font-size:18px;line-height:1.7;margin:0 0 6px}
+.ad{display:block;text-align:center;margin:18px 0}.ad img{max-width:100%;height:auto;display:inline-block}.ad small{display:block;color:var(--mut);font-size:11px}
+.bx{background:var(--card);border:1px solid var(--line);padding:16px}.nt{padding:10px 0;border-bottom:1px solid var(--line)}.nt:last-child{border:0}.nt b{display:block}
+.ep{background:var(--navy);color:#fff;padding:18px;margin-top:10px}.ep .h{border-color:var(--gold)}.ep .h a{color:#fff}.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.ec{background:rgba(255,255,255,.08);padding:10px}.ec img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--ph)}.ec .ph3{aspect-ratio:3/4;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:14px}.ec h3{font-size:15px;margin:8px 0 2px;font-family:'Noto Serif Bengali',serif}.ec p{margin:0 0 6px;font-size:12px;opacity:.85}
+.btn{display:inline-block;background:var(--red);color:#fff!important;padding:7px 14px;border:0;font-weight:600;cursor:pointer;font-size:14px}.btn.o{background:none;border:1px solid currentColor;color:inherit!important}
+.er{background:var(--card);border:1px solid var(--line);padding:14px;margin-top:16px}.er iframe{width:100%;height:80vh;border:1px solid var(--line);background:#fff}
+.art{max-width:760px;margin:0 auto;padding:24px 0}.art h1{font-family:'Noto Serif Bengali',serif;font-size:clamp(28px,5vw,42px);line-height:1.4;margin:8px 0}.art .body p{font-size:19px;line-height:1.95;margin:0 0 1.1em}.art .cover{margin:16px 0}
+.back{background:none;border:1px solid var(--line);padding:6px 14px;cursor:pointer;margin-top:18px}
+.empty{color:var(--mut);padding:14px 0}
+.ft{background:var(--navy);color:#fff;margin-top:36px;padding:26px 0;font-size:14px}.ft .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.ft b{color:var(--gold)}.ft a{display:block;padding:2px 0}.ft a:hover{color:var(--gold)}.cp{text-align:center;margin-top:18px;opacity:.85}
 </style>
 </head>
 <body>
+<div class="top"><div class="w"><span id="todayDate"></span><span class="r"><button type="button" id="searchBtn">⌕ অনুসন্ধান</button><a href="mailto:sahityabatayan@gmail.com">লেখা পাঠান</a><a href="writer.html">লেখক লগইন</a><button type="button" id="themeBtn">মোড বদলান</button></span></div></div>
+<header class="w"><div class="mast"><a href="#" class="brand">সাহিত্য বাতায়ন</a><div class="tag">সাহিত্যের আলোয়, সমাজের পথে...</div><div class="rule"></div></div></header>
+<div class="sbox" id="searchBox"><div class="w"><input id="searchInput" type="search" placeholder="লেখা, লেখক বা বিভাগ খুঁজুন…"></div></div>
+<nav class="nav"><div class="w">
+<button class="bt" type="button" id="megaBtn" aria-expanded="false">☰ বিভাগ</button>
+<a href="#">প্রচ্ছদ</a><a href="#latest" data-home>সর্বশেষ</a><a href="#all" data-home>সকল প্রকাশনা</a><a href="#epaperArchive" data-home>ই-পেপার</a>
+<div class="fam" id="famBox" hidden><button type="button" id="famBtn" aria-expanded="false">সাহিত্য বাতায়ন পরিবার ⋮</button>
+<div class="dd" id="famDd" hidden><p class="m" id="famWho"></p><div id="famLinks"></div></div></div>
+</div><div class="mg" id="mega" hidden><div class="w"><div class="grid" id="megaGrid"></div></div></div></nav>
+<main class="w">
+<div class="tk"><b>সর্বশেষ</b><span id="tickerText">লেখা লোড হচ্ছে…</span></div>
+<div class="sys" id="sys"></div>
+<div id="adTop"></div>
 
-<div class="topbar">
-  <div class="container">
-    <span id="todayDate">আজকের তারিখ</span>
-    <div class="top-links">
-      <a href="#about">আমাদের সম্পর্কে</a>
-      <a href="#contact">যোগাযোগ</a>
-    </div>
-  </div>
+<div id="homeView">
+<div class="cols">
+<div style="flex:1 1 230px" id="leftList"></div>
+<article class="lead" style="flex:2 1 420px" id="leadStory"></article>
+<aside style="flex:1 1 250px"><h2 class="h">সর্বশেষ প্রকাশিত</h2><div id="rightList"></div>
+<div class="bx" style="margin-top:14px"><h2 class="h">নোটিশ বোর্ড</h2><div id="noticeBox"><div class="empty">নোটিশ লোড হচ্ছে…</div></div></div><div id="adSide"></div></aside>
+</div>
+<section id="latest"><h2 class="h">নতুন লেখা<a href="#all" data-home>সব দেখুন →</a></h2><div class="g" id="latestGrid"></div></section>
+<div id="sections" style="display:grid;gap:32px;margin-top:32px"></div>
+<div id="adBottom"></div>
+<section class="ep" id="epaperArchive"><h2 class="h">ই-পেপার আর্কাইভ<span class="m" id="epStatus" style="color:#fff"></span></h2><div class="eg" id="epGrid"></div>
+<div class="er" id="epReader" hidden style="color:var(--ink)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong id="epTitle"></strong><span><a class="btn o" id="epPdf" target="_blank" rel="noopener" hidden>PDF দেখুন / ডাউনলোড</a> <button class="btn o" id="epClose" type="button">বন্ধ করুন</button></span></div><p class="m" id="epMeta"></p><iframe id="epFrame" title="ই-পেপার" sandbox="allow-scripts allow-popups" src="about:blank"></iframe></div></section>
+<section id="all" style="margin-top:32px"><h2 class="h"><span id="allTitle">সকল প্রকাশনা</span><span class="m" id="allCount"></span></h2><div class="g" id="allGrid"></div></section>
 </div>
 
-<header class="masthead">
-  <div class="container masthead-inner">
-    <div class="mast-left">
-      <span class="date-box">ঢাকা থেকে প্রকাশিত</span>
-    </div>
-    <div class="brand">
-      <a href="#" class="brand-name">সাহিত্য বাতায়ন</a>
-      <div class="brand-tag">সাহিত্য, সংবাদ ও মননের দর্পণ</div>
-      <div class="brand-rule"></div>
-    </div>
-    <div class="mast-right">
-      <button class="tool-btn" onclick="toggleSearch()">⌕ অনুসন্ধান</button>
-      <a class="tool-btn" href="writer.html" id="writerPortalLink">লেখক লগইন</a>
-    </div>
-  </div>
-  <div class="search-box" id="searchBox">
-    <div class="container">
-      <input id="searchInput" type="search" placeholder="আপনার পছন্দের সংবাদ বা লেখা খুঁজুন..." onkeydown="if(event.key==='Enter')searchNews()">
-    </div>
-  </div>
-<div class="container"><div class="preview-panel" id="previewPanel">
-      <strong>সম্পাদকীয় প্রিভিউ</strong>
-      <p class="meta">শুধু অনুমোদিত Admin/Editor লগইন করে Draft ও Pending লেখা দেখতে পারবেন। সাধারণ পাঠকের জন্য এগুলো প্রকাশিত হবে না।</p>
-      <div id="previewLogin">
-        <input id="previewEmail" type="email" placeholder="Admin/Editor ইমেইল" autocomplete="username">
-        <input id="previewPassword" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
-        <button id="previewLoginBtn" type="button">প্রিভিউতে প্রবেশ</button>
-      </div>
-      <div id="previewSession" hidden><span id="previewWho"></span> <button id="previewLogoutBtn" type="button">প্রিভিউ বন্ধ / লগআউট</button></div>
-      <div id="previewMessage" class="meta" aria-live="polite"></div>
-    </div></div>
-</header>
+<div id="listView" hidden><div style="padding:20px 0"><button class="back" data-back type="button">← প্রচ্ছদে ফিরুন</button><h1 class="sf" id="listTitle" style="margin:14px 0 4px"></h1><p class="m" id="listCount"></p></div><div class="g" id="listGrid"></div></div>
 
-
-<div class="nav-wrap">
-  <div class="container nav-inner">
-    <button class="menu-toggle" id="categoryMenuToggle" type="button" aria-expanded="false" aria-controls="categoryMegaMenu">☰　বিভাগসমূহ</button>
-    <div class="nav-quick">
-      <a class="quick-link active" href="#">প্রচ্ছদ</a>
-      <a class="quick-link" href="#latest">সর্বশেষ</a>
-      <a class="quick-link" href="#all">সকল প্রকাশনা</a>
-      <a class="quick-link" href="#epaperArchive">ই-পেপার</a>
-    </div>
-    <div class="family-menu" id="familyMenu">
-      <button class="family-trigger" id="familyMenuToggle" type="button" aria-expanded="false" aria-controls="familyDropdown" aria-label="সাহিত্য বাতায়ন পরিবার"><span class="family-trigger-label">সাহিত্য বাতায়ন পরিবার</span><span class="family-trigger-dots" aria-hidden="true">⋮</span></button>
-      <div class="family-dropdown" id="familyDropdown" hidden>
-        <a href="writer.html">লেখক নিবন্ধন / লগইন</a>
-          <div class="family-divider"></div>
-        <a href="admin.html" class="privileged-link" id="adminPanelLink">এডমিন প্যানেল</a>
-        <a href="admin.html" class="privileged-link" id="editorPanelLink">সম্পাদক প্যানেল</a>
-        <button type="button" class="privileged-link" id="previewToggle">সম্পাদকীয় প্রিভিউ</button>
-        <a href="admin.html#tab-ads" class="privileged-link" id="adsPanelLink">বিজ্ঞাপন ব্যবস্থাপনা</a>
-        <a href="admin.html#tab-notices" class="privileged-link" id="noticesPanelLink">নোটিশ বোর্ড</a>
-      </div>
-    </div>
-  </div>
-  <div class="category-mega container" id="categoryMegaMenu" hidden>
-    <div class="mega-heading"><strong>সাহিত্য বাতায়ন — বিভাগসমূহ</strong><button type="button" id="closeMegaMenu" aria-label="বন্ধ করুন">×</button></div>
-    <div class="mega-grid">
-      <div class="mega-column">
-        <details class="mega-group" open>
-          <summary>সাহিত্য বিভাগ</summary>
-          <div class="mega-links">
-            <a href="#poetry">কবিতা</a><a href="#poetry">আধুনিক</a><a href="#poetry">গীতিকবিতা</a><a href="#poetry">মুক্তছন্দ</a><a href="#poetry">ছড়া</a><a href="#poetry">সনেট</a>
-            <a href="#stories">ছোটগল্প</a><a href="#stories">অনুগল্প</a><a href="#stories">উপন্যাস</a><a href="#essays">প্রবন্ধ সাহিত্য</a><a href="#essays">নিবন্ধ</a><a href="#essays">রম্যরচনা</a><a href="#special">স্মৃতিকথা</a><a href="#special">ভ্রমণকাহিনি</a><a href="#special">অনুবাদ</a><a href="#special">পত্রসাহিত্য</a><a href="#books">বই আলোচনা</a>
-          </div>
-        </details>
-        <details class="mega-group">
-          <summary>ভাষা ও ব্যাকরণ বিভাগ</summary>
-          <div class="mega-links"><a href="#language">বাংলা বানান ও বানানরীতি</a><a href="#language">বাংলা ব্যাকরণ</a><a href="#language">শব্দের উৎপত্তি ও বিবর্তন</a><a href="#language">বাংলা শব্দভান্ডার</a><a href="#language">প্রমিত ও আঞ্চলিক ভাষা</a><a href="#language">বাংলা ভাষার ইতিহাস</a><a href="#language">ভাষা আন্দোলন ও বাংলা ভাষার অধিকার</a><a href="#language">বাংলা উচ্চারণ ও ধ্বনিতত্ত্ব</a><a href="#language">ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ</a><a href="#language">বাংলা ভাষার আধুনিক প্রযুক্তিগত ব্যবহার</a><a href="#language">বাংলা ভাষায় কৃত্রিম বুদ্ধিমত্তার প্রয়োগ</a><a href="#language">উপভাষা ও আঞ্চলিক শব্দসংগ্রহ</a></div>
-        </details>
-        <details class="mega-group">
-          <summary>সংস্কৃতি ও ঐতিহ্য বিভাগ</summary>
-          <div class="mega-links"><a href="#culture">লোকসংস্কৃতি ও লোকজ ঐতিহ্য</a><a href="#culture">বাউল, ভাটিয়ালি, ভাওয়াইয়া ও জারি-সারি</a><a href="#culture">লোকসাহিত্য ও লোককথা</a><a href="#culture">পল্লিগীতি ও লোকসংগীত</a><a href="#culture">গ্রামীণ উৎসব ও মেলা</a><a href="#culture">নকশিকাঁথা ও কারুশিল্প</a><a href="#culture">বাংলার খাদ্যসংস্কৃতি</a><a href="#culture">পোশাক ও জীবনযাপন</a><a href="#culture">আঞ্চলিক সংস্কৃতি</a><a href="#culture">ক্ষুদ্র জাতিগোষ্ঠীর সংস্কৃতি ও ঐতিহ্য</a><a href="#culture">বাংলা নববর্ষ ও ঋতুভিত্তিক উৎসব</a><a href="#culture">হারিয়ে যাওয়া ঐতিহ্য</a></div>
-        </details>
-        <details class="mega-group">
-          <summary>সাহিত্যিক ও মনীষী বিভাগ</summary>
-          <div class="mega-links"><a href="#special">কবি পরিচিতি</a><a href="#special">কথাসাহিত্যিক পরিচিতি</a><a href="#special">প্রাবন্ধিক ও গবেষক পরিচিতি</a><a href="#special">সাহিত্যিকদের জীবন ও কর্ম</a><a href="#special">সাহিত্যিকদের চিন্তা ও দর্শন</a><a href="#special">জন্ম ও মৃত্যুবার্ষিকী</a><a href="#special">সাহিত্যভাবনার তুলনামূলক আলোচনা</a><a href="#special">নারী সাহিত্যিকদের অবদান</a></div>
-        </details>
-      </div>
-      <div class="mega-column">
-        <details class="mega-group">
-          <summary>ইতিহাস ও মুক্তচিন্তা বিভাগ</summary>
-          <div class="mega-links"><a href="#history">বাংলা সাহিত্যের ইতিহাস</a><a href="#history">বাংলাদেশের ইতিহাস</a><a href="#history">ভাষা আন্দোলন</a><a href="#history">মুক্তিযুদ্ধ ও সাহিত্য</a><a href="#history">বাংলাদেশের গণ-আন্দোলন ও সাহিত্য</a><a href="#history">ইতিহাসের গুরুত্বপূর্ণ ঘটনা</a><a href="#history">ঐতিহাসিক স্থাপনা ও প্রত্নতত্ত্ব</a><a href="#history">ঐতিহাসিক ব্যক্তিত্ব</a><a href="#history">সমাজ পরিবর্তনে সাহিত্যের ভূমিকা</a><a href="#history">সাহিত্য ও রাজনীতি</a><a href="#history">সাহিত্য ও দর্শন</a><a href="#history">মানবাধিকার, মানবতা ও সামাজিক ন্যায়বিচার</a></div>
-        </details>
-        <details class="mega-group">
-          <summary>বই পাঠ ও প্রকাশনা বিভাগ</summary>
-          <div class="mega-links"><a href="#books">নতুন বই পরিচিতি</a><a href="#books">বইয়ের রিভিউ ও সমালোচনা</a><a href="#books">বইমেলা সংবাদ</a><a href="#books">প্রকাশনা জগতের খবর</a><a href="#books">লেখক ও প্রকাশকের সাক্ষাৎকার</a><a href="#books">বইয়ের প্রচ্ছদ ও অলংকরণ</a><a href="#books">পাঠকের চোখে বই</a><a href="#books">প্রিয় বই, প্রিয় লেখক</a><a href="#books">শতবর্ষী ও কালজয়ী বই</a><a href="#books">বইপাঠ আন্দোলন</a><a href="#books">তরুণ লেখকদের বই পরিচিতি</a></div>
-        </details>
-        <details class="mega-group">
-          <summary>তরুণ উদীয়মান কলম বিভাগ</summary>
-          <div class="mega-links"><a href="#young-writers">তরুণ কবিদের কবিতা</a><a href="#young-writers">তরুণ গল্পকারদের গল্প</a><a href="#young-writers">নবীন প্রাবন্ধিকদের লেখা</a><a href="#young-writers">শিক্ষার্থীদের সাহিত্যচর্চা</a><a href="#young-writers">ক্যাম্পাস সাহিত্য</a><a href="#young-writers">নতুন লেখকের আত্মপ্রকাশ</a><a href="#young-writers">তরুণ সাহিত্যিক পরিচিতি</a><a href="#young-writers">নবীন লেখকদের সাক্ষাৎকার</a><a href="#young-writers">সাহিত্য সংগঠনের কার্যক্রম</a><a href="#young-writers">দেয়ালপত্রিকা ও লিটল ম্যাগাজিন</a><a href="#young-writers">তরুণদের সাহিত্য ভাবনা</a><a href="#young-writers">সৃজনশীল লেখালেখির পরামর্শ</a></div>
-        </details>
-        <details class="mega-group">
-          <summary>পাঠকের অংশগ্রহণমূলক বিভাগ</summary>
-          <div class="mega-links"><a href="#special">পাঠকের কবিতা</a><a href="#special">পাঠকের গল্প</a><a href="#special">পাঠকের চিঠি</a><a href="#special">পাঠকের প্রিয় বই</a><a href="#special">পাঠকের মতামত</a><a href="#special">সাহিত্য কুইজ</a><a href="#special">সাপ্তাহিক সাহিত্য প্রতিযোগিতা</a><a href="#special">পাঠকের আলোকচিত্র</a><a href="#special">পাঠকের লেখা পর্যালোচনা</a><a href="#special">প্রশ্নোত্তর ও সাহিত্য আলোচনা</a></div>
-        </details>
-        <details class="mega-group">
-          <summary>স্বতন্ত্র বিভাগ</summary>
-          <div class="mega-links"><a href="#all">সব ধরনের লেখা — স্বতন্ত্র বিভাগ</a></div>
-        </details>
-        <details class="mega-group">
-          <summary>পুরোনো বিভাগসমূহ (সংরক্ষিত)</summary>
-          <div class="mega-links"><a href="#legacy-sections">কবিতা</a><a href="#legacy-sections">ছড়া</a><a href="#legacy-sections">ছোটগল্প</a><a href="#legacy-sections">অনুগল্প</a><a href="#legacy-sections">বুক-রিভিউ</a><a href="#legacy-sections">ফিচার</a><a href="#legacy-sections">সম্পাদকীয়</a><a href="#legacy-sections">খেলাধুলা</a><a href="#legacy-sections">তরুণ উদীয়মান কলম</a><a href="#legacy-sections">নারীদের কথা</a></div>
-        </details>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="container">
-  <div class="breaking">
-    <div class="breaking-label">সর্বশেষ</div>
-    <div class="breaking-text" id="breakingText">সাহিত্য বাতায়নে আপনাকে স্বাগতম — সর্বশেষ সংবাদ ও সাহিত্য সংবাদ এখানে প্রকাশিত হবে।</div>
-  </div>
-</div>
-
-<main>
-<div class="container">
-  <section id="articleView" class="article-view" hidden>
-    <button class="tool-btn" id="backHome" type="button">← প্রচ্ছদে ফিরুন</button>
-    <article id="articleContent"></article>
-  </section>
-
-
-
-
-  <div id="connectionStatus" class="system-status" role="status">সাইটের তথ্য আনা হচ্ছে…</div>
-
-  <section class="literary-hub" aria-labelledby="literaryHubTitle">
-    <div class="hub-brand">
-      <h1 id="literaryHubTitle">সাহিত্য বাতায়ন</h1>
-      <p>বাংলা সাহিত্য · সংস্কৃতি · মনন</p>
-    </div>
-    <div class="hub-grid">
-      <a class="hub-card" href="#literature"><h2>সাহিত্য</h2><p>কবিতা · গল্প · প্রবন্ধ · উপন্যাস</p></a>
-      <a class="hub-card" href="#language"><h2>ভাষা ও ব্যাকরণ</h2><p>বানান · ব্যাকরণ · ভাষার ইতিহাস</p></a>
-      <a class="hub-card" href="#culture"><h2>সংস্কৃতি ও ঐতিহ্য</h2><p>লোকসংস্কৃতি · শিল্প · ঐতিহ্য</p></a>
-      <a class="hub-card" href="#history"><h2>ইতিহাস ও গবেষণা</h2><p>ইতিহাস · সাহিত্যতত্ত্ব · সমালোচনা</p></a>
-      <a class="hub-card" href="#books"><h2>বই ও প্রকাশনা</h2><p>বই আলোচনা · বইমেলা · নতুন বই</p></a>
-      <a class="hub-card" href="#young-writers"><h2>তরুণ কলম</h2><p>নবীন লেখক · ক্যাম্পাস · নতুন লেখা</p></a>
-      <a class="hub-card" href="#interview"><h2>সাক্ষাৎকার ও সংবাদ</h2><p>সাক্ষাৎকার · সাহিত্য সংবাদ</p></a>
-      <a class="hub-card" href="#education"><h2>শিক্ষা ও পাঠশালা</h2><p>লেখালেখির পাঠ · সাহিত্য প্রশিক্ষণ</p></a>
-      <a class="hub-card hub-card-wide" href="#special"><h2>বিশেষ আয়োজন</h2><p>স্মরণ · বিশেষ সংখ্যা · পাঠকের চিঠি · সাহিত্য প্রতিযোগিতা</p></a>
-    </div>
-  </section>
-
-  <section class="featured" id="featuredSection">
-    <article class="lead" id="leadStory"><div class="image-placeholder">প্রধান সংবাদ লোড হচ্ছে…</div></article>
-    <aside class="side-news" id="sideStories"></aside>
-  </section>
-
-  <section id="epaperArchive" class="epaper-section" aria-labelledby="epaperTitle">
-    <div class="section-heading"><h2 id="epaperTitle">ডিজিটাল ই-পেপার</h2><span class="epaper-kicker">সাহিত্য বাতায়ন · সংখ্যার আর্কাইভ</span></div>
-    <p class="epaper-intro">প্রকাশিত সংখ্যাগুলো অনলাইনে পড়ুন অথবা PDF ডাউনলোড করুন।</p>
-    <div id="epaperStatus" class="system-status" role="status">ই-পেপার আর্কাইভ লোড হচ্ছে…</div>
-    <div id="epaperGrid" class="epaper-grid"><div class="empty-state">প্রকাশিত সংখ্যা খোঁজা হচ্ছে…</div></div>
-    <div id="epaperReader" class="epaper-reader" hidden>
-      <div class="epaper-reader-head"><div><strong id="epaperReaderTitle">ই-পেপার</strong><span id="epaperReaderMeta"></span></div><div class="epaper-reader-actions"><a id="epaperHtmlLink" class="tool-btn" target="_blank" rel="noopener" hidden>HTML নতুন ট্যাবে খুলুন</a><a id="epaperPdfLink" class="tool-btn" target="_blank" rel="noopener" hidden>PDF দেখুন / ডাউনলোড</a><button id="epaperClose" class="tool-btn" type="button">বন্ধ করুন ×</button></div></div>
-      <iframe id="epaperFrame" title="সাহিত্য বাতায়ন ডিজিটাল ই-পেপার" loading="lazy" sandbox="allow-same-origin allow-popups" referrerpolicy="no-referrer"></iframe>
-    </div>
-  </section>
-
-  <section id="latest">
-    <div class="section-heading"><h2>সর্বশেষ প্রকাশনা</h2><a href="#all">সব লেখা →</a></div>
-    <div class="news-grid" id="latestGrid"></div>
-  </section>
-
-  <section class="literary-banner" id="literature">
-    <div><h2>সাহিত্যের জন্য আলাদা এক বাতায়ন</h2>
-    <p>কবিতা, গল্প, প্রবন্ধ, বই আলোচনা ও নতুন লেখকদের সৃজনশীল কাজ নিয়ে আমাদের বিশেষ আয়োজন।</p></div>
-    <a href="#poetry">সাহিত্য বিভাগে প্রবেশ করুন →</a>
-  </section>
-
-  <section class="category-section">
-    <div class="category-block" id="poetry"><h2>সাহিত্য</h2><div class="category-list" data-category="কবিতা,ছড়া,গীতিকবিতা,মুক্তছন্দ,সনেট,আধুনিক,ছোটগল্প,গল্প,অনুগল্প,উপন্যাস,প্রবন্ধ সাহিত্য,প্রবন্ধ,নিবন্ধ,রম্যরচনা,রম্য,স্মৃতিকথা,ভ্রমণকাহিনি,অনুবাদ,পত্রসাহিত্য,বুক-রিভিউ,বই আলোচনা"></div></div>
-    <div class="category-block" id="stories"><h2>ছোটগল্প ও অনুগল্প</h2><div class="category-list" data-category="ছোটগল্প,গল্প,অনুগল্প,সামাজিক,মনস্তাত্ত্বিক,প্রেম,জীবনঘনিষ্ঠ গল্প"></div></div>
-    <div class="category-block" id="essays"><h2>প্রবন্ধ ও মতামত</h2><div class="category-list" data-category="প্রবন্ধ সাহিত্য,প্রবন্ধ,নিবন্ধ,মতামত,সম্পাদকীয়,ফিচার"></div></div>
-  </section>
-
-  <section class="category-section" id="hub-extra-categories">
-    <div class="category-block" id="language"><h2>ভাষা ও ব্যাকরণ</h2><div class="category-list" data-category="বাংলা বানান ও বানানরীতি,বাংলা ব্যাকরণ,শব্দের উৎপত্তি ও বিবর্তন,বাংলা শব্দভান্ডার,প্রমিত ও আঞ্চলিক ভাষা,বাংলা ভাষার ইতিহাস,ভাষা আন্দোলন ও বাংলা ভাষার অধিকার,বাংলা উচ্চারণ ও ধ্বনিতত্ত্ব,ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ,বাংলা ভাষার আধুনিক প্রযুক্তিগত ব্যবহার,বাংলা ভাষায় কৃত্রিম বুদ্ধিমত্তার প্রয়োগ,উপভাষা ও আঞ্চলিক শব্দসংগ্রহ,ভাষা ও ব্যাকরণ,ভাষা,ব্যাকরণ"></div></div>
-    <div class="category-block" id="culture"><h2>সংস্কৃতি ও ঐতিহ্য</h2><div class="category-list" data-category="লোকসংস্কৃতি ও লোকজ ঐতিহ্য,বাউল ভাটিয়ালি ভাওয়াইয়া জারি-সারি,লোকসাহিত্য ও লোককথা,পল্লিগীতি ও লোকসংগীত,গ্রামীণ উৎসব ও মেলা,নকশিকাঁথা ও কারুশিল্প,বাংলার খাদ্যসংস্কৃতি,পোশাক ও জীবনযাপন,আঞ্চলিক সংস্কৃতি,ক্ষুদ্র জাতিগোষ্ঠীর সংস্কৃতি ও ঐতিহ্য,বাংলা নববর্ষ ও ঋতুভিত্তিক উৎসব,হারিয়ে যাওয়া ঐতিহ্য ও সংস্কৃতির পুনরাবিষ্কার,সংস্কৃতি ও ঐতিহ্য,সংস্কৃতি,ঐতিহ্য"></div></div>
-    <div class="category-block" id="literary-persons"><h2>সাহিত্যিক ও মনীষী</h2><div class="category-list" data-category="কবি পরিচিতি,কথাসাহিত্যিক পরিচিতি,প্রাবন্ধিক ও গবেষক পরিচিতি,সাহিত্যিকদের জীবন ও কর্ম,সাহিত্যিকদের চিন্তা ও দর্শন,জন্ম ও মৃত্যুবার্ষিকী,সাহিত্যিকদের অজানা তথ্য,নারী সাহিত্যিকদের অবদান"></div></div>
-    <div class="category-block" id="history"><h2>ইতিহাস ও মুক্তচিন্তা</h2><div class="category-list" data-category="বাংলা সাহিত্যের ইতিহাস,বাংলাদেশের ইতিহাস,ভাষা আন্দোলন,মুক্তিযুদ্ধ ও সাহিত্য,বাংলাদেশের গণ-আন্দোলন ও সাহিত্য,ইতিহাসের গুরুত্বপূর্ণ ঘটনা,ঐতিহাসিক স্থাপনা ও প্রত্নতত্ত্ব,ঐতিহাসিক ব্যক্তিত্ব,সমাজ পরিবর্তনে সাহিত্যের ভূমিকা,সাহিত্য ও রাজনীতি,সাহিত্য ও দর্শন,মানবাধিকার মানবতা ও সামাজিক ন্যায়বিচার,ইতিহাস ও গবেষণা,ইতিহাস,গবেষণা"></div></div>
-    <div class="category-block" id="books"><h2>বই পাঠ ও প্রকাশনা</h2><div class="category-list" data-category="নতুন বই পরিচিতি,বইয়ের রিভিউ ও সমালোচনা,বইমেলা সংবাদ,প্রকাশনা জগতের খবর,লেখক ও প্রকাশকের সাক্ষাৎকার,বইয়ের প্রচ্ছদ ও অলংকরণ,পাঠকের চোখে বই,প্রিয় বই প্রিয় লেখক,শতবর্ষী ও কালজয়ী বই,বইপাঠ আন্দোলন,তরুণ লেখকদের বই পরিচিতি,বুক-রিভিউ,বই আলোচনা,বই ও প্রকাশনা,বই,প্রকাশনা"></div></div>
-    <div class="category-block" id="young-writers"><h2>তরুণ উদীয়মান কলম</h2><div class="category-list" data-category="তরুণ কবিদের কবিতা,তরুণ গল্পকারদের গল্প,নবীন প্রাবন্ধিকদের লেখা,শিক্ষার্থীদের সাহিত্যচর্চা,ক্যাম্পাস সাহিত্য,নতুন লেখকের আত্মপ্রকাশ,তরুণ সাহিত্যিক পরিচিতি,নবীন লেখকদের সাক্ষাৎকার,সাহিত্য সংগঠনের কার্যক্রম,দেয়ালপত্রিকা ও লিটল ম্যাগাজিন,তরুণদের সাহিত্য ভাবনা,সৃজনশীল লেখালেখির পরামর্শ,তরুণ উদীয়মান কলম,তরুণ কলম,তরুণ লেখক,ক্যাম্পাস"></div></div>
-    <div class="category-block" id="reader-participation"><h2>পাঠকের অংশগ্রহণ</h2><div class="category-list" data-category="পাঠকের কবিতা,পাঠকের গল্প,পাঠকের চিঠি,পাঠকের প্রিয় বই,পাঠকের মতামত,সাহিত্য কুইজ,সাপ্তাহিক সাহিত্য প্রতিযোগিতা,পাঠকের আলোকচিত্র,পাঠকের লেখা পর্যালোচনা,প্রশ্নোত্তর ও সাহিত্য আলোচনা"></div></div>
-    <div class="category-block" id="special"><h2>স্বতন্ত্র বিভাগ</h2><div class="category-list" data-category="স্বতন্ত্র বিভাগ,স্বতন্ত্র,বিশেষ আয়োজন,বিশেষ সংখ্যা,স্মরণ,ফিচার,সম্পাদকীয়,খেলাধুলা,নারীদের কথা"></div></div>
-    <div class="category-block" id="legacy-sections"><h2>পূর্বপ্রকাশিত ও চলমান বিভাগ</h2><div class="category-list" data-category="কবিতা,ছড়া,ছোটগল্প,অনুগল্প,বুক-রিভিউ,ফিচার,সম্পাদকীয়,খেলাধুলা,তরুণ উদীয়মান কলম,তরুণ কলম,নারীদের কথা"></div></div>
-    <div class="category-block" id="interview"><h2>সাক্ষাৎকার ও সাহিত্য সংবাদ</h2><div class="category-list" data-category="সাক্ষাৎকার ও সাহিত্য সংবাদ,সাক্ষাৎকার,সাহিত্য সংবাদ"></div></div>
-    <div class="category-block" id="education"><h2>শিক্ষা ও পাঠশালা</h2><div class="category-list" data-category="শিক্ষা ও পাঠশালা,শিক্ষা,প্রশিক্ষণ,লেখালেখির পাঠ"></div></div>
-  </section>
-
-  <section id="all" class="all-section">
-    <div class="section-heading"><h2 id="listingTitle">সকল প্রকাশনা</h2><span id="resultCount" class="meta"></span></div>
-    <div id="allGrid" class="news-grid"></div>
-  </section>
-
-</div>
+<div id="articleView" hidden><article class="art" id="articleBody"></article></div>
 </main>
+<footer class="ft"><div class="w"><div class="fg">
+<div><b class="sf" style="font-size:22px">সাহিত্য বাতায়ন</b><p>সাহিত্যের আলোয়, সমাজের পথে...</p></div>
+<div><b>যোগাযোগ</b><a href="mailto:sahityabatayan@gmail.com">sahityabatayan@gmail.com</a><a href="writer.html">লেখক নিবন্ধন / লগইন</a><a href="admin.html">কর্মী প্রবেশ</a></div>
+<div><b>বিভাগসমূহ</b><div id="footCats"></div></div></div>
+<div class="cp">© ২০২৬ সাহিত্য বাতায়ন। সর্বস্বত্ব সংরক্ষিত।</div></div></footer>
 
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">সাহিত্য বাতায়ন</div>
-        <p>সাহিত্য, সংবাদ ও মননের দর্পণ। সত্য, সৃজনশীলতা ও দায়িত্বশীল প্রকাশনার প্রত্যয়ে।</p>
-      </div>
-      <div>
-        <h3>গুরুত্বপূর্ণ লিংক</h3>
-        <div class="footer-links">
-          <a href="#about">আমাদের সম্পর্কে</a>
-          <a href="#contact">যোগাযোগ</a>
-          <a href="#privacy">গোপনীয়তা নীতি</a>
-            </div>
-      </div>
-      <div>
-        <h3>বিভাগসমূহ</h3>
-        <div class="footer-links">
-          <a href="#literature">সাহিত্য</a>
-          <a href="#poetry">কবিতা</a>
-          <a href="#stories">গল্প</a>
-          <a href="#essays">প্রবন্ধ</a>
-          <a href="#language">ভাষা ও ব্যাকরণ</a>
-          <a href="#culture">সংস্কৃতি ও ঐতিহ্য</a>
-          <a href="#books">বই ও প্রকাশনা</a>
-        </div>
-      </div>
-    </div>
-    <div class="copyright">© ২০২৬ সাহিত্য বাতায়ন। সর্বস্বত্ব সংরক্ষিত।</div>
-  </div>
-</footer>
-
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script>
-const SUPABASE_URL = 'https://wiaovopnunhdzcjfchkv.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_A4bEGZp8sZyRBTC1MmY61A_wFWf6Eld';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let allArticles = [];
-let previewMode = false;
-let currentArticle = null;
+const SUPABASE_URL='https://wiaovopnunhdzcjfchkv.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_A4bEGZp8sZyRBTC1MmY61A_wFWf6Eld';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const GROUPS=[{"name": "সাহিত্য বিভাগ", "items": [{"label": "কবিতা", "value": "কবিতা"}, {"label": "আধুনিক", "value": "আধুনিক"}, {"label": "গীতিকবিতা", "value": "গীতিকবিতা"}, {"label": "মুক্তছন্দ", "value": "মুক্তছন্দ"}, {"label": "ছড়া", "value": "ছড়া"}, {"label": "সনেট", "value": "সনেট"}, {"label": "ছোটগল্প", "value": "ছোটগল্প"}, {"label": "অনুগল্প", "value": "অনুগল্প"}, {"label": "উপন্যাস", "value": "উপন্যাস"}, {"label": "প্রবন্ধ সাহিত্য", "value": "প্রবন্ধ সাহিত্য"}, {"label": "নিবন্ধ", "value": "নিবন্ধ"}, {"label": "রম্যরচনা", "value": "রম্যরচনা"}, {"label": "স্মৃতিকথা", "value": "স্মৃতিকথা"}, {"label": "ভ্রমণকাহিনি", "value": "ভ্রমণকাহিনি"}, {"label": "অনুবাদ", "value": "অনুবাদ"}, {"label": "পত্রসাহিত্য", "value": "পত্রসাহিত্য"}, {"label": "বই আলোচনা", "value": "বই আলোচনা"}], "values": ["কবিতা", "আধুনিক", "গীতিকবিতা", "মুক্তছন্দ", "ছড়া", "সনেট", "ছোটগল্প", "অনুগল্প", "উপন্যাস", "প্রবন্ধ সাহিত্য", "নিবন্ধ", "রম্যরচনা", "স্মৃতিকথা", "ভ্রমণকাহিনি", "অনুবাদ", "পত্রসাহিত্য", "বই আলোচনা", "গল্প", "প্রবন্ধ", "মতামত", "রম্য"]}, {"name": "ভাষা ও ব্যাকরণ বিভাগ", "items": [{"label": "বাংলা বানান ও বানানরীতি", "value": "বাংলা বানান ও বানানরীতি"}, {"label": "বাংলা ব্যাকরণ", "value": "বাংলা ব্যাকরণ"}, {"label": "শব্দের উৎপত্তি ও বিবর্তন", "value": "শব্দের উৎপত্তি ও বিবর্তন"}, {"label": "বাংলা শব্দভান্ডার", "value": "বাংলা শব্দভান্ডার"}, {"label": "প্রমিত ও আঞ্চলিক ভাষা", "value": "প্রমিত ও আঞ্চলিক ভাষা"}, {"label": "বাংলা ভাষার ইতিহাস", "value": "বাংলা ভাষার ইতিহাস"}, {"label": "ভাষা আন্দোলন ও বাংলা ভাষার অধিকার", "value": "ভাষা আন্দোলন ও বাংলা ভাষার অধিকার"}, {"label": "বাংলা উচ্চারণ ও ধ্বনিতত্ত্ব", "value": "বাংলা উচ্চারণ ও ধ্বনিতত্ত্ব"}, {"label": "ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ", "value": "ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ"}, {"label": "বাংলা ভাষার আধুনিক প্রযুক্তিগত ব্যবহার", "value": "বাংলা ভাষার আধুনিক প্রযুক্তিগত ব্যবহার"}, {"label": "বাংলা ভাষায় কৃত্রিম বুদ্ধিমত্তার প্রয়োগ", "value": "বাংলা ভাষায় কৃত্রিম বুদ্ধিমত্তার প্রয়োগ"}, {"label": "উপভাষা ও আঞ্চলিক শব্দসংগ্রহ", "value": "উপভাষা ও আঞ্চলিক শব্দসংগ্রহ"}], "values": ["বাংলা বানান ও বানানরীতি", "বাংলা ব্যাকরণ", "শব্দের উৎপত্তি ও বিবর্তন", "বাংলা শব্দভান্ডার", "প্রমিত ও আঞ্চলিক ভাষা", "বাংলা ভাষার ইতিহাস", "ভাষা আন্দোলন ও বাংলা ভাষার অধিকার", "বাংলা উচ্চারণ ও ধ্বনিতত্ত্ব", "ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ", "বাংলা ভাষার আধুনিক প্রযুক্তিগত ব্যবহার", "বাংলা ভাষায় কৃত্রিম বুদ্ধিমত্তার প্রয়োগ", "উপভাষা ও আঞ্চলিক শব্দসংগ্রহ", "ভাষা ও ব্যাকরণ"]}, {"name": "সংস্কৃতি ও ঐতিহ্য বিভাগ", "items": [{"label": "লোকসংস্কৃতি ও লোকজ ঐতিহ্য", "value": "লোকসংস্কৃতি ও লোকজ ঐতিহ্য"}, {"label": "বাউল, ভাটিয়ালি, ভাওয়াইয়া ও জারি-সারি", "value": "বাউল, ভাটিয়ালি, ভাওয়াইয়া ও জারি-সারি"}, {"label": "লোকসাহিত্য ও লোককথা", "value": "লোকসাহিত্য ও লোককথা"}, {"label": "পল্লিগীতি ও লোকসংগীত", "value": "পল্লিগীতি ও লোকসংগীত"}, {"label": "গ্রামীণ উৎসব ও মেলা", "value": "গ্রামীণ উৎসব ও মেলা"}, {"label": "নকশিকাঁথা ও কারুশিল্প", "value": "নকশিকাঁথা ও কারুশিল্প"}, {"label": "বাংলার খাদ্যসংস্কৃতি", "value": "বাংলার খাদ্যসংস্কৃতি"}, {"label": "পোশাক ও জীবনযাপন", "value": "পোশাক ও জীবনযাপন"}, {"label": "আঞ্চলিক সংস্কৃতি", "value": "আঞ্চলিক সংস্কৃতি"}, {"label": "ক্ষুদ্র জাতিগোষ্ঠীর সংস্কৃতি ও ঐতিহ্য", "value": "ক্ষুদ্র জাতিগোষ্ঠীর সংস্কৃতি ও ঐতিহ্য"}, {"label": "বাংলা নববর্ষ ও ঋতুভিত্তিক উৎসব", "value": "বাংলা নববর্ষ ও ঋতুভিত্তিক উৎসব"}, {"label": "হারিয়ে যাওয়া ঐতিহ্য", "value": "হারিয়ে যাওয়া ঐতিহ্য"}], "values": ["লোকসংস্কৃতি ও লোকজ ঐতিহ্য", "বাউল, ভাটিয়ালি, ভাওয়াইয়া ও জারি-সারি", "লোকসাহিত্য ও লোককথা", "পল্লিগীতি ও লোকসংগীত", "গ্রামীণ উৎসব ও মেলা", "নকশিকাঁথা ও কারুশিল্প", "বাংলার খাদ্যসংস্কৃতি", "পোশাক ও জীবনযাপন", "আঞ্চলিক সংস্কৃতি", "ক্ষুদ্র জাতিগোষ্ঠীর সংস্কৃতি ও ঐতিহ্য", "বাংলা নববর্ষ ও ঋতুভিত্তিক উৎসব", "হারিয়ে যাওয়া ঐতিহ্য", "সংস্কৃতি ও ঐতিহ্য"]}, {"name": "সাহিত্যিক ও মনীষী বিভাগ", "items": [{"label": "কবি পরিচিতি", "value": "কবি পরিচিতি"}, {"label": "কথাসাহিত্যিক পরিচিতি", "value": "কথাসাহিত্যিক পরিচিতি"}, {"label": "প্রাবন্ধিক ও গবেষক পরিচিতি", "value": "প্রাবন্ধিক ও গবেষক পরিচিতি"}, {"label": "সাহিত্যিকদের জীবন ও কর্ম", "value": "সাহিত্যিকদের জীবন ও কর্ম"}, {"label": "সাহিত্যিকদের চিন্তা ও দর্শন", "value": "সাহিত্যিকদের চিন্তা ও দর্শন"}, {"label": "জন্ম ও মৃত্যুবার্ষিকী", "value": "জন্ম ও মৃত্যুবার্ষিকী"}, {"label": "সাহিত্যভাবনার তুলনামূলক আলোচনা", "value": "সাহিত্যভাবনার তুলনামূলক আলোচনা"}, {"label": "নারী সাহিত্যিকদের অবদান", "value": "নারী সাহিত্যিকদের অবদান"}], "values": ["কবি পরিচিতি", "কথাসাহিত্যিক পরিচিতি", "প্রাবন্ধিক ও গবেষক পরিচিতি", "সাহিত্যিকদের জীবন ও কর্ম", "সাহিত্যিকদের চিন্তা ও দর্শন", "জন্ম ও মৃত্যুবার্ষিকী", "সাহিত্যভাবনার তুলনামূলক আলোচনা", "নারী সাহিত্যিকদের অবদান", "সাহিত্যিক ও মনীষী", "সাহিত্যিকদের অজানা তথ্য"]}, {"name": "ইতিহাস ও মুক্তচিন্তা বিভাগ", "items": [{"label": "বাংলা সাহিত্যের ইতিহাস", "value": "বাংলা সাহিত্যের ইতিহাস"}, {"label": "বাংলাদেশের ইতিহাস", "value": "বাংলাদেশের ইতিহাস"}, {"label": "ভাষা আন্দোলন", "value": "ভাষা আন্দোলন"}, {"label": "মুক্তিযুদ্ধ ও সাহিত্য", "value": "মুক্তিযুদ্ধ ও সাহিত্য"}, {"label": "বাংলাদেশের গণ-আন্দোলন ও সাহিত্য", "value": "বাংলাদেশের গণ-আন্দোলন ও সাহিত্য"}, {"label": "ইতিহাসের গুরুত্বপূর্ণ ঘটনা", "value": "ইতিহাসের গুরুত্বপূর্ণ ঘটনা"}, {"label": "ঐতিহাসিক স্থাপনা ও প্রত্নতত্ত্ব", "value": "ঐতিহাসিক স্থাপনা ও প্রত্নতত্ত্ব"}, {"label": "ঐতিহাসিক ব্যক্তিত্ব", "value": "ঐতিহাসিক ব্যক্তিত্ব"}, {"label": "সমাজ পরিবর্তনে সাহিত্যের ভূমিকা", "value": "সমাজ পরিবর্তনে সাহিত্যের ভূমিকা"}, {"label": "সাহিত্য ও রাজনীতি", "value": "সাহিত্য ও রাজনীতি"}, {"label": "সাহিত্য ও দর্শন", "value": "সাহিত্য ও দর্শন"}, {"label": "মানবাধিকার, মানবতা ও সামাজিক ন্যায়বিচার", "value": "মানবাধিকার, মানবতা ও সামাজিক ন্যায়বিচার"}], "values": ["বাংলা সাহিত্যের ইতিহাস", "বাংলাদেশের ইতিহাস", "ভাষা আন্দোলন", "মুক্তিযুদ্ধ ও সাহিত্য", "বাংলাদেশের গণ-আন্দোলন ও সাহিত্য", "ইতিহাসের গুরুত্বপূর্ণ ঘটনা", "ঐতিহাসিক স্থাপনা ও প্রত্নতত্ত্ব", "ঐতিহাসিক ব্যক্তিত্ব", "সমাজ পরিবর্তনে সাহিত্যের ভূমিকা", "সাহিত্য ও রাজনীতি", "সাহিত্য ও দর্শন", "মানবাধিকার, মানবতা ও সামাজিক ন্যায়বিচার", "ইতিহাস ও মুক্তচিন্তা", "ইতিহাস ও গবেষণা"]}, {"name": "বই পাঠ ও প্রকাশনা বিভাগ", "items": [{"label": "নতুন বই পরিচিতি", "value": "নতুন বই পরিচিতি"}, {"label": "বইয়ের রিভিউ ও সমালোচনা", "value": "বইয়ের রিভিউ ও সমালোচনা"}, {"label": "বইমেলা সংবাদ", "value": "বইমেলা সংবাদ"}, {"label": "প্রকাশনা জগতের খবর", "value": "প্রকাশনা জগতের খবর"}, {"label": "লেখক ও প্রকাশকের সাক্ষাৎকার", "value": "লেখক ও প্রকাশকের সাক্ষাৎকার"}, {"label": "বইয়ের প্রচ্ছদ ও অলংকরণ", "value": "বইয়ের প্রচ্ছদ ও অলংকরণ"}, {"label": "পাঠকের চোখে বই", "value": "পাঠকের চোখে বই"}, {"label": "প্রিয় বই, প্রিয় লেখক", "value": "প্রিয় বই, প্রিয় লেখক"}, {"label": "শতবর্ষী ও কালজয়ী বই", "value": "শতবর্ষী ও কালজয়ী বই"}, {"label": "বইপাঠ আন্দোলন", "value": "বইপাঠ আন্দোলন"}, {"label": "তরুণ লেখকদের বই পরিচিতি", "value": "তরুণ লেখকদের বই পরিচিতি"}], "values": ["নতুন বই পরিচিতি", "বইয়ের রিভিউ ও সমালোচনা", "বইমেলা সংবাদ", "প্রকাশনা জগতের খবর", "লেখক ও প্রকাশকের সাক্ষাৎকার", "বইয়ের প্রচ্ছদ ও অলংকরণ", "পাঠকের চোখে বই", "প্রিয় বই, প্রিয় লেখক", "শতবর্ষী ও কালজয়ী বই", "বইপাঠ আন্দোলন", "তরুণ লেখকদের বই পরিচিতি", "বই পাঠ ও প্রকাশনা"]}, {"name": "তরুণ উদীয়মান কলম বিভাগ", "items": [{"label": "তরুণ কবিদের কবিতা", "value": "তরুণ কবিদের কবিতা"}, {"label": "তরুণ গল্পকারদের গল্প", "value": "তরুণ গল্পকারদের গল্প"}, {"label": "নবীন প্রাবন্ধিকদের লেখা", "value": "নবীন প্রাবন্ধিকদের লেখা"}, {"label": "শিক্ষার্থীদের সাহিত্যচর্চা", "value": "শিক্ষার্থীদের সাহিত্যচর্চা"}, {"label": "ক্যাম্পাস সাহিত্য", "value": "ক্যাম্পাস সাহিত্য"}, {"label": "নতুন লেখকের আত্মপ্রকাশ", "value": "নতুন লেখকের আত্মপ্রকাশ"}, {"label": "তরুণ সাহিত্যিক পরিচিতি", "value": "তরুণ সাহিত্যিক পরিচিতি"}, {"label": "নবীন লেখকদের সাক্ষাৎকার", "value": "নবীন লেখকদের সাক্ষাৎকার"}, {"label": "সাহিত্য সংগঠনের কার্যক্রম", "value": "সাহিত্য সংগঠনের কার্যক্রম"}, {"label": "দেয়ালপত্রিকা ও লিটল ম্যাগাজিন", "value": "দেয়ালপত্রিকা ও লিটল ম্যাগাজিন"}, {"label": "তরুণদের সাহিত্য ভাবনা", "value": "তরুণদের সাহিত্য ভাবনা"}, {"label": "সৃজনশীল লেখালেখির পরামর্শ", "value": "সৃজনশীল লেখালেখির পরামর্শ"}], "values": ["তরুণ কবিদের কবিতা", "তরুণ গল্পকারদের গল্প", "নবীন প্রাবন্ধিকদের লেখা", "শিক্ষার্থীদের সাহিত্যচর্চা", "ক্যাম্পাস সাহিত্য", "নতুন লেখকের আত্মপ্রকাশ", "তরুণ সাহিত্যিক পরিচিতি", "নবীন লেখকদের সাক্ষাৎকার", "সাহিত্য সংগঠনের কার্যক্রম", "দেয়ালপত্রিকা ও লিটল ম্যাগাজিন", "তরুণদের সাহিত্য ভাবনা", "সৃজনশীল লেখালেখির পরামর্শ"]}, {"name": "পাঠকের অংশগ্রহণমূলক বিভাগ", "items": [{"label": "পাঠকের কবিতা", "value": "পাঠকের কবিতা"}, {"label": "পাঠকের গল্প", "value": "পাঠকের গল্প"}, {"label": "পাঠকের চিঠি", "value": "পাঠকের চিঠি"}, {"label": "পাঠকের প্রিয় বই", "value": "পাঠকের প্রিয় বই"}, {"label": "পাঠকের মতামত", "value": "পাঠকের মতামত"}, {"label": "সাহিত্য কুইজ", "value": "সাহিত্য কুইজ"}, {"label": "সাপ্তাহিক সাহিত্য প্রতিযোগিতা", "value": "সাপ্তাহিক সাহিত্য প্রতিযোগিতা"}, {"label": "পাঠকের আলোকচিত্র", "value": "পাঠকের আলোকচিত্র"}, {"label": "পাঠকের লেখা পর্যালোচনা", "value": "পাঠকের লেখা পর্যালোচনা"}, {"label": "প্রশ্নোত্তর ও সাহিত্য আলোচনা", "value": "প্রশ্নোত্তর ও সাহিত্য আলোচনা"}], "values": ["পাঠকের কবিতা", "পাঠকের গল্প", "পাঠকের চিঠি", "পাঠকের প্রিয় বই", "পাঠকের মতামত", "সাহিত্য কুইজ", "সাপ্তাহিক সাহিত্য প্রতিযোগিতা", "পাঠকের আলোকচিত্র", "পাঠকের লেখা পর্যালোচনা", "প্রশ্নোত্তর ও সাহিত্য আলোচনা", "পাঠকের অংশগ্রহণ", "সাক্ষাৎকার ও সাহিত্য সংবাদ", "সাক্ষাৎকার", "সাহিত্য সংবাদ"]}, {"name": "স্বতন্ত্র বিভাগ", "items": [{"label": "সব ধরনের লেখা — স্বতন্ত্র বিভাগ", "value": "স্বতন্ত্র বিভাগ"}], "values": ["স্বতন্ত্র বিভাগ", "বিশেষ আয়োজন", "বিশেষ সংখ্যা", "স্মরণ", "অন্যান্য"]}, {"name": "পুরোনো বিভাগসমূহ (সংরক্ষিত)", "items": [{"label": "কবিতা", "value": "কবিতা"}, {"label": "ছড়া", "value": "ছড়া"}, {"label": "ছোটগল্প", "value": "ছোটগল্প"}, {"label": "অনুগল্প", "value": "অনুগল্প"}, {"label": "বুক-রিভিউ", "value": "বুক-রিভিউ"}, {"label": "ফিচার", "value": "ফিচার"}, {"label": "সম্পাদকীয়", "value": "সম্পাদকীয়"}, {"label": "খেলাধুলা", "value": "খেলাধুলা"}, {"label": "তরুণ উদীয়মান কলম", "value": "তরুণ উদীয়মান কলম"}, {"label": "নারীদের কথা", "value": "নারীদের কথা"}], "values": ["কবিতা", "ছড়া", "ছোটগল্প", "অনুগল্প", "বুক-রিভিউ", "ফিচার", "সম্পাদকীয়", "খেলাধুলা", "তরুণ উদীয়মান কলম", "নারীদের কথা"]}];
+const SECTIONS=[{"title": "সাহিত্য", "cats": ["কবিতা", "ছড়া", "গীতিকবিতা", "মুক্তছন্দ", "সনেট", "আধুনিক", "ছোটগল্প", "গল্প", "অনুগল্প", "উপন্যাস", "প্রবন্ধ সাহিত্য", "প্রবন্ধ", "নিবন্ধ", "রম্যরচনা", "রম্য", "স্মৃতিকথা", "ভ্রমণকাহিনি", "অনুবাদ", "পত্রসাহিত্য", "বুক-রিভিউ", "বই আলোচনা"]}, {"title": "ছোটগল্প ও অনুগল্প", "cats": ["ছোটগল্প", "গল্প", "অনুগল্প", "সামাজিক", "মনস্তাত্ত্বিক", "প্রেম", "জীবনঘনিষ্ঠ গল্প"]}, {"title": "প্রবন্ধ ও মতামত", "cats": ["প্রবন্ধ সাহিত্য", "প্রবন্ধ", "নিবন্ধ", "মতামত", "সম্পাদকীয়", "ফিচার"]}, {"title": "ভাষা ও ব্যাকরণ", "cats": ["বাংলা বানান ও বানানরীতি", "বাংলা ব্যাকরণ", "শব্দের উৎপত্তি ও বিবর্তন", "বাংলা শব্দভান্ডার", "প্রমিত ও আঞ্চলিক ভাষা", "বাংলা ভাষার ইতিহাস", "ভাষা আন্দোলন ও বাংলা ভাষার অধিকার", "বাংলা উচ্চারণ ও ধ্বনিতত্ত্ব", "ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ", "বাংলা ভাষার আধুনিক প্রযুক্তিগত ব্যবহার", "বাংলা ভাষায় কৃত্রিম বুদ্ধিমত্তার প্রয়োগ", "উপভাষা ও আঞ্চলিক শব্দসংগ্রহ", "ভাষা ও ব্যাকরণ", "ভাষা", "ব্যাকরণ"]}, {"title": "সংস্কৃতি ও ঐতিহ্য", "cats": ["লোকসংস্কৃতি ও লোকজ ঐতিহ্য", "বাউল ভাটিয়ালি ভাওয়াইয়া জারি-সারি", "লোকসাহিত্য ও লোককথা", "পল্লিগীতি ও লোকসংগীত", "গ্রামীণ উৎসব ও মেলা", "নকশিকাঁথা ও কারুশিল্প", "বাংলার খাদ্যসংস্কৃতি", "পোশাক ও জীবনযাপন", "আঞ্চলিক সংস্কৃতি", "ক্ষুদ্র জাতিগোষ্ঠীর সংস্কৃতি ও ঐতিহ্য", "বাংলা নববর্ষ ও ঋতুভিত্তিক উৎসব", "হারিয়ে যাওয়া ঐতিহ্য ও সংস্কৃতির পুনরাবিষ্কার", "সংস্কৃতি ও ঐতিহ্য", "সংস্কৃতি", "ঐতিহ্য"]}, {"title": "সাহিত্যিক ও মনীষী", "cats": ["কবি পরিচিতি", "কথাসাহিত্যিক পরিচিতি", "প্রাবন্ধিক ও গবেষক পরিচিতি", "সাহিত্যিকদের জীবন ও কর্ম", "সাহিত্যিকদের চিন্তা ও দর্শন", "জন্ম ও মৃত্যুবার্ষিকী", "সাহিত্যিকদের অজানা তথ্য", "নারী সাহিত্যিকদের অবদান"]}, {"title": "ইতিহাস ও মুক্তচিন্তা", "cats": ["বাংলা সাহিত্যের ইতিহাস", "বাংলাদেশের ইতিহাস", "ভাষা আন্দোলন", "মুক্তিযুদ্ধ ও সাহিত্য", "বাংলাদেশের গণ-আন্দোলন ও সাহিত্য", "ইতিহাসের গুরুত্বপূর্ণ ঘটনা", "ঐতিহাসিক স্থাপনা ও প্রত্নতত্ত্ব", "ঐতিহাসিক ব্যক্তিত্ব", "সমাজ পরিবর্তনে সাহিত্যের ভূমিকা", "সাহিত্য ও রাজনীতি", "সাহিত্য ও দর্শন", "মানবাধিকার মানবতা ও সামাজিক ন্যায়বিচার", "ইতিহাস ও গবেষণা", "ইতিহাস", "গবেষণা"]}, {"title": "বই পাঠ ও প্রকাশনা", "cats": ["নতুন বই পরিচিতি", "বইয়ের রিভিউ ও সমালোচনা", "বইমেলা সংবাদ", "প্রকাশনা জগতের খবর", "লেখক ও প্রকাশকের সাক্ষাৎকার", "বইয়ের প্রচ্ছদ ও অলংকরণ", "পাঠকের চোখে বই", "প্রিয় বই প্রিয় লেখক", "শতবর্ষী ও কালজয়ী বই", "বইপাঠ আন্দোলন", "তরুণ লেখকদের বই পরিচিতি", "বুক-রিভিউ", "বই আলোচনা", "বই ও প্রকাশনা", "বই", "প্রকাশনা"]}, {"title": "তরুণ উদীয়মান কলম", "cats": ["তরুণ কবিদের কবিতা", "তরুণ গল্পকারদের গল্প", "নবীন প্রাবন্ধিকদের লেখা", "শিক্ষার্থীদের সাহিত্যচর্চা", "ক্যাম্পাস সাহিত্য", "নতুন লেখকের আত্মপ্রকাশ", "তরুণ সাহিত্যিক পরিচিতি", "নবীন লেখকদের সাক্ষাৎকার", "সাহিত্য সংগঠনের কার্যক্রম", "দেয়ালপত্রিকা ও লিটল ম্যাগাজিন", "তরুণদের সাহিত্য ভাবনা", "সৃজনশীল লেখালেখির পরামর্শ", "তরুণ উদীয়মান কলম", "তরুণ কলম", "তরুণ লেখক", "ক্যাম্পাস"]}, {"title": "পাঠকের অংশগ্রহণ", "cats": ["পাঠকের কবিতা", "পাঠকের গল্প", "পাঠকের চিঠি", "পাঠকের প্রিয় বই", "পাঠকের মতামত", "সাহিত্য কুইজ", "সাপ্তাহিক সাহিত্য প্রতিযোগিতা", "পাঠকের আলোকচিত্র", "পাঠকের লেখা পর্যালোচনা", "প্রশ্নোত্তর ও সাহিত্য আলোচনা"]}, {"title": "স্বতন্ত্র বিভাগ", "cats": ["স্বতন্ত্র বিভাগ", "স্বতন্ত্র", "বিশেষ আয়োজন", "বিশেষ সংখ্যা", "স্মরণ", "ফিচার", "সম্পাদকীয়", "খেলাধুলা", "নারীদের কথা"]}, {"title": "পূর্বপ্রকাশিত ও চলমান বিভাগ", "cats": ["কবিতা", "ছড়া", "ছোটগল্প", "অনুগল্প", "বুক-রিভিউ", "ফিচার", "সম্পাদকীয়", "খেলাধুলা", "তরুণ উদীয়মান কলম", "তরুণ কলম", "নারীদের কথা"]}, {"title": "সাক্ষাৎকার ও সাহিত্য সংবাদ", "cats": ["সাক্ষাৎকার ও সাহিত্য সংবাদ", "সাক্ষাৎকার", "সাহিত্য সংবাদ"]}, {"title": "শিক্ষা ও পাঠশালা", "cats": ["শিক্ষা ও পাঠশালা", "শিক্ষা", "প্রশিক্ষণ", "লেখালেখির পাঠ"]}];
+let allArticles=[],previewMode=false,staff=null,epRows=[];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateBn=v=>{if(!v)return"";const d=new Date(v);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"long",year:"numeric"}).format(d);};
+const clean=v=>String(v??"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"";
+const norm=x=>String(x||"").trim().toLocaleLowerCase();
+const catIn=(a,list)=>list.map(norm).includes(norm(a.category));
+const when=a=>a.published_at||a.created_at||0;
+const sys=(m,k="")=>{const e=$("sys");e.textContent=m;e.className="sys "+k;};
+const img=(u,alt)=>safeUrl(u)?`<img class="im" src="${esc(u)}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML='<div class=imph>ছবি পাওয়া যায়নি</div>'">`:`<div class="imph">ছবি</div>`;
+const link=a=>"#article-"+encodeURIComponent(a.slug||a.id);
+const card=a=>`<article class="c" data-id="${esc(a.id)}">${img(a.cover_image_url,a.title)}<p class="k">${esc(a.category||"অন্যান্য")}${previewMode&&a.status!=="published"?" · প্রিভিউ":""}</p><h3>${esc(a.title)}</h3><p class="ex">${esc(clean(a.excerpt||a.content).slice(0,110))}</p><p class="m">${esc(a.author_name||"সাহিত্য বাতায়ন")} · ${dateBn(when(a))}</p></article>`;
+const row=a=>`<div class="row" data-id="${esc(a.id)}"><div class="th">${img(a.cover_image_url,a.title)}</div><div><h4>${esc(a.title)}</h4><p class="m">${esc(a.author_name||"")} · ${esc(a.category||"")}</p></div></div>`;
+const bind=root=>root.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{const a=allArticles.find(x=>String(x.id)===el.dataset.id);if(a)location.hash=link(a);});
+function view(n){["homeView","listView","articleView"].forEach(v=>$(v).hidden=v!==n);window.scrollTo(0,0);}
+function resetMeta(){document.title="সাহিত্য বাতায়ন | অনলাইন সংবাদপত্র";}
 
-const $ = id => document.getElementById(id);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const dateBn = value => {
-  if(!value) return "";
-  const d = new Date(value);
-  if(Number.isNaN(d.getTime())) return "";
-  return new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"long",year:"numeric"}).format(d);
-};
-const cleanText = value => String(value ?? "").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
-const status = (msg, kind="") => { const el=$("connectionStatus"); el.textContent=msg; el.className="system-status "+kind; };
-const isPublished = a => a.status === "published";
-const categoryMatch = (article, list) => list.split(",").map(x=>x.trim().toLocaleLowerCase()).includes(String(article.category||"").trim().toLocaleLowerCase());
+function renderHome(){
+  const list=allArticles.filter(a=>previewMode||a.status==="published").sort((a,b)=>new Date(when(b))-new Date(when(a)));
+  const lead=list.find(a=>a.featured)||list[0]||null,rest=list.filter(a=>!lead||a.id!==lead.id);
+  $("tickerText").textContent=list[0]?list[0].title:"সাহিত্য বাতায়নে স্বাগতম — নতুন লেখা শিগগিরই আসছে।";
+  $("leadStory").innerHTML=lead?`${img(lead.cover_image_url,lead.title)}<p class="k" style="margin-top:12px">${esc(lead.category||"")}</p><h1>${esc(lead.title)}</h1><p class="lx">${esc(clean(lead.excerpt||lead.content).slice(0,200))}</p><p class="m">${esc(lead.author_name||"")} · ${dateBn(when(lead))}</p>`:'<div class="empty">এখনো কোনো লেখা প্রকাশিত হয়নি।</div>';
+  $("leadStory").dataset.id=lead?lead.id:"";
+  $("leftList").innerHTML=rest.slice(0,4).map(row).join("");
+  $("rightList").innerHTML=rest.slice(4,9).map(row).join("")||'<div class="empty">আরও লেখা এলে এখানে দেখা যাবে।</div>';
+  $("latestGrid").innerHTML=rest.slice(9,15).map(card).join("")||"";
+  $("latest").hidden=!rest.slice(9,15).length;
+  $("sections").innerHTML=SECTIONS.map(s=>{const it=list.filter(a=>catIn(a,s.cats)).slice(0,4);return it.length?`<section><h2 class="h">${esc(s.title)}</h2><div class="g">${it.map(card).join("")}</div></section>`:"";}).join("");
+  $("allGrid").innerHTML=list.map(card).join("")||'<div class="empty">এখনো কোনো লেখা নেই।</div>';
+  $("allCount").textContent=list.length+"টি লেখা";
+  document.querySelectorAll("#homeView").forEach(bind);
+  $("leadStory").onclick=()=>{if(lead)location.hash=link(lead);};
+}
+function showList(title,cats){
+  const list=allArticles.filter(a=>(previewMode||a.status==="published")&&catIn(a,cats)).sort((a,b)=>new Date(when(b))-new Date(when(a)));
+  $("listTitle").textContent=title;$("listCount").textContent=list.length+"টি লেখা";
+  $("listGrid").innerHTML=list.map(card).join("")||'<div class="empty">এই বিভাগে এখনো কোনো লেখা প্রকাশিত হয়নি।</div>';
+  bind($("listGrid"));view("listView");document.title=title+" | সাহিত্য বাতায়ন";
+}
+function showSearch(q){
+  const t=norm(q);const list=allArticles.filter(a=>(previewMode||a.status==="published")&&[a.title,a.excerpt,a.content,a.category,a.author_name].some(v=>norm(v).includes(t)));
+  $("listTitle").textContent="অনুসন্ধান: "+q;$("listCount").textContent=list.length+"টি ফলাফল";
+  $("listGrid").innerHTML=list.map(card).join("")||'<div class="empty">কোনো লেখা পাওয়া যায়নি।</div>';bind($("listGrid"));view("listView");
+}
+function showArticle(key){
+  const a=allArticles.find(x=>String(x.id)===key||String(x.slug||"")===key);
+  if(!a||(!previewMode&&a.status!=="published")){$("articleBody").innerHTML='<p class="empty">লেখাটি পাওয়া যায়নি।</p><button class="back" data-back type="button">← প্রচ্ছদে ফিরুন</button>';view("articleView");return;}
+  const body=String(a.content||"").split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
+  $("articleBody").innerHTML=`<p class="k">${esc(a.category||"")}${previewMode&&a.status!=="published"?" · শুধু সম্পাদকীয় প্রিভিউ":""}</p><h1>${esc(a.title)}</h1><p class="m">${esc(a.author_name||"সাহিত্য বাতায়ন")} · ${dateBn(when(a))}</p>${safeUrl(a.cover_image_url)?`<div class="cover">${img(a.cover_image_url,a.title)}</div>`:""}<div class="body">${body}</div><button class="back" data-back type="button">← প্রচ্ছদে ফিরুন</button>`;
+  view("articleView");document.title=(a.title||"লেখা")+" | সাহিত্য বাতায়ন";
+  const d=clean(a.excerpt||a.content).slice(0,160);
+  document.querySelector('meta[name=description]').content=d;
+  $("ldJson").textContent=JSON.stringify({"@context":"https://schema.org","@type":"NewsArticle",headline:a.title,datePublished:a.published_at||a.created_at,author:{"@type":"Person",name:a.author_name||"সাহিত্য বাতায়ন"},publisher:{"@type":"Organization",name:"সাহিত্য বাতায়ন"},image:safeUrl(a.cover_image_url)||undefined,articleSection:a.category});
+  if(window.gtag)gtag('event','page_view',{page_title:a.title});
+}
+function route(){
+  const h=location.hash;let dec=s=>{try{return decodeURIComponent(s);}catch(_){return s;}};
+  if(h.startsWith("#article-"))return showArticle(dec(h.slice(9)));
+  if(h.startsWith("#cat-")){const v=dec(h.slice(5));return showList(v,[v]);}
+  if(h.startsWith("#group-")){const g=GROUPS[Number(h.slice(7))];if(g)return showList(g.name,g.values);}
+  resetMeta();view("homeView");
+  if(h.length>1){const el=document.getElementById(h.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),30);}
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{if(e.target.closest("[data-back]")){location.hash="";}});
+document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",()=>{if(location.hash.length>1&&!/^#(latest|all|epaperArchive)$/.test(location.hash)){}}));
 
-function imageMarkup(url, alt, cls="news-image"){
-  if(url) return `<div class="${cls}"><img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;image-placeholder&quot;>ছবি পাওয়া যায়নি</div>'"></div>`;
-  return `<div class="${cls}"><div class="image-placeholder">ছবি</div></div>`;
+// mega menu
+$("megaGrid").innerHTML=GROUPS.map((g,i)=>`<div><h5 data-g="${i}">${esc(g.name)}</h5>${g.items.map(it=>`<a data-c="${esc(it.value)}">${esc(it.label)}</a>`).join("")}</div>`).join("");
+$("footCats").innerHTML=GROUPS.slice(0,6).map((g,i)=>`<a href="#group-${i}">${esc(g.name)}</a>`).join("");
+const closeMega=()=>{$("mega").hidden=true;$("megaBtn").setAttribute("aria-expanded","false");};
+$("megaBtn").onclick=()=>{const o=$("mega").hidden;$("mega").hidden=!o;$("megaBtn").setAttribute("aria-expanded",String(o));};
+$("megaGrid").addEventListener("click",e=>{const c=e.target.closest("[data-c]"),g=e.target.closest("[data-g]");if(c){location.hash="#cat-"+encodeURIComponent(c.dataset.c);closeMega();}else if(g){location.hash="#group-"+g.dataset.g;closeMega();}});
+$("searchBtn").onclick=()=>{$("searchBox").classList.toggle("open");if($("searchBox").classList.contains("open"))$("searchInput").focus();};
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.value.trim())showSearch(e.target.value.trim());});
+$("themeBtn").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("sb-theme",r.dataset.theme);}catch(_){}};
+try{const t=localStorage.getItem("sb-theme");if(t)document.documentElement.dataset.theme=t;}catch(_){}
+$("todayDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date());
+
+// staff-only family menu
+function setupFamily(profile,perms){
+  const admin=profile.role==="admin";const L=[];
+  if(admin)L.push('<a href="admin.html">এডমিন প্যানেল</a>');else L.push('<a href="admin.html">সম্পাদক প্যানেল</a>');
+  L.push('<a href="#" id="pvLink">সম্পাদকীয় প্রিভিউ (চালু আছে)</a>');
+  if(admin||perms.can_ads)L.push('<a href="admin.html#tab-ads">বিজ্ঞাপন ব্যবস্থাপনা</a>');
+  if(admin||perms.can_notices)L.push('<a href="admin.html#tab-notices">নোটিশ বোর্ড</a>');
+  L.push('<button type="button" id="outBtn">লগআউট</button>');
+  $("famWho").textContent=(profile.display_name||"কর্মী")+" · "+(admin?"Admin":"সম্পাদক");
+  $("famLinks").innerHTML=L.join("");$("famBox").hidden=false;
+  $("pvLink").onclick=e=>{e.preventDefault();previewMode=!previewMode;$("pvLink").textContent="সম্পাদকীয় প্রিভিউ ("+(previewMode?"চালু আছে":"বন্ধ")+")";loadArticles();};
+  $("outBtn").onclick=async()=>{await db.auth.signOut();location.reload();};
 }
-function cardMarkup(a, side=false){
-  const title=esc(a.title), category=esc(a.category||"অন্যান্য"), excerpt=esc(cleanText(a.excerpt||a.content).slice(0,150));
-  const image=imageMarkup(a.cover_image_url,a.title,side?"news-image":"news-image");
-  return side
-    ? `<article class="side-card" data-id="${esc(a.id)}">${image}<div><span class="category">${category}</span><h3>${title}</h3><span class="meta">${dateBn(a.published_at||a.created_at)}</span></div></article>`
-    : `<article class="news-card" data-id="${esc(a.id)}">${image}<span class="category">${category}</span><h3>${title}</h3><p>${excerpt}</p><span class="meta">${esc(a.author_name||"সাহিত্য বাতায়ন")} · ${dateBn(a.published_at||a.created_at)}</span></article>`;
-}
-function leadMarkup(a){
-  if(!a) return `<div class="empty-state">এখনো কোনো প্রধান সংবাদ নির্বাচন করা হয়নি।</div>`;
-  return `<div class="lead-image">${a.cover_image_url?`<img src="${esc(a.cover_image_url)}" alt="${esc(a.title)}" loading="lazy">`:`<div class="image-placeholder">প্রধান সংবাদের ছবি</div>`}</div><span class="category">${esc(a.category||"প্রচ্ছদ সংবাদ")}</span><h1>${esc(a.title)}</h1><p class="summary">${esc(cleanText(a.excerpt||a.content).slice(0,260))}</p><span class="meta">${esc(a.author_name||"সাহিত্য বাতায়ন")} · ${dateBn(a.published_at||a.created_at)}</span>`;
-}
-function emptyMarkup(text){return `<div class="empty-state">${esc(text)}</div>`;}
-function bindArticleClicks(root=document){
-  root.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>openArticle(el.dataset.id)));
-}
-function render(){
-  const visible=allArticles.filter(a=>previewMode || isPublished(a));
-  const sorted=[...visible].sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0));
-  const featured=sorted.find(a=>a.featured) || sorted[0] || null;
-  const remaining=sorted.filter(a=>!featured || a.id!==featured.id);
-  $("leadStory").innerHTML=leadMarkup(featured);
-  $("leadStory").onclick=()=>{if(featured)openArticle(featured.id);};
-  $("breakingText").textContent=sorted[0]?("সর্বশেষ প্রকাশনা: "+sorted[0].title):"সাহিত্য বাতায়নে আপনাকে স্বাগতম — নতুন লেখা শিগগিরই প্রকাশিত হবে।";
-  $("sideStories").innerHTML=remaining.slice(0,3).map(a=>cardMarkup(a,true)).join("") || emptyMarkup("আরও লেখা প্রকাশিত হলে এখানে দেখা যাবে।");
-  $("latestGrid").innerHTML=sorted.slice(0,6).map(a=>cardMarkup(a)).join("") || emptyMarkup(previewMode?"প্রিভিউতে দেখানোর মতো কোনো লেখা নেই।":"এখনো কোনো লেখা প্রকাশিত হয়নি।");
-  document.querySelectorAll(".category-list").forEach(el=>{
-    const cats=el.dataset.category;
-    const items=sorted.filter(a=>categoryMatch(a,cats)).slice(0,3);
-    el.innerHTML=items.length?items.map(a=>`<div class="category-story" data-id="${esc(a.id)}">${esc(a.title)}<small>${esc(a.category||"")} · ${dateBn(a.published_at||a.created_at)}</small></div>`).join(""):emptyMarkup("এই বিভাগে এখনো কোনো লেখা প্রকাশিত হয়নি।");
-  });
-  $("allGrid").innerHTML=sorted.map(a=>cardMarkup(a)).join("") || emptyMarkup("এখনো কোনো লেখা নেই।");
-  $("resultCount").textContent=`${sorted.length}টি লেখা`;
-  $("listingTitle").textContent=previewMode?"সব লেখা (প্রিভিউসহ)":"সকল প্রকাশনা";
-  bindArticleClicks();
-  $("featuredSection").hidden=false;
-  $("latest").hidden=false;
-  $("literature").hidden=false;
-  document.querySelector(".category-section").hidden=false;
-  $("all").hidden=false;
-}
+$("famBtn").onclick=e=>{e.stopPropagation();const o=$("famDd").hidden;$("famDd").hidden=!o;$("famBtn").setAttribute("aria-expanded",String(o));};
+document.addEventListener("click",e=>{if(!e.target.closest("#famBox"))$("famDd").hidden=true;});
+
+// data
 async function loadArticles(){
-  status("Supabase থেকে প্রকাশিত লেখা আনা হচ্ছে…");
-  let query=db.from("articles").select("id,slug,title,category,author_name,excerpt,content,cover_image_url,status,featured,published_at,created_at").order("published_at",{ascending:false,nullsFirst:false}).limit(100);
-  if(!previewMode) query=query.eq("status","published");
-  const {data,error}=await query;
-  if(error){status("লেখা আনা যায়নি: "+error.message,"error");return;}
-  allArticles=data||[];
-  render();
-  if(location.hash.startsWith("#article-")){
-    let route=location.hash.slice("#article-".length);
-    try{route=decodeURIComponent(route);}catch(_e){}
-    openArticle(route,false);
-  }
-  status(previewMode?"প্রিভিউ মোড চালু — প্রকাশিত ও অনুমোদিত অভ্যন্তরীণ লেখা দেখানো হচ্ছে।":"সংযোগ সফল — প্রকাশিত লেখা দেখানো হচ্ছে।","ok");
+  sys("লেখা আনা হচ্ছে…");
+  let q=db.from("articles").select("id,slug,title,category,author_name,excerpt,content,cover_image_url,status,featured,published_at,created_at").order("published_at",{ascending:false,nullsFirst:false}).limit(150);
+  if(!previewMode)q=q.eq("status","published");
+  const {data,error}=await q;
+  if(error){sys("লেখা আনা যায়নি: "+error.message,"error");return;}
+  allArticles=data||[];renderHome();route();
+  sys(previewMode?"সম্পাদকীয় প্রিভিউ চালু — Draft/Pending লেখাও দেখানো হচ্ছে।":"");
 }
-function scrollArticleToTop(){
-  // Article view sits first in the content flow; force the viewport to its top.
-  document.documentElement.style.scrollBehavior="auto";
-  document.body.style.scrollBehavior="auto";
-  window.scrollTo(0,0);
-  document.documentElement.scrollTop=0;
-  document.body.scrollTop=0;
-  requestAnimationFrame(()=>{
-    window.scrollTo(0,0);
-    document.documentElement.scrollTop=0;
-    document.body.scrollTop=0;
-  });
-  setTimeout(()=>window.scrollTo(0,0),80);
+function adHtml(a){const u=safeUrl(a.image_url);if(!u)return"";const l=safeUrl(a.link_url);const im=`<img src="${esc(u)}" alt="${esc(a.title||"বিজ্ঞাপন")}" loading="lazy">`;return`<div class="ad">${l?`<a href="${esc(l)}" target="_blank" rel="sponsored noopener">${im}</a>`:im}<small>বিজ্ঞাপন</small></div>`;}
+const live=r=>{const n=Date.now();return(!r.starts_at||new Date(r.starts_at)<=n)&&(!r.ends_at||new Date(r.ends_at)>=n);};
+async function loadNotices(){
+  const {data,error}=await db.from("notices").select("id,title,body,image_url,file_url,priority,is_active,starts_at,ends_at,created_at").eq("is_active",true).order("priority",{ascending:false}).limit(8);
+  const box=$("noticeBox");if(error){box.innerHTML='<div class="empty">নোটিশ এখন দেখানো যাচ্ছে না।</div>';return;}
+  const it=(data||[]).filter(live).slice(0,5);
+  box.innerHTML=it.map(n=>`<div class="nt"><b>${esc(n.title)}</b><span class="m">${esc(clean(n.body).slice(0,140))}</span>${safeUrl(n.file_url)?` <a class="m" href="${esc(n.file_url)}" target="_blank" rel="noopener" style="color:var(--red)">বিস্তারিত</a>`:""}</div>`).join("")||'<div class="empty">কোনো নোটিশ নেই।</div>';
 }
-function openArticle(id, updateHistory=true){
-  const key=String(id||"");
-  const a=allArticles.find(x=>String(x.id)===key || String(x.slug||"")===key);
-  if(!a)return;
-  if(!previewMode && !isPublished(a))return;
-  currentArticle=a;
-  $("featuredSection").hidden=true;$("latest").hidden=true;$("literature").hidden=true;
-  document.querySelector(".category-section").hidden=true;$("all").hidden=true;
-  const content=String(a.content||"").split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
-  $("articleContent").innerHTML=`<span class="category">${esc(a.category||"")}</span>${previewMode&&!isPublished(a)?'<span class="preview-label">শুধু সম্পাদকীয় প্রিভিউ</span>':""}<h1>${esc(a.title)}</h1><div class="article-meta">${esc(a.author_name||"সাহিত্য বাতায়ন")} · ${dateBn(a.published_at||a.created_at)}</div>${a.cover_image_url?`<img class="article-cover" src="${esc(a.cover_image_url)}" alt="${esc(a.title)}">`:""}<div class="article-body">${content||"<p>এই লেখার মূল অংশ পাওয়া যায়নি।</p>"}</div>`;
-  $("articleView").hidden=false;
-  const route="article-"+encodeURIComponent(a.slug||a.id);
-  if(updateHistory && location.hash!=="#"+route) history.pushState({articleRoute:route},"",location.pathname+location.search+"#"+route);
-  document.title=(a.title||"লেখা")+" | সাহিত্য বাতায়ন";
-  scrollArticleToTop();
-}
-function closeArticle(updateHistory=true){
-  $("articleView").hidden=true;
-  $("featuredSection").hidden=false;$("latest").hidden=false;$("literature").hidden=false;
-  document.querySelector(".category-section").hidden=false;$("all").hidden=false;
-  currentArticle=null;
-  document.title="সাহিত্য বাতায়ন | অনলাইন সংবাদপত্র";
-  if(updateHistory && location.hash.startsWith("#article-")) history.pushState({},"",location.pathname+location.search);
-  scrollArticleToTop();
-}
-window.addEventListener("popstate",()=>{
-  let route=location.hash.replace(/^#article-/ ,"");
-  try{route=decodeURIComponent(route);}catch(_e){}
-  if(location.hash.startsWith("#article-")) openArticle(route,false);
-  else if(currentArticle) closeArticle(false);
-});
-$("backHome").addEventListener("click",closeArticle);
-
-function toggleSearch(){
-  $("searchBox").classList.toggle("open");
-  if($("searchBox").classList.contains("open")) $("searchInput").focus();
-}
-function toggleMenu(){$("mainNav").classList.toggle("open");}
-function searchNews(){
-  const q=$("searchInput").value.trim().toLocaleLowerCase();
-  const matches=allArticles.filter(a=>(previewMode||isPublished(a)) && [a.title,a.excerpt,a.content,a.category,a.author_name].some(v=>String(v||"").toLocaleLowerCase().includes(q)));
-  $("listingTitle").textContent=q?`অনুসন্ধান: ${q}`:"সকল প্রকাশনা";
-  $("allGrid").innerHTML=matches.map(a=>cardMarkup(a)).join("")||emptyMarkup("কোনো লেখা পাওয়া যায়নি।");
-  $("resultCount").textContent=`${matches.length}টি ফলাফল`;
-  $("all").hidden=false;bindArticleClicks($("allGrid"));$("all").scrollIntoView({behavior:"smooth"});
-}
-// ই-পেপার আর্কাইভ: epaper_issues টেবিল থেকে শুধু প্রকাশিত সংখ্যা দেখায়।
-let epaperRows=[];
-const epaperEsc = value => esc(value==null?"":String(value));
-function epaperDate(value){if(!value)return "তারিখ উল্লেখ নেই";const d=new Date(value);return Number.isNaN(d.getTime())?epaperEsc(value):new Intl.DateTimeFormat("bn-BD",{year:"numeric",month:"long",day:"numeric"}).format(d);}
-function renderEpaper(){
-  const grid=$("epaperGrid");
-  if(!epaperRows.length){grid.innerHTML=emptyMarkup("এখনো কোনো ই-পেপার সংখ্যা প্রকাশিত হয়নি।");return;}
-  grid.innerHTML=epaperRows.map((issue,i)=>{
-    const cover=issue.cover_image_url?`<img class="epaper-cover" src="${epaperEsc(issue.cover_image_url)}" alt="${epaperEsc(issue.title)} প্রচ্ছদ" loading="lazy">`:`<div class="epaper-cover-empty">${epaperEsc(issue.title||"সাহিত্য বাতায়ন")}</div>`;
-    return `<article class="epaper-card">${cover}<div class="epaper-card-body"><h3>${epaperEsc(issue.title||"ই-পেপার")}</h3><p>${issue.issue_no?"সংখ্যা: "+epaperEsc(issue.issue_no)+" · ":""}${epaperDate(issue.edition_date)}</p>${issue.subtitle?`<p>${epaperEsc(issue.subtitle)}</p>`:""}${issue.description?`<p>${epaperEsc(issue.description).slice(0,150)}</p>`:""}<div class="epaper-actions">${issue.html_url?`<button type="button" data-epaper-read="${i}">অনলাইনে পড়ুন</button>`:""}${issue.pdf_url?`<a class="pdf" href="${epaperEsc(issue.pdf_url)}" target="_blank" rel="noopener">PDF ডাউনলোড</a>`:""}</div></div></article>`;
-  }).join("");
+async function loadAds(){
+  const {data,error}=await db.from("advertisements").select("id,title,image_url,link_url,placement,is_active,starts_at,ends_at").eq("is_active",true).limit(30);
+  if(error)return;const by=p=>(data||[]).filter(a=>live(a)&&a.placement===p);
+  $("adTop").innerHTML=by("top").slice(0,1).map(adHtml).join("");
+  $("adSide").innerHTML=by("side").concat(by("portrait")).slice(0,2).map(adHtml).join("");
+  $("adBottom").innerHTML=by("bottom").slice(0,1).map(adHtml).join("");
 }
 async function loadEpaper(){
-  const statusEl=$("epaperStatus");
-  try{
-    const {data,error}=await db.from("epaper_issues").select("id,issue_no,title,subtitle,description,cover_image_url,pdf_url,html_url,edition_date,is_published,published_at,created_at").eq("is_published",true).order("edition_date",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false}).limit(60);
-    if(error)throw error;
-    epaperRows=data||[];renderEpaper();statusEl.textContent=epaperRows.length?`${epaperRows.length}টি প্রকাশিত সংখ্যা`:"ই-পেপার আর্কাইভ প্রস্তুত — নতুন সংখ্যা শিগগিরই প্রকাশিত হবে।";
-  }catch(err){statusEl.textContent="ই-পেপার আর্কাইভ এখন লোড করা যাচ্ছে না। Supabase-এ epaper_issues টেবিল ও public read policy সেটআপ প্রয়োজন।";$("epaperGrid").innerHTML=emptyMarkup("আর্কাইভের ডেটাবেজ সংযোগ প্রস্তুত নয়।");console.warn("Epaper archive:",err.message);}
+  const {data,error}=await db.from("epaper_issues").select("id,issue_no,title,subtitle,cover_image_url,pdf_url,html_url,edition_date,is_published").eq("is_published",true).order("edition_date",{ascending:false,nullsFirst:false}).limit(24);
+  if(error){$("epStatus").textContent="ই-পেপার এখন লোড করা যাচ্ছে না।";return;}
+  epRows=data||[];$("epStatus").textContent=epRows.length?epRows.length+"টি সংখ্যা":"নতুন সংখ্যা শিগগিরই আসছে।";
+  $("epGrid").innerHTML=epRows.map((x,i)=>`<div class="ec">${safeUrl(x.cover_image_url)?`<img src="${esc(x.cover_image_url)}" alt="${esc(x.title)}" loading="lazy">`:`<div class="ph3">${esc(x.title||"ই-পেপার")}</div>`}<h3>${esc(x.title||"ই-পেপার")}</h3><p>${x.issue_no?"সংখ্যা "+esc(x.issue_no)+" · ":""}${dateBn(x.edition_date)}</p>${safeUrl(x.html_url)?`<button class="btn" type="button" data-ep="${i}">অনলাইনে পড়ুন</button> `:""}${safeUrl(x.pdf_url)?`<a class="btn o" href="${esc(x.pdf_url)}" target="_blank" rel="noopener">PDF</a>`:""}</div>`).join("");
 }
-function openEpaper(index){
-  const issue=epaperRows[Number(index)];if(!issue||!issue.html_url)return;
-  const frame=$("epaperFrame"),reader=$("epaperReader");
-  $("epaperReaderTitle").textContent=issue.title||"ই-পেপার";
-  $("epaperReaderMeta").textContent=[issue.issue_no?"সংখ্যা "+issue.issue_no:"",epaperDate(issue.edition_date)].filter(Boolean).join(" · ");
-  const htmlLink=$("epaperHtmlLink");if(issue.html_url){htmlLink.href=issue.html_url;htmlLink.hidden=false;}else{htmlLink.hidden=true;htmlLink.removeAttribute("href");}
-  const pdf=$("epaperPdfLink");if(issue.pdf_url){pdf.href=issue.pdf_url;pdf.hidden=false;}else{pdf.hidden=true;pdf.removeAttribute("href");}
-  frame.src=issue.html_url;reader.hidden=false;reader.scrollIntoView({behavior:"smooth",block:"start"});
-}
-$("epaperGrid").addEventListener("click",e=>{const b=e.target.closest("[data-epaper-read]");if(b)openEpaper(b.dataset.epaperRead);});
-$("epaperClose").addEventListener("click",()=>{$("epaperFrame").src="about:blank";$("epaperReader").hidden=true;});
+$("epGrid").addEventListener("click",e=>{const b=e.target.closest("[data-ep]");if(!b)return;const x=epRows[Number(b.dataset.ep)];
+  $("epTitle").textContent=x.title||"ই-পেপার";$("epMeta").textContent=[x.issue_no?"সংখ্যা "+x.issue_no:"",dateBn(x.edition_date)].filter(Boolean).join(" · ");
+  const p=$("epPdf");if(safeUrl(x.pdf_url)){p.href=x.pdf_url;p.hidden=false;}else p.hidden=true;
+  $("epFrame").src=x.html_url;$("epReader").hidden=false;$("epReader").scrollIntoView({behavior:"smooth"});});
+$("epClose").onclick=()=>{$("epFrame").src="about:blank";$("epReader").hidden=true;};
 
-const now=new Date();
-$("todayDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(now);
-
-$("previewToggle").addEventListener("click",()=>{
-  $("previewPanel").classList.toggle("open");
-  $("familyDropdown").hidden = true;
-  $("familyMenuToggle").setAttribute("aria-expanded","false");
-  $("previewPanel").scrollIntoView({behavior:"smooth",block:"center"});
-});
-$("categoryMenuToggle").addEventListener("click",()=>{
-  const panel=$("categoryMegaMenu"), willOpen=panel.hidden;
-  panel.hidden=!willOpen;
-  $("categoryMenuToggle").setAttribute("aria-expanded",String(willOpen));
-});
-$("closeMegaMenu").addEventListener("click",()=>{
-  $("categoryMegaMenu").hidden=true;
-  $("categoryMenuToggle").setAttribute("aria-expanded","false");
-});
-$("familyMenuToggle").addEventListener("click",()=>{
-  const menu=$("familyDropdown"),willOpen=menu.hidden;
-  menu.hidden=!willOpen;
-  $("familyMenuToggle").setAttribute("aria-expanded",String(willOpen));
-});
-document.addEventListener("click",e=>{
-  if(!e.target.closest("#familyMenu")){$("familyDropdown").hidden=true;$("familyMenuToggle").setAttribute("aria-expanded","false");}
-});
-document.querySelectorAll("#categoryMegaMenu a").forEach(a=>a.addEventListener("click",()=>{
-  $("categoryMegaMenu").hidden=true;$("categoryMenuToggle").setAttribute("aria-expanded","false");
-}));
-$("previewLoginBtn").addEventListener("click",async()=>{
-  const email=$("previewEmail").value.trim(),password=$("previewPassword").value;
-  $("previewMessage").textContent="লগইন যাচাই হচ্ছে…";
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){$("previewMessage").textContent="লগইন হয়নি: "+error.message;return;}
-  const user=data.user;
-  const {data:profile,error:profileError}=await db.from("profiles").select("role,display_name").eq("id",user.id).maybeSingle();
-  if(profileError || !profile || !["admin","editor"].includes(String(profile.role||"").toLowerCase())){
-    await db.auth.signOut();$("previewMessage").textContent="এই অ্যাকাউন্টের Admin/Editor অনুমতি নেই।";return;
-  }
-  previewMode=true;
-  $("previewLogin").hidden=true;$("previewSession").hidden=false;
-  $("previewWho").textContent=(profile.display_name||user.email)+" — সম্পাদকীয় প্রিভিউ";
-  $("previewMessage").textContent="Draft/Pending সহ আপনার অনুমতিপ্রাপ্ত লেখা দেখানো হচ্ছে।";
-  await loadArticles();
-});
-$("previewLogoutBtn").addEventListener("click",async()=>{
-  await db.auth.signOut();previewMode=false;
-  $("previewLogin").hidden=false;$("previewSession").hidden=true;
-  $("previewPassword").value="";$("previewMessage").textContent="প্রিভিউ বন্ধ করা হয়েছে।";
-  await loadArticles();
-});
 async function init(){
   const {data:{session}}=await db.auth.getSession();
   if(session){
-    const {data:profile}=await db.from("profiles").select("role,display_name").eq("id",session.user.id).maybeSingle();
-    if(profile && ["admin","editor"].includes(String(profile.role||"").toLowerCase())){
-          previewMode=true;$("previewLogin").hidden=true;$("previewSession").hidden=false;
-      $("previewWho").textContent=(profile.display_name||session.user.email)+" — সম্পাদকীয় প্রিভিউ";
-    } else {await db.auth.signOut();}
+    const {data:p}=await db.from("profiles").select("role,display_name").eq("id",session.user.id).maybeSingle();
+    if(p&&["admin","editor"].includes(String(p.role).toLowerCase())){
+      let perms={};if(p.role==="editor"){const {data:pm}=await db.from("editor_permissions").select("*").eq("user_id",session.user.id).maybeSingle();perms=pm||{};}
+      staff=p;previewMode=true;setupFamily(p,perms);
+    }
   }
-  await loadArticles();
-  await loadEpaper();
+  await loadArticles();loadNotices();loadAds();loadEpaper();
 }
 init();
 </script>
