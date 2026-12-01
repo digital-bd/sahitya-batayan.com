@@ -160,6 +160,12 @@ textarea{min-height:150px;resize:vertical}.row{display:grid;grid-template-column
       <div class="actions" style="align-items:center"><span class="muted">ডিজাইন ও সম্পাদনা</span><button id="epResetMeta" class="btn light" type="button">ডিজাইনার পুনরায় লোড</button></div>
       <iframe id="epDesigner" title="সাহিত্য বাতায়ন ই-পেপার ডিজাইনার" sandbox="allow-scripts allow-downloads allow-modals allow-forms" style="display:block;width:100%;height:980px;border:1px solid var(--line);border-radius:12px;background:#f3f4f1"></iframe>
       <div class="actions" style="margin-top:14px"><button id="epPublishGenerated" class="btn" type="button">HTML + PDF তৈরি ও প্রকাশ</button></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+      <h3>নিজের তৈরি ই-পেপার আপলোড</h3>
+      <p class="muted">ডিজাইনার ছাড়াই নিজের তৈরি সম্পূর্ণ একটি HTML ফাইল (ছবি ও স্টাইল ভেতরেই থাকবে) আপলোড করুন। উপরের শিরোনাম, সংখ্যা ও তারিখের ঘরগুলো এখানেও ব্যবহার হবে। PDF ও প্রচ্ছদ ছবি ঐচ্ছিক।</p>
+      <div class="row"><div><label>HTML ফাইল *</label><input id="epManualHtml" type="file" accept=".html,.htm,text/html"></div><div><label>PDF ফাইল (ঐচ্ছিক)</label><input id="epManualPdf" type="file" accept="application/pdf,.pdf"></div></div>
+      <div class="row"><div><label>প্রচ্ছদ ছবি (ঐচ্ছিক)</label><input id="epManualCover" type="file" accept="image/*"></div><div><label style="display:flex;gap:8px;align-items:center;margin-top:30px;font-weight:500"><input id="epManualPublish" type="checkbox" checked style="width:auto"> আপলোডের সাথেই প্রকাশ করুন</label></div></div>
+      <div class="actions"><button id="epManualBtn" class="btn" type="button">নিজের HTML আপলোড ও সংরক্ষণ</button></div>
       <div id="epMsg" class="status hidden"></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>আপলোড করা সংখ্যা</h3><div id="epList"><div class="empty">তালিকা লোড হচ্ছে…</div></div>
     </section>
 
@@ -419,7 +425,7 @@ coverFileInput.addEventListener("change", async function () {
       const authUser=authData?.user;
       if(!authUser?.id) throw new Error("Supabase Auth session পাওয়া যায়নি। আবার লগইন করুন।");
       if(currentUser?.id!==authUser.id) throw new Error("Admin Panel-এর user ID ও Supabase Auth user ID মিলছে না। লগআউট করে আবার লগইন করুন।");
-      if(currentRole!=="admin") throw new Error("ই-পেপার প্রকাশের অনুমতি শুধু Admin-এর আছে। বর্তমান role: "+(currentRole||"অজানা"));
+      if(!can("epaper")) throw new Error("ই-পেপার প্রকাশের অনুমতি আপনার নেই। বর্তমান role: "+(currentRole||"অজানা"));
       // Check the exact helper used by the INSERT RLS policy under this browser JWT.
       const {data:rlsAllowed,error:rlsCheckError}=await db.rpc("is_editor_or_admin");
       if(!rlsCheckError && rlsAllowed===false) throw new Error("Supabase-এর is_editor_or_admin() এই লগইন সেশনকে অনুমতি দিচ্ছে না। profiles role এবং SQL function যাচাই করতে হবে।");
@@ -445,6 +451,38 @@ coverFileInput.addEventListener("change", async function () {
     return db.storage.from("epaper-files").getPublicUrl(data.path).data.publicUrl;
   }
   async function saveEpaper(){ say("epMsg","এখন ডিজাইনারের ‘HTML + PDF তৈরি ও প্রকাশ’ বাটন ব্যবহার করুন।","error"); }
+  $("epManualBtn").addEventListener("click",async()=>{
+    const btn=$("epManualBtn");
+    try{
+      btn.disabled=true;
+      if(!can("epaper"))throw new Error("ই-পেপার আপলোডের অনুমতি আপনার নেই।");
+      const title=$("epTitle").value.trim(),issueNo=$("epNo").value.trim(),date=$("epDate").value;
+      if(!title)throw new Error("সংখ্যার শিরোনাম লিখুন।");
+      if(!issueNo)throw new Error("সংখ্যা / Issue No. লিখুন।");
+      if(!date)throw new Error("প্রকাশ/সংখ্যার তারিখ দিন।");
+      const h=$("epManualHtml").files[0],p=$("epManualPdf").files[0],c=$("epManualCover").files[0],MB=1024*1024;
+      if(!h)throw new Error("HTML ফাইল বেছে নিন।");
+      if(!/\.html?$/i.test(h.name))throw new Error("HTML ফাইলের নাম .html বা .htm দিয়ে শেষ হতে হবে।");
+      if(h.size>45*MB)throw new Error("HTML ফাইল ৪৫ MB-র বেশি হতে পারবে না (এখন "+(h.size/MB).toFixed(1)+" MB)।");
+      if(p&&(!/\.pdf$/i.test(p.name)||p.size>45*MB))throw new Error("PDF ঠিক নয় বা ৪৫ MB-র বেশি।");
+      if(c&&(!c.type.startsWith("image/")||c.size>5*MB))throw new Error("প্রচ্ছদ ছবি হতে হবে এবং ৫ MB-র কম।");
+      const head=(await h.slice(0,4096).text()).toLowerCase();
+      if(!head.includes("<html")&&!head.includes("<!doctype"))throw new Error("ফাইলটি HTML পাতা মনে হচ্ছে না।");
+      const {data:au,error:ae}=await db.auth.getUser();
+      if(ae||!au?.user)throw new Error("লগইন সেশন পাওয়া যায়নি। আবার লগইন করুন।");
+      say("epMsg","আপলোড হচ্ছে… ফাইল বড় হলে একটু সময় লাগবে।","ok");
+      const htmlUrl=await uploadEpaperObject(h,"issues/html","text/html; charset=utf-8");
+      const pdfUrl=p?await uploadEpaperObject(p,"issues/pdf","application/pdf"):null;
+      const coverUrl=c?await uploadEpaperObject(c,"issues/cover",c.type):null;
+      const pub=$("epManualPublish").checked,now=new Date().toISOString();
+      const {error}=await db.from("epaper_issues").insert({title,issue_no:issueNo,subtitle:$("epSubtitle").value.trim()||null,description:$("epDescription").value.trim()||null,edition_date:date,html_url:htmlUrl,pdf_url:pdfUrl,cover_image_url:coverUrl,created_by:au.user.id,is_published:pub,published_at:pub?now:null,updated_at:now});
+      if(error)throw error;
+      say("epMsg","ই-পেপার সংরক্ষিত হয়েছে"+(pub?" এবং প্রকাশিত।":" (খসড়া হিসেবে)।"),"ok");
+      ["epManualHtml","epManualPdf","epManualCover"].forEach(i=>$(i).value="");
+      await loadEpaperAdmin();
+    }catch(err){say("epMsg","আপলোড ব্যর্থ: "+(err.message||err),"error");}
+    finally{btn.disabled=false;}
+  });
   async function loadEpaperAdmin(){
     if(!db||!currentUser)return;
     const box=$("epList");if(!box)return;
