@@ -53,7 +53,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button{font:inheri
 <div class="sbox" id="searchBox"><div class="w"><input id="searchInput" type="search" placeholder="লেখা, লেখক বা বিভাগ খুঁজুন…"></div></div>
 <nav class="nav"><div class="w">
 <button class="bt" type="button" id="megaBtn" aria-expanded="false">☰ বিভাগ</button>
-<a href="#">প্রচ্ছদ</a><a href="#latest" data-home>সর্বশেষ</a><a href="#all" data-home>সকল প্রকাশনা</a><a href="#epaperArchive" data-home>ই-পেপার</a>
+<a href="#">প্রচ্ছদ</a><a href="#latest" data-home>সর্বশেষ</a><a href="#all" data-home>সকল প্রকাশনা</a><a href="epaper.html">ই-পেপার</a>
 <div class="fam" id="famBox" hidden><button type="button" id="famBtn" aria-expanded="false">সাহিত্য বাতায়ন পরিবার ⋮</button>
 <div class="dd" id="famDd" hidden><p class="m" id="famWho"></p><div id="famLinks"></div></div></div>
 </div><div class="mg" id="mega" hidden><div class="w"><div class="grid" id="megaGrid"></div></div></div></nav>
@@ -72,7 +72,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button{font:inheri
 <section id="latest"><h2 class="h">নতুন লেখা<a href="#all" data-home>সব দেখুন →</a></h2><div class="g" id="latestGrid"></div></section>
 <div id="sections" style="display:grid;gap:32px;margin-top:32px"></div>
 <div id="adBottom"></div>
-<section class="ep" id="epaperArchive"><h2 class="h">ই-পেপার আর্কাইভ<span class="m" id="epStatus" style="color:#fff"></span></h2><div class="eg" id="epGrid"></div>
+<section class="ep" id="epaperArchive"><h2 class="h">ই-পেপার আর্কাইভ<span class="m" id="epStatus" style="color:#fff"></span><a href="epaper.html">সব সংখ্যা →</a></h2><div class="eg" id="epGrid"></div>
 <div class="er" id="epReader" hidden style="color:var(--ink)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong id="epTitle"></strong><span><a class="btn o" id="epPdf" target="_blank" rel="noopener" hidden>PDF দেখুন / ডাউনলোড</a> <button class="btn o" id="epClose" type="button">বন্ধ করুন</button></span></div><p class="m" id="epMeta"></p><iframe id="epFrame" title="ই-পেপার" sandbox="allow-scripts allow-popups" src="about:blank"></iframe></div></section>
 <section id="all" style="margin-top:32px"><h2 class="h"><span id="allTitle">সকল প্রকাশনা</span><span class="m" id="allCount"></span></h2><div class="g" id="allGrid"></div></section>
 </div>
@@ -224,7 +224,7 @@ async function loadEpaper(){
   const {data,error}=await db.from("epaper_issues").select("id,issue_no,title,subtitle,cover_image_url,pdf_url,html_url,edition_date,is_published").eq("is_published",true).order("edition_date",{ascending:false,nullsFirst:false}).limit(24);
   if(error){$("epStatus").textContent="ই-পেপার এখন লোড করা যাচ্ছে না।";return;}
   epRows=data||[];$("epStatus").textContent=epRows.length?epRows.length+"টি সংখ্যা":"নতুন সংখ্যা শিগগিরই আসছে।";
-  $("epGrid").innerHTML=epRows.map((x,i)=>`<div class="ec">${safeUrl(x.cover_image_url)?`<img src="${esc(x.cover_image_url)}" alt="${esc(x.title)}" loading="lazy">`:`<div class="ph3">${esc(x.title||"ই-পেপার")}</div>`}<h3>${esc(x.title||"ই-পেপার")}</h3><p>${x.issue_no?"সংখ্যা "+esc(x.issue_no)+" · ":""}${dateBn(x.edition_date)}</p>${safeUrl(x.html_url)?`<button class="btn" type="button" data-ep="${i}">অনলাইনে পড়ুন</button> `:""}${safeUrl(x.pdf_url)?`<a class="btn o" href="${esc(x.pdf_url)}" target="_blank" rel="noopener">PDF</a>`:""}</div>`).join("");
+  $("epGrid").innerHTML=epRows.map((x,i)=>`<div class="ec">${safeUrl(x.cover_image_url)?`<img src="${esc(x.cover_image_url)}" alt="${esc(x.title)}" loading="lazy">`:`<div class="ph3">${esc(x.title||"ই-পেপার")}</div>`}<h3>${esc(x.title||"ই-পেপার")}</h3><p>${x.issue_no?"সংখ্যা "+esc(x.issue_no)+" · ":""}${dateBn(x.edition_date)}</p><a class="btn" href="epaper.html#issue-${esc(x.id)}">অনলাইনে পড়ুন</a> ${safeUrl(x.pdf_url)?`<a class="btn o" href="${esc(x.pdf_url)}" target="_blank" rel="noopener">PDF</a>`:""}</div>`).join("");
 }
 $("epGrid").addEventListener("click",e=>{const b=e.target.closest("[data-ep]");if(!b)return;const x=epRows[Number(b.dataset.ep)];
   $("epTitle").textContent=x.title||"ই-পেপার";$("epMeta").textContent=[x.issue_no?"সংখ্যা "+x.issue_no:"",dateBn(x.edition_date)].filter(Boolean).join(" · ");

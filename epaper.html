@@ -1,8 +1,131 @@
-<!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ই-পেপার | সাহিত্য বাতায়ন</title><meta name="description" content="সাহিত্য বাতায়নের সাপ্তাহিক ই-পেপার সংখ্যা ও ডিজিটাল আর্কাইভ।"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
-:root{--red:#941f2b;--navy:#172b46;--gold:#b99651;--ink:#20242a;--muted:#73777d;--line:#e6e2dc;--soft:#f7f5f1}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:'Noto Sans Bengali',sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}.top{background:var(--navy);color:#fff;padding:8px 16px;font-size:13px}.wrap{width:min(1120px,calc(100% - 30px));margin:auto}.mast{padding:22px 0;border-bottom:3px solid var(--red);display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:800 clamp(28px,5vw,44px) 'Noto Serif Bengali',serif;color:var(--red)}.mast a.back{border:1px solid var(--line);padding:8px 12px;border-radius:4px;color:var(--navy)}h1{font:800 27px 'Noto Serif Bengali',serif;color:var(--navy);margin:25px 0 5px}.intro{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{border:1px solid var(--line);background:#fff;padding:14px;border-radius:6px}.cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft);border:1px solid var(--line)}.card h2{font:700 18px 'Noto Serif Bengali',serif;color:var(--navy);margin:10px 0 3px}.meta{font-size:12px;color:var(--muted)}.desc{font-size:13px;color:#505762}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{display:inline-block;padding:8px 12px;background:var(--red);color:#fff;border-radius:4px;font-size:13px;font-weight:700}.btn.alt{background:var(--navy)}.reader{margin:20px 0;border:1px solid var(--line);background:var(--soft);padding:12px}.reader iframe{width:100%;height:min(78vh,900px);border:0;background:#fff}.empty{padding:30px;text-align:center;color:var(--muted);background:var(--soft)}footer{margin-top:50px;padding:22px;background:var(--navy);color:#fff;text-align:center;font-size:13px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}.mast{align-items:flex-start;flex-direction:column}.mast a.back{align-self:flex-end}}
-</style></head><body><div class="top">সাহিত্য, সংবাদ ও মননের দর্পণ</div><header class="wrap mast"><a class="brand" href="index.html">সাহিত্য বাতায়ন</a><a class="back" href="index.html">← প্রচ্ছদে ফিরুন</a></header><main class="wrap"><h1>সাপ্তাহিক ই-পেপার</h1><p class="intro">প্রতি সপ্তাহের প্রকাশিত সংখ্যা পড়ুন, PDF ডাউনলোড করুন এবং পুরোনো সংখ্যার আর্কাইভ ঘুরে দেখুন।</p><div id="issueList" class="grid"><div class="empty">ই-পেপার আনা হচ্ছে…</div></div><section id="reader" class="reader" hidden></section></main><footer>© সাহিত্য বাতায়ন · সাপ্তাহিক ডিজিটাল প্রকাশনা</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const db=window.supabase.createClient('https://wiaovopnunhdzcjfchkv.supabase.co','sb_publishable_A4bEGZp8sZyRBTC1MmY61A_wFWf6Eld');const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const date=s=>s?new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(new Date(s)):'';function safeUrl(s){if(!s)return '';try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
-async function load(){const {data,error}=await db.from('epaper_issues').select('id,issue_no,title,subtitle,description,cover_image_url,pdf_url,html_url,edition_date').eq('is_published',true).order('edition_date',{ascending:false}).limit(200);if(error){$('issueList').innerHTML='<div class="empty">ই-পেপার লোড করা যায়নি। ডেটাবেস Migration ও RLS Policy যাচাই করুন।<br>'+esc(error.message)+'</div>';return}const rows=data||[];$('issueList').innerHTML=rows.map(x=>`<article class="card"><img class="cover" src="${esc(safeUrl(x.cover_image_url)||'')}" alt="${esc(x.title)}" onerror="this.style.display='none'"><div class="meta">${esc(x.issue_no)} · ${date(x.edition_date)}</div><h2>${esc(x.title)}</h2><div class="meta">${esc(x.subtitle||'')}</div><p class="desc">${esc(x.description||'')}</p><div class="actions">${x.pdf_url?`<button class="btn" data-pdf="${esc(safeUrl(x.pdf_url))}">PDF পড়ুন</button><a class="btn alt" href="${esc(safeUrl(x.pdf_url))}" target="_blank" rel="noopener">PDF ডাউনলোড</a>`:''}${x.html_url?`<button class="btn alt" data-html="${esc(safeUrl(x.html_url))}" data-title="${esc(x.title)}">HTML পড়ুন</button>`:''}</div></article>`).join('')||'<div class="empty">এখনো কোনো ই-পেপার সংখ্যা প্রকাশিত হয়নি।</div>';const id=new URLSearchParams(location.search).get('id');if(id){const item=rows.find(x=>x.id===id);if(item){if(item.pdf_url)openPdf(item);else if(item.html_url)openHtml(item.html_url,item.title);}}}
-function openPdf(x){const u=safeUrl(x.pdf_url);if(!u)return;const reader=$('reader');reader.hidden=false;reader.innerHTML=`<h2>${esc(x.issue_no)} · ${esc(x.title)}</h2><iframe title="ই-পেপার PDF" src="${esc(u)}#toolbar=1&navpanes=0"></iframe>`;reader.scrollIntoView({behavior:'smooth'});}function openHtml(url,title){const u=safeUrl(url);if(!u)return;const reader=$('reader');reader.hidden=false;reader.innerHTML=`<h2>${esc(title)}</h2><iframe title="ই-পেপার HTML" sandbox src="${esc(u)}" style="width:100%;height:80vh;border:0;background:#fff"></iframe>`;reader.scrollIntoView({behavior:'smooth'});}document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf]');if(b){const u=safeUrl(b.dataset.pdf);if(u){$('reader').hidden=false;$('reader').innerHTML=`<h2>ই-পেপার PDF</h2><iframe title="ই-পেপার PDF" src="${esc(u)}#toolbar=1&navpanes=0"></iframe>`;$('reader').scrollIntoView({behavior:'smooth'});}}const h=e.target.closest('[data-html]');if(h)openHtml(h.dataset.html,h.dataset.title||'ই-পেপার');});load();
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ই-পেপার | সাহিত্য বাতায়ন</title>
+<meta name="description" content="সাহিত্য বাতায়নের ডিজিটাল ই-পেপার — সব সংখ্যা অনলাইনে পড়ুন বা PDF দেখুন।">
+<meta property="og:type" content="website"><meta property="og:title" content="ই-পেপার | সাহিত্য বাতায়ন"><meta property="og:site_name" content="সাহিত্য বাতায়ন">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQCKGVL5H3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MQCKGVL5H3');</script>
+<style>
+:root{--bg:#FBF8F3;--ink:#1A1A1A;--mut:#5F5A52;--line:#D9D2C5;--red:#C0392B;--navy:#1F3A5F;--gold:#D9A520;--card:#fff;--ph:#E6DFD2}
+:root[data-theme=dark]{--bg:#121417;--ink:#ECE8E1;--mut:#A8A296;--line:#33373D;--red:#E8786B;--navy:#2B4D7A;--card:#1A1D22;--ph:#23272D}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#ECE8E1;--mut:#A8A296;--line:#33373D;--red:#E8786B;--navy:#2B4D7A;--card:#1A1D22;--ph:#23272D}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Bengali',sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button{font:inherit;color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}.m{color:var(--mut);font-size:13px;margin:0}.sf{font-family:'Noto Serif Bengali',serif}[hidden]{display:none!important}
+.top{background:var(--navy);color:#fff;font-size:14px}.top .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;padding-top:9px;padding-bottom:9px}.top a,.top button{color:#fff;background:none;border:0;cursor:pointer;padding:0}.top a:hover,.top button:hover{color:var(--gold)}.top .r{display:flex;gap:16px;flex-wrap:wrap}
+.mast{text-align:center;padding:16px 0 10px}.brand{font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(38px,7vw,66px);color:var(--red);line-height:1.3;display:block}.tag{color:var(--mut);font-size:14px}.rule{height:3px;width:90px;background:var(--gold);margin:8px auto 0}
+.sbox{display:none;border-top:1px solid var(--line);padding:10px 0}.sbox.open{display:block}.sbox input{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.nav{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--card);position:sticky;top:0;z-index:20}.nav .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding-top:4px;padding-bottom:4px;font-weight:600;font-size:17px;position:relative}.nav a,.nav button{padding:9px 0;min-height:32px}
+.bt{display:inline-flex;gap:8px;align-items:center;background:var(--red);color:#fff!important;border:0;font-weight:700;padding:9px 16px!important;cursor:pointer}
+.fam{margin-left:auto;position:relative}.fam>button{border:1px solid var(--line);background:var(--bg);padding:6px 12px;font-size:14px;color:var(--navy);cursor:pointer}:root[data-theme=dark] .fam>button{color:var(--ink)}
+.dd{position:absolute;right:0;top:100%;width:250px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30}.dd a,.dd button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;font-size:14px;cursor:pointer}.dd p{margin:0;padding:8px 14px;background:var(--bg)}
+.mg{background:var(--card);border-bottom:3px solid var(--red);max-height:75vh;overflow:auto}.mg .grid{padding:18px 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 26px}.mg h5{margin:0 0 6px;font-size:16px;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:5px;cursor:pointer}.mg a{display:block;font-size:14px;padding:2px 0;cursor:pointer}
+.tk{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tk b{background:var(--red);color:#fff;padding:2px 12px;white-space:nowrap}.tk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sys{font-size:13px;color:var(--mut);padding:8px 0}.sys.error{color:var(--red)}
+.im{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--ph)}.imph{aspect-ratio:16/10;background:var(--ph);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:13px}
+.h{font-family:'Noto Serif Bengali',serif;margin:0 0 12px;font-size:23px;border-bottom:2px solid var(--red);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}.h a,.h button{font-size:14px;font-family:'Noto Sans Bengali',sans-serif;color:var(--mut);background:none;border:0;cursor:pointer}
+.cols{display:flex;flex-wrap:wrap;gap:28px;padding:24px 0}.cols>*{min-width:0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.c{cursor:pointer}.c h3{font-family:'Noto Serif Bengali',serif;font-size:19px;line-height:1.5;margin:6px 0 2px}.k{color:var(--red);font-size:13px;font-weight:700;margin:8px 0 0}.c p.ex{margin:2px 0;font-size:15px;color:var(--mut)}
+.row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.row .th{width:92px;flex:none}.row .th .im,.row .th .imph{aspect-ratio:1}.row h4{margin:0;font-family:'Noto Serif Bengali',serif;font-size:17px;line-height:1.5}
+.lead{cursor:pointer}.lead h1{font-family:'Noto Serif Bengali',serif;font-size:clamp(28px,4vw,40px);line-height:1.4;margin:6px 0 8px}.lead p.lx{font-size:18px;line-height:1.7;margin:0 0 6px}
+.ad{display:block;text-align:center;margin:18px 0}.ad img{max-width:100%;height:auto;display:inline-block}.ad small{display:block;color:var(--mut);font-size:11px}
+.bx{background:var(--card);border:1px solid var(--line);padding:16px}.nt{padding:10px 0;border-bottom:1px solid var(--line)}.nt:last-child{border:0}.nt b{display:block}
+.ep{background:var(--navy);color:#fff;padding:18px;margin-top:10px}.ep .h{border-color:var(--gold)}.ep .h a{color:#fff}.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.ec{background:rgba(255,255,255,.08);padding:10px}.ec img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--ph)}.ec .ph3{aspect-ratio:3/4;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:14px}.ec h3{font-size:15px;margin:8px 0 2px;font-family:'Noto Serif Bengali',serif}.ec p{margin:0 0 6px;font-size:12px;opacity:.85}
+.btn{display:inline-block;background:var(--red);color:#fff!important;padding:7px 14px;border:0;font-weight:600;cursor:pointer;font-size:14px}.btn.o{background:none;border:1px solid currentColor;color:inherit!important}
+.er{background:var(--card);border:1px solid var(--line);padding:14px;margin-top:16px}.er iframe{width:100%;height:80vh;border:1px solid var(--line);background:#fff}
+.art{max-width:760px;margin:0 auto;padding:24px 0}.art h1{font-family:'Noto Serif Bengali',serif;font-size:clamp(28px,5vw,42px);line-height:1.4;margin:8px 0}.art .body p{font-size:19px;line-height:1.95;margin:0 0 1.1em}.art .cover{margin:16px 0}
+.back{background:none;border:1px solid var(--line);padding:6px 14px;cursor:pointer;margin-top:18px}
+.empty{color:var(--mut);padding:14px 0}
+.ft{background:var(--navy);color:#fff;margin-top:36px;padding:26px 0;font-size:14px}.ft .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.ft b{color:var(--gold)}.ft a{display:block;padding:2px 0}.ft a:hover{color:var(--gold)}.cp{text-align:center;margin-top:18px;opacity:.85}
+
+.rd{margin-top:20px}.rd .bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.rd h1{font-family:'Noto Serif Bengali',serif;font-size:clamp(22px,3.4vw,32px);margin:0;line-height:1.4}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.btn[disabled],.btn.off{opacity:.45;pointer-events:none}.btn.o{background:none;border:1px solid var(--ink);color:var(--ink)!important}
+.frame{margin-top:14px;border:1px solid var(--line);background:#fff}.frame iframe{display:block;width:100%;height:max(560px,calc(100vh - 190px));border:0}
+.fl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.fl select,.fl input{padding:9px 12px;font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ec2{background:var(--card);border:1px solid var(--line);padding:10px;cursor:pointer}.ec2.on{outline:3px solid var(--gold)}.ec2 img,.ec2 .ph3{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--ph)}.ec2 .ph3{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:var(--mut);font-size:14px}.ec2 h3{font-family:'Noto Serif Bengali',serif;font-size:16px;margin:8px 0 2px}
+</style></head><body>
+<div class="top"><div class="w"><span id="todayDate"></span><span class="r"><a href="index.html">প্রচ্ছদ</a><a href="mailto:sahityabatayan@gmail.com">লেখা পাঠান</a><a href="writer.html">লেখক লগইন</a><button type="button" id="themeBtn">মোড বদলান</button></span></div></div>
+<header class="w"><div class="mast"><a href="index.html" class="brand">সাহিত্য বাতায়ন</a><div class="tag">সাহিত্যের আলোয়, সমাজের পথে...</div><div class="rule"></div></div></header>
+<nav class="nav"><div class="w"><a href="index.html">প্রচ্ছদ</a><a href="epaper.html" style="color:var(--red);box-shadow:inset 0 -3px var(--gold)">ই-পেপার</a><a href="index.html#all">সকল প্রকাশনা</a></div></nav>
+<main class="w">
+<div class="sys" id="sys">ই-পেপার লোড হচ্ছে…</div>
+<section class="rd" id="reader" hidden>
+<div class="bar"><div><h1 id="rTitle"></h1><p class="m" id="rMeta"></p></div>
+<div class="acts"><a class="btn o" id="prevBtn" href="#">← আগের সংখ্যা</a><a class="btn o" id="nextBtn" href="#">পরের সংখ্যা →</a><a class="btn o" id="pdfView" target="_blank" rel="noopener" hidden>PDF দেখুন</a><a class="btn o" id="pdfDl" target="_blank" rel="noopener" download hidden>PDF ডাউনলোড</a><a class="btn o" id="newTab" target="_blank" rel="noopener" hidden>নতুন ট্যাবে খুলুন</a><button class="btn" id="fsBtn" type="button">পূর্ণপর্দা</button></div></div>
+<div class="frame" id="frameBox"><iframe id="rFrame" title="ই-পেপার" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="about:blank"></iframe></div>
+<p class="m" id="rDesc" style="margin-top:10px"></p>
+</section>
+<section style="margin-top:36px" id="archive"><h2 class="h">ই-পেপার আর্কাইভ<span class="m" id="arCount"></span></h2>
+<div class="fl"><select id="fYear" aria-label="বছর"><option value="">সব বছর</option></select><select id="fMonth" aria-label="মাস"><option value="">সব মাস</option></select><input id="fQ" type="search" placeholder="শিরোনাম বা সংখ্যা খুঁজুন…" aria-label="খুঁজুন"></div>
+<div class="eg" id="arGrid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));display:grid;gap:16px"></div></section>
+</main>
+<footer class="ft"><div class="w"><div class="fg"><div><b class="sf" style="font-size:22px">সাহিত্য বাতায়ন</b><p>সাহিত্যের আলোয়, সমাজের পথে...</p></div><div><b>যোগাযোগ</b><a href="mailto:sahityabatayan@gmail.com">sahityabatayan@gmail.com</a><a href="writer.html">লেখক নিবন্ধন / লগইন</a></div></div><div class="cp">© ২০২৬ সাহিত্য বাতায়ন। সর্বস্বত্ব সংরক্ষিত।</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script>
+const SUPABASE_URL='https://wiaovopnunhdzcjfchkv.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_A4bEGZp8sZyRBTC1MmY61A_wFWf6Eld';
+const FILE_PROXY="https://sahitya-files.muhitul-islam-lit.workers.dev";
+const EP_PREFIX=SUPABASE_URL+"/storage/v1/object/public/epaper-files/";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"";
+const dateBn=v=>{if(!v)return"";const d=new Date(v);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"long",year:"numeric"}).format(d);};
+const proxied=u=>(FILE_PROXY&&String(u||"").startsWith(EP_PREFIX))?FILE_PROXY.replace(/\/+$/,"")+"/epaper/"+String(u).slice(EP_PREFIX.length):u;
+let issues=[],cur=null;
+$("todayDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date());
+$("themeBtn").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("sb-theme",r.dataset.theme);}catch(_){}};
+try{const t=localStorage.getItem("sb-theme");if(t)document.documentElement.dataset.theme=t;}catch(_){}
+const yearOf=x=>String(x.edition_date||"").slice(0,4),monthOf=x=>String(x.edition_date||"").slice(5,7);
+function filtered(){const y=$("fYear").value,m=$("fMonth").value,q=$("fQ").value.trim().toLowerCase();return issues.filter(x=>(!y||yearOf(x)===y)&&(!m||monthOf(x)===m)&&(!q||[x.title,x.issue_no,x.subtitle].some(v=>String(v||"").toLowerCase().includes(q))));}
+function renderArchive(){
+  const list=filtered();$("arCount").textContent=list.length+"টি সংখ্যা";
+  $("arGrid").innerHTML=list.map(x=>`<div class="ec2${cur&&cur.id===x.id?" on":""}" data-id="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.title)}">${safeUrl(x.cover_image_url)?`<img src="${esc(x.cover_image_url)}" alt="${esc(x.title)}" loading="lazy">`:`<div class="ph3">${esc(x.title||"ই-পেপার")}</div>`}<h3>${esc(x.title||"ই-পেপার")}</h3><p class="m">${x.issue_no?"সংখ্যা "+esc(x.issue_no)+" · ":""}${dateBn(x.edition_date)}</p></div>`).join("")||'<div class="empty">কোনো সংখ্যা পাওয়া যায়নি।</div>';
+}
+function setNav(btn,x){if(x){btn.href="#issue-"+encodeURIComponent(x.id);btn.classList.remove("off");btn.removeAttribute("aria-disabled");}else{btn.removeAttribute("href");btn.classList.add("off");btn.setAttribute("aria-disabled","true");}}
+function show(x){
+  cur=x;const i=issues.indexOf(x);
+  $("reader").hidden=false;$("rTitle").textContent=x.title||"ই-পেপার";
+  $("rMeta").textContent=[x.issue_no?"সংখ্যা "+x.issue_no:"",dateBn(x.edition_date),x.subtitle||""].filter(Boolean).join(" · ");
+  $("rDesc").textContent=x.description||"";
+  setNav($("prevBtn"),issues[i+1]);setNav($("nextBtn"),issues[i-1]);
+  const pdf=safeUrl(x.pdf_url),html=safeUrl(x.html_url);
+  [["pdfView",pdf],["pdfDl",pdf]].forEach(([id,u])=>{$(id).hidden=!u;if(u)$(id).href=u;});
+  const src=html?proxied(html):pdf;
+  $("newTab").hidden=!src;if(src)$("newTab").href=src;
+  const f=$("rFrame");
+  if(html){f.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");f.src=proxied(html);}
+  else if(pdf){f.removeAttribute("sandbox");f.src=pdf;}
+  else{f.src="about:blank";$("rDesc").textContent="এই সংখ্যার ফাইল এখনো যুক্ত হয়নি।";}
+  document.title=(x.title||"ই-পেপার")+" | ই-পেপার | সাহিত্য বাতায়ন";
+  if(window.gtag)gtag('event','page_view',{page_title:x.title});
+  renderArchive();
+}
+function route(){
+  if(!issues.length)return;
+  const m=location.hash.match(/^#issue-(.+)$/);let x=null;
+  if(m){let id=m[1];try{id=decodeURIComponent(id);}catch(_){}x=issues.find(i=>String(i.id)===id);}
+  show(x||issues[0]);
+  if(m)window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("hashchange",route);
+$("arGrid").addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c){location.hash="#issue-"+encodeURIComponent(c.dataset.id);}});
+$("arGrid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("[data-id]")){e.preventDefault();location.hash="#issue-"+encodeURIComponent(e.target.closest("[data-id]").dataset.id);}});
+["fYear","fMonth"].forEach(i=>$(i).addEventListener("change",renderArchive));$("fQ").addEventListener("input",renderArchive);
+$("fsBtn").onclick=()=>{const b=$("frameBox");(b.requestFullscreen||b.webkitRequestFullscreen||function(){window.open($("newTab").href||"#","_blank");}).call(b);};
+async function init(){
+  const {data,error}=await db.from("epaper_issues").select("id,issue_no,title,subtitle,description,cover_image_url,pdf_url,html_url,edition_date,is_published").eq("is_published",true).order("edition_date",{ascending:false,nullsFirst:false}).limit(300);
+  if(error){$("sys").textContent="ই-পেপার আনা যায়নি: "+error.message;$("sys").className="sys error";return;}
+  issues=data||[];$("sys").textContent="";
+  if(!issues.length){$("sys").textContent="নতুন সংখ্যা শিগগিরই আসছে।";$("arCount").textContent="";return;}
+  const ys=[...new Set(issues.map(yearOf).filter(Boolean))];
+  $("fYear").insertAdjacentHTML("beforeend",ys.map(y=>`<option value="${y}">${new Intl.NumberFormat("bn-BD",{useGrouping:false}).format(Number(y))}</option>`).join(""));
+  $("fMonth").insertAdjacentHTML("beforeend",Array.from({length:12},(_,i)=>`<option value="${String(i+1).padStart(2,"0")}">${new Intl.DateTimeFormat("bn-BD",{month:"long"}).format(new Date(2026,i,1))}</option>`).join(""));
+  renderArchive();route();
+}
+init();
 </script></body></html>
