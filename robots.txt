@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /writer.html
+
+Sitemap: https://digital-bd.github.io/sahitya-batayan.com/sitemap.xml
