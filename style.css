@@ -8,16 +8,9 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button{font:inheri
 .w{max-width:1240px;margin:0 auto;padding:0 28px}.sf{font-family:'Noto Serif Bengali',serif}.m{color:var(--mut);font-size:14px;margin:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* header */
-.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:10px 0;font-size:13px;color:var(--mut)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 16px}.hd .l,.hd .r{flex:1;display:flex;align-items:center;gap:16px;font-size:15px;flex-wrap:wrap}.hd .r{justify-content:flex-end}
-.brandc{text-align:center}.word{font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(30px,5vw,52px);letter-spacing:.5px;line-height:1.25;display:block}.tag{font-size:13px;color:var(--mut)}
 .menu,.lnk{display:inline-flex;align-items:center;gap:8px;font-weight:600;background:none;border:0;cursor:pointer;padding:4px 0}.menu:hover,.lnk:hover{color:var(--red)}
 .btn{display:inline-block;background:var(--ink);color:var(--bg)!important;padding:9px 20px;border-radius:999px;font-weight:600;font-size:14px;border:0;cursor:pointer}.btn:hover{background:var(--red);color:#fff!important}
 .btn.o{background:none;color:var(--ink)!important;border:1px solid var(--ink)}.btn.o:hover{border-color:var(--red);color:var(--red)!important;background:none}.btn[disabled],.btn.off{opacity:.45;pointer-events:none}
-.sbox{display:none;border-top:1px solid var(--line);padding:10px 0}.sbox.open{display:block}.sbox input{width:100%;padding:12px 16px;font:inherit;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
-.cats{border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}.cats .w{display:flex;flex-wrap:wrap;gap:4px 24px;padding-top:10px;padding-bottom:10px;font-size:15px;font-weight:600;justify-content:center}.cats a{padding:2px 0}.cats a.on{color:var(--red);box-shadow:inset 0 -2px var(--red)}
-.mg{background:var(--card);border-bottom:3px solid var(--red);max-height:75vh;overflow:auto}.mg .grid{padding:20px 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 28px}.mg h5{margin:0 0 6px;font-size:16px;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:5px;cursor:pointer;font-family:'Noto Serif Bengali',serif}.mg a{display:block;font-size:14px;padding:2px 0;cursor:pointer}
-.fam{position:relative}.fam>button{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:5px 14px;font-size:13px;cursor:pointer}.dd{position:absolute;right:0;top:100%;margin-top:6px;width:260px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22);z-index:40;overflow:hidden}.dd a,.dd button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;font-size:14px;cursor:pointer}.dd p{margin:0;padding:8px 14px;background:var(--tint)}
 .sys{font-size:13px;color:var(--mut);padding:8px 0}.sys.error{color:var(--red)}
 /* images */
 .im{display:block;width:100%;object-fit:cover;background:var(--tint)}.imph{background:var(--tint);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:13px;width:100%}
@@ -57,16 +50,55 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button{font:inheri
 .doc{max-width:820px;margin:0 auto;padding:30px 0 10px}.doc h1{font-family:'Noto Serif Bengali',serif;font-size:clamp(28px,5vw,42px);margin:0 0 6px}.doc h2{font-family:'Noto Serif Bengali',serif;font-size:22px;margin:28px 0 6px;border-bottom:2px solid var(--red);padding-bottom:4px}.doc p,.doc li{font-size:18px;line-height:1.9}.doc .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;font-size:15px}
 .bx{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 /* ---- হেডার: ওপরের সারির লিংক, বিভাগের ড্রপডাউন, তিন-ডট মেনু ---- */
-.tl{display:flex;align-items:center;gap:20px;font-size:14px}.tl a:not(.btn){font-weight:600;color:var(--ink)}.tl a:not(.btn):hover{color:var(--red)}.btn.sm{padding:5px 16px;font-size:13px}
-.hd .l{gap:20px}
-.dots{background:none;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}.dots:hover{border-color:var(--red);color:var(--red)}
-.fam .dd a{display:block;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500}.dd-h{margin:0;padding:9px 16px;background:var(--tint);font-weight:700;font-size:13px;color:var(--mut)}
-.ng{display:contents}.gm{position:relative}.gb{background:none;border:0;cursor:pointer;font-weight:600;font-size:15px;padding:2px 0;font-family:inherit;color:var(--ink)}.gb:hover,.gb[aria-expanded=true]{color:var(--red)}
-.gp{position:absolute;top:calc(100% + 8px);left:0;z-index:60;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);box-shadow:0 14px 32px rgba(0,0,0,.22);padding:14px 20px 12px;min-width:290px;width:max-content;max-width:min(640px,92vw);border-radius:0 0 12px 12px}.gp.rt{left:auto;right:0}
-.gp .all{display:block;font-weight:700;color:var(--red);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px;font-size:14px}.gp .cols{columns:2 250px;column-gap:26px}.gp .cols a{display:block;padding:3px 0;font-size:14px;font-weight:500;break-inside:avoid}
-.cats .w{gap:6px 22px}
 /* ---- লেখার পাতা: ডানে সম্পর্কিত লেখা ---- */
 .artwrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:52px;align-items:start}@media(max-width:960px){.artwrap{grid-template-columns:1fr;gap:20px}}
 .artv{max-width:none;margin:0;padding:30px 0 10px}.artv .cover{margin:22px 0}.artv .body,.artv h1,.artv .by,.artv .lbl{max-width:740px}
 .rel{position:sticky;top:18px;margin-top:30px;border-top:3px solid var(--ink);padding-top:12px}@media(max-width:960px){.rel{position:static}}
 .rel h2{font-family:'Noto Serif Bengali',serif;font-size:21px;margin:0 0 2px}.rel .rrow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rel .rrow:last-child{border:0}.rel .th{width:86px;flex:none}.rel b{font-family:'Noto Serif Bengali',serif;font-size:16px;line-height:1.5;display:block}
+/* ---- নতুন হেডার (দৈনিক-পত্রিকার ধাঁচ): আইকন সারি, লিংক সারি, ড্রয়ার ---- */
+.hd2{padding:0}.hd2 .r1{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 10px}.hd2 .l,.hd2 .soc{flex:1;display:flex;gap:10px;align-items:center}.hd2 .soc{justify-content:flex-end}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}.ic:hover{border-color:var(--red);color:var(--red)}
+.hd2 .r2{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 0 10px;font-size:14px;min-height:34px}
+.lk{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lk a{font-weight:600}.lk a.on{color:var(--red)}.lk span{color:var(--line)}
+.stf{position:relative}.stf>button{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:5px 14px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit}.stf .dd{left:0;right:auto;margin-top:6px}
+@media(max-width:620px){.hd2 .soc{display:none}.hd2 .l{flex:none}.hd2 .r1{justify-content:flex-start}.hd2 .brandc{flex:1;text-align:right}.hd2 .r2{flex-wrap:wrap}.lk{margin-left:0}}
+.join{padding:42px 0}.join h2{margin-bottom:6px}
+
+/* ---- হেডার (সংবাদপত্রের ধাঁচ): তিন দাগ+সার্চ | লোগো | সোশ্যাল আইকন; নিচে পরিবার-ড্রপডাউন | লিংকের সারি ---- */
+.meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 0;font-size:13px;color:var(--mut)}.tl a{font-weight:600;color:var(--ink)}.tl a:hover{color:var(--red)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px 0 6px}.hl{display:flex;align-items:center;gap:4px}.hr2{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:none;border:0;cursor:pointer;color:var(--ink);padding:0;font:inherit}.ib:hover{background:var(--tint);color:var(--red)}
+.brandc{text-align:center}.word{font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(26px,4.6vw,50px);letter-spacing:.5px;line-height:1.25;display:block}.tag{font-size:13px;color:var(--mut)}
+.hd2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:6px 0 10px;min-height:46px}
+.toplinks{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;margin-left:auto}.toplinks span{color:var(--line)}.toplinks a:hover,.toplinks a.on{color:var(--red)}
+.thick{border-top:3px solid var(--ink)}
+.sbox{display:none;border-top:1px solid var(--line);padding:10px 0}.sbox.open{display:block}.sbox input{width:100%;padding:12px 16px;font:inherit;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.fam{position:relative}.fam>button{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:5px 14px;font-size:13px;cursor:pointer}.fam>button:hover{border-color:var(--red);color:var(--red)}
+.dd{position:absolute;left:0;top:100%;margin-top:6px;width:270px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.22);z-index:40;overflow:hidden}.dd a,.dd button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;font-size:14px;font-weight:500;cursor:pointer}.dd a:hover,.dd button:hover{color:var(--red)}.dd-h{margin:0;padding:9px 14px;background:var(--tint);font-weight:700;font-size:13px;color:var(--mut)}
+.drawer-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:90}.drawer-ov.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(350px,90vw);background:var(--dk);color:#EFEAE0;z-index:100;overflow:auto;transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility .25s;box-shadow:6px 0 30px rgba(0,0,0,.4)}.drawer.open{transform:none;visibility:visible}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 20px;border-bottom:2px solid var(--red);position:sticky;top:0;background:var(--dk);z-index:1}.drawer .dh b{font-size:20px}.drawer .ib{color:#EFEAE0}.drawer .ib:hover{background:#26282D;color:var(--gold)}
+.drawer nav>a,.drawer summary{display:block;padding:13px 20px;border-bottom:1px solid #2A2C31;font-weight:700;cursor:pointer;list-style:none;color:#EFEAE0}.drawer summary::-webkit-details-marker{display:none}.drawer summary:after{content:"▾";float:right;opacity:.7}.drawer details[open]>summary:after{content:"▴"}.drawer nav>a:hover,.drawer summary:hover{color:var(--gold)}
+.drawer details a{display:block;padding:8px 20px 8px 34px;font-size:14px;font-weight:500;background:#15171B;border-bottom:1px solid #22242A;color:#D9D3C7}.drawer details a:hover{color:var(--gold)}.drawer details a.all{color:var(--gold);font-weight:700}
+@media(max-width:700px){.hd{grid-template-columns:auto 1fr auto;gap:6px}.tag{display:none}.ib{width:36px;height:36px}.toplinks{margin-left:0;width:100%;justify-content:center}.hd2{padding-top:2px}}
+/* ---- নতুন হেডার (পত্রিকা-ধাঁচ): তিন-দাগ + অনুসন্ধান | লোগো | সামাজিক আইকন ---- */
+:root{--nv:#1F3A5F}:root[data-theme=dark]{--nv:#14253B}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nv:#14253B}}
+.meta a{font-weight:600;color:var(--ink)}.meta a:hover{color:var(--red)}
+.hd2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 0 6px}.hl{display:flex;align-items:center;gap:10px}.hr{display:flex;justify-content:flex-end;gap:10px}
+.ib,.soc{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);padding:0}.ib:hover,.soc:hover{color:#fff;background:var(--red);border-color:var(--red)}
+.ib.plain{border:0;background:none;width:44px}.ib.plain:hover{background:none;color:var(--red)}
+.hb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 10px;flex-wrap:wrap}
+.tl2{display:flex;gap:10px;font-size:15px;margin-left:auto;align-items:center;flex-wrap:wrap}.tl2 a{font-weight:600}.tl2 a.on{color:var(--red)}.tl2 span{color:var(--line)}
+.fb{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:6px 16px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}.fb:hover{border-color:var(--red);color:var(--red)}
+.fam .dd{left:0;right:auto}
+.thick{border-top:3px solid var(--ink)}
+@media(max-width:700px){.hd2{grid-template-columns:auto 1fr auto}.word{font-size:28px!important}.tag{display:none}.ib,.soc{width:38px;height:38px}.hl{gap:4px}.hr{gap:6px}}
+/* বাঁ-পাশের মেনু */
+.noscroll{overflow:hidden}
+.dovl{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(88vw,350px);background:var(--nv);color:#fff;z-index:100;overflow-y:auto;transform:translateX(-100%);transition:transform .2s ease}.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;padding:14px 16px}.dh button{background:none;border:0;color:#fff;cursor:pointer;width:42px;height:42px;border-radius:50%}.dh button:hover{background:rgba(255,255,255,.14)}
+.dn a,.dgb{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:13px 24px;border:0;border-bottom:1px solid rgba(255,255,255,.16);background:none;color:#fff;font:inherit;font-size:17px;font-weight:500;cursor:pointer}.dn a:hover,.dgb:hover{background:rgba(255,255,255,.08);color:#fff}
+.pm{font-size:22px;line-height:1;color:#F4D58D}
+.dgp{background:rgba(0,0,0,.2)}.dgp a{font-size:15px;padding:9px 38px;border-bottom:0;font-weight:400}.dgp .all{color:#F4D58D;font-weight:700}
+.join{padding:38px 0 34px}
