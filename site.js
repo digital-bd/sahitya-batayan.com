@@ -32,3 +32,41 @@ const GROUPS=[{"name": "সাহিত্য বিভাগ", "items": [{"labe
   }
   if($("footCats"))$("footCats").innerHTML=GROUPS.slice(0,6).map((g,i)=>`<a href="index.html#group-${i}">${esc(g.name)}</a>`).join("");
 })();
+
+
+/* ===== প্রিন্ট নিউজ বাটন + প্রিন্টের লোগো + বিভাগের এক লাইন (সব পাতায়) ===== */
+(function(){
+  const q=x=>document.querySelector(x);
+  const meta=q(".meta");
+  if(meta&&!q("#prtNews")){
+    const b=document.createElement("button");b.id="prtNews";b.type="button";b.className="prtbtn";b.textContent="🖨 প্রিন্ট নিউজ";b.onclick=()=>window.print();
+    const box=document.createElement("span");box.className="metar";const mail=meta.querySelector("a");
+    if(mail){mail.parentNode.insertBefore(box,mail);box.append(b,mail);}else{box.append(b);meta.appendChild(box);}
+  }
+  if(!q(".prtmast")){
+    const m=document.createElement("div");m.className="prtmast";
+    m.innerHTML='<b>সাহিত্য বাতায়ন</b><span>সাহিত্যের আলোয়, সমাজের পথে... · sahityabatayan@gmail.com</span><span>ছাপার তারিখ: <i class="pmd"></i> · <i class="pmu"></i></span>';
+    document.body.prepend(m);
+  }
+  addEventListener("beforeprint",()=>{
+    document.querySelectorAll(".pmd").forEach(e=>e.textContent=new Intl.DateTimeFormat("bn-BD",{dateStyle:"long"}).format(new Date()));
+    document.querySelectorAll(".pmu").forEach(e=>e.textContent=location.href);
+  });
+  const thick=q(".thick");
+  if(thick&&!q(".catrow")){
+    const nav=document.createElement("nav");nav.className="catrow";nav.setAttribute("aria-label","বিভাগসমূহ");
+    const nm=g=>g.name.replace(/\s*বিভাগ$/,"");
+    nav.innerHTML='<div class="w catin"><a href="index.html" data-h="">প্রচ্ছদ</a>'+GROUPS.map((g,i)=>'<a href="index.html#group-'+i+'" data-h="#group-'+i+'">'+nm(g)+'</a>').join("")+'<a href="epaper.html">ই-পেপার</a><a href="notices.html">নোটিশ</a></div>';
+    thick.parentNode.after(nav);
+    const mark=()=>{
+      const h=location.hash,page=location.pathname.split("/").pop()||"index.html";
+      const key=h.startsWith("#group-")?h:(h===""||h==="#"?"":"x");
+      nav.querySelectorAll("a").forEach(a=>{
+        const href=a.getAttribute("href"),on=href.startsWith("index.html")?(page==="index.html"&&a.dataset.h===key):href===page;
+        a.classList.toggle("on",on);
+        if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+      });
+    };
+    mark();addEventListener("hashchange",mark);
+  }
+})();

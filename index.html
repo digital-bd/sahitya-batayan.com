@@ -161,13 +161,21 @@ function setupFamily(profile,perms){
   $("outBtn").onclick=async()=>{await db.auth.signOut();location.reload();};
 }
 
+function renderTicker(){
+  let box=$("tick");const list=published().slice(0,10);
+  if(!list.length){if(box)box.hidden=true;return;}
+  if(!box){box=document.createElement("div");box.id="tick";box.className="tick";(document.querySelector(".catrow")||document.querySelector(".thick").parentNode).after(box);}
+  const items=list.map(a=>`<a href="${link(a)}">${esc(a.title)}</a>`).join('<i aria-hidden="true">◆</i>');
+  box.hidden=false;
+  box.innerHTML=`<div class="w tickin"><b class="tklbl">সর্বশেষ</b><div class="tkwin" tabindex="0" aria-label="সর্বশেষ লেখার শিরোনাম"><div class="tktrack" style="animation-duration:${Math.max(30,list.length*7)}s"><span>${items}<i aria-hidden="true">◆</i></span><span aria-hidden="true">${items.replace(/<a /g,'<a tabindex="-1" ')}<i>◆</i></span></div></div></div>`;
+}
 async function loadArticles(){
   sys("লেখা আনা হচ্ছে…");
   let q=db.from("articles").select("id,slug,title,category,author_name,excerpt,content,cover_image_url,status,featured,published_at,created_at").order("published_at",{ascending:false,nullsFirst:false}).limit(150);
   if(!previewMode)q=q.eq("status","published");
   const {data,error}=await q;
   if(error){sys("লেখা আনা যায়নি: "+error.message,"error");return;}
-  allArticles=data||[];renderHome();route();
+  allArticles=data||[];renderHome();renderTicker();route();
   sys(previewMode?"সম্পাদকীয় প্রিভিউ চালু — Draft/Pending লেখাও দেখানো হচ্ছে।":"");
 }
 function adHtml(a){const u=safeUrl(a.image_url);if(!u)return"";const l=safeUrl(a.link_url),im=`<img src="${esc(u)}" alt="${esc(a.title||"বিজ্ঞাপন")}" loading="lazy">`;return`<div class="ad">${l?`<a href="${esc(l)}" target="_blank" rel="sponsored noopener">${im}</a>`:im}<small>বিজ্ঞাপন</small></div>`;}

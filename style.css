@@ -143,3 +143,40 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button{font:inheri
 /* হেডারের সামাজিক আইকন: ডানে, কাছাকাছি, নির্দিষ্ট মাপে */
 .hd2 .hr{display:flex;align-items:center;justify-content:flex-end;gap:8px}
 .hd2 .hr .soc{flex:none;width:34px;height:34px;display:inline-block}
+
+/* প্রিন্ট নিউজ বাটন ও প্রিন্টের লোগো */
+.metar{display:flex;align-items:center;gap:14px}
+.prtbtn{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.prtbtn:hover{border-color:var(--red);color:var(--red)}
+.prtmast{display:none}
+/* বিভাগের এক লাইন (ইত্তেফাকের ধাঁচে) */
+.catrow{border-bottom:1px solid var(--line);background:var(--bg)}
+.catin{display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.catin::-webkit-scrollbar{display:none}
+.catin a{flex:none;padding:11px 15px;font-weight:700;font-size:15px;color:var(--ink);border-bottom:3px solid transparent;text-decoration:none}
+.catin a+a{box-shadow:inset 1px 0 0 var(--line)}
+.catin a:hover,.catin a.on{color:var(--red);border-bottom-color:var(--red)}
+/* স্ক্রলিং নিউজ */
+.tick{background:var(--tint);border-bottom:1px solid var(--line)}
+.tickin{display:flex;align-items:stretch}
+.tklbl{flex:none;background:var(--red);color:var(--bg);padding:8px 14px;font-size:14px;display:flex;align-items:center}
+.tkwin{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
+.tktrack{display:flex;width:max-content;animation:tkmove 60s linear infinite}
+.tktrack span{display:flex;align-items:center;white-space:nowrap}
+.tktrack a{padding:0 14px;font-size:15px;color:var(--ink);text-decoration:none}
+.tktrack a:hover{color:var(--red)}
+.tktrack i{color:var(--red);font-style:normal;font-size:9px}
+.tkwin:hover .tktrack,.tkwin:focus-within .tktrack{animation-play-state:paused}
+@keyframes tkmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tktrack{animation:none}.tkwin{overflow-x:auto}}
+@media print{
+  .catrow,.tick,.prtbtn,.metar{display:none!important}
+  .prtmast{display:block!important;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px}
+  .prtmast b{display:block;font-family:'Noto Serif Bengali',serif;font-size:22pt}
+  .prtmast span{display:block;font-size:10pt;color:#333;word-break:break-all}
+  body:has(#articleView:not([hidden])) .prtmast{display:none!important}
+}
+
+/* হেডারের লাইনগুলোর দুই পাশে কনটেন্টের মতোই ফাঁকা জায়গা */
+.w.meta,.w.hd2,.w.hb{padding-left:28px;padding-right:28px}
+@media(max-width:640px){.w.meta,.w.hd2,.w.hb,.w,.catin.w{padding-left:16px;padding-right:16px}}
