@@ -118,6 +118,7 @@ function showSearch(q){
   $("listGrid").innerHTML=list.map(a=>art(a)).join("")||'<div class="empty">কোনো লেখা পাওয়া যায়নি।</div>';view("listView");
 }
 window.SB_SEARCH=q=>{location.hash="#search-"+encodeURIComponent(q);};
+const shareFile=a=>/^[A-Za-z0-9_-]+$/.test(a.slug||"")?a.slug:String(a.id);   // build-share-pages.mjs-এর safeFile-এর সঙ্গে হুবহু একই নিয়ম
 function showArticle(key){
   const a=allArticles.find(x=>String(x.id)===key||String(x.slug||"")===key);
   if(!a||(!previewMode&&a.status!=="published")){$("articleBody").innerHTML='<p class="empty">লেখাটি পাওয়া যায়নি।</p><button class="back" data-back type="button">← প্রচ্ছদে ফিরুন</button>';view("articleView");return;}
@@ -140,9 +141,9 @@ function wireTools(a){
   let fs=0;try{fs=Number(localStorage.getItem("sb-fs"))||0;}catch(_){}
   const apply=()=>body.style.setProperty("--fs",(20+fs*2)+"px");apply();
   document.querySelectorAll("#articleBody [data-fs]").forEach(b=>b.onclick=()=>{const d=Number(b.dataset.fs);fs=d===0?0:Math.max(-3,Math.min(5,fs+d));try{localStorage.setItem("sb-fs",fs);}catch(_){}apply();});
-  const u=encodeURIComponent(location.href),t=encodeURIComponent(a.title||""),set=(id,h)=>{const e=$(id);if(e)e.href=h;};
+  const su=new URL("a/"+shareFile(a)+".html",location.href).href,u=encodeURIComponent(su),t=encodeURIComponent(a.title||""),set=(id,h)=>{const e=$(id);if(e)e.href=h;};
   set("shFb","https://www.facebook.com/sharer/sharer.php?u="+u);set("shWa","https://wa.me/?text="+t+"%20"+u);set("shTg","https://t.me/share/url?url="+u+"&text="+t);set("shMail","mailto:?subject="+t+"&body="+u);
-  $("shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("shCopy").textContent="কপি হয়েছে";setTimeout(()=>{$("shCopy").textContent="লিংক কপি";},1800);}catch(_){prompt("লিংকটি কপি করুন:",location.href);}};
+  $("shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(su);$("shCopy").textContent="কপি হয়েছে";setTimeout(()=>{$("shCopy").textContent="লিংক কপি";},1800);}catch(_){prompt("লিংকটি কপি করুন:",su);}};
   $("printBtn").onclick=()=>window.print();
 }
 window.addEventListener("beforeprint",()=>{document.querySelectorAll(".pu").forEach(e=>e.textContent=location.href);document.querySelectorAll(".pd").forEach(e=>e.textContent=new Intl.DateTimeFormat("bn-BD",{dateStyle:"long"}).format(new Date()));});
