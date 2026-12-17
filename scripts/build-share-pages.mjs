@@ -1,3 +1,4 @@
+// দ্রষ্টব্য: এখানে ইচ্ছে করেই <meta http-equiv="refresh"> নেই — ফেসবুকের বট ওটাকে রিডাইরেক্ট ধরে মূল সাইটে চলে যায়। রিডাইরেক্ট শুধু জাভাস্ক্রিপ্টে (বট জাভাস্ক্রিপ্ট চালায় না)।
 // প্রতিটি প্রকাশিত লেখার জন্য আলাদা শেয়ার-পাতা বানায় (a/<slug>.html)।
 // ফেসবুক/টেলিগ্রাম/হোয়াটসঅ্যাপের বট এই পাতার শিরোনাম, বর্ণনা ও ছবি পড়ে; মানুষ খুললে সরাসরি লেখায় চলে যায়।
 // Node 18+ লাগে (GitHub Actions-এ নিজে থেকেই চলে)।
@@ -55,7 +56,6 @@ function pageHtml(a) {
 <meta property="og:url" content="${esc(self)}">
 <meta property="og:image" content="${esc(img)}"><meta property="og:image:secure_url" content="${esc(img)}"><meta property="og:image:alt" content="${esc(title)}">
 ${author ? `<meta property="article:author" content="${esc(author)}">\n` : ""}${a.category ? `<meta property="article:section" content="${esc(a.category)}">\n` : ""}${when ? `<meta property="article:published_time" content="${when}">\n` : ""}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(img)}">
-<meta http-equiv="refresh" content="0;url=${esc(target)}">
 <script>location.replace(${JSON.stringify(target)});</script>
 </head><body style="font-family:sans-serif;text-align:center;padding:48px 16px">
 <h1 style="font-size:22px">${esc(title)}</h1>${author ? `<p>${esc(author)}</p>` : ""}
