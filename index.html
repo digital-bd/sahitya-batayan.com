@@ -123,7 +123,7 @@ function showArticle(key){
   const a=allArticles.find(x=>String(x.id)===key||String(x.slug||"")===key);
   if(!a||(!previewMode&&a.status!=="published")){$("articleBody").innerHTML='<p class="empty">লেখাটি পাওয়া যায়নি।</p><button class="back" data-back type="button">← প্রচ্ছদে ফিরুন</button>';view("articleView");return;}
   const body=String(a.content||"").split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
-  $("articleBody").innerHTML=`<div class="printhead"><b>সাহিত্য বাতায়ন</b><span>সাহিত্যের আলোয়, সমাজের পথে... · sahityabatayan@gmail.com</span><span>ছাপার তারিখ: <i class="pd"></i></span></div><p class="lbl">${tag(a)}${previewMode&&a.status!=="published"?" · শুধু সম্পাদকীয় প্রিভিউ":""}</p><h1>${esc(a.title)}</h1><p class="by"><b>${esc(a.author_name||"সাহিত্য বাতায়ন")}</b> · ${dateBn(when(a))} · ${bn(mins(a))} মিনিট পাঠ</p><div class="tools"><span class="m">লেখার সাইজ:</span><button class="tb" type="button" data-fs="1" aria-label="লেখা বড় করুন">অ+</button><button class="tb" type="button" data-fs="-1" aria-label="লেখা ছোট করুন">অ-</button><button class="tb" type="button" data-fs="0" aria-label="লেখার আকার স্বাভাবিক করুন">অ=</button><span class="sep"></span><a class="tb" id="shFb" target="_blank" rel="noopener">ফেসবুক</a><a class="tb" id="shWa" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a><a class="tb" id="shTg" target="_blank" rel="noopener">টেলিগ্রাম</a><a class="tb" id="shMail">ইমেইল</a><button class="tb" id="shCopy" type="button">লিংক কপি</button><span class="sep"></span><button class="tb pr" id="printBtn" type="button">প্রিন্ট / PDF</button></div>${safeUrl(a.cover_image_url)?`<div class="cover">${img(a.cover_image_url,a.title,"r32")}</div>`:""}<div class="body">${body}</div><section class="cmts" id="cmts" aria-label="মন্তব্য"></section><div class="rule"></div><div class="printfoot">লেখাটি অনলাইনে: <span class="pu"></span></div><button class="back" data-back type="button">← প্রচ্ছদে ফিরুন</button>`;
+  $("articleBody").innerHTML=`<div class="printhead"><b>সাহিত্য বাতায়ন</b><span>সাহিত্যের আলোয়, সমাজের পথে... · sahityabatayan@gmail.com</span><span>ছাপার তারিখ: <i class="pd"></i></span></div><p class="lbl">${tag(a)}${previewMode&&a.status!=="published"?" · শুধু সম্পাদকীয় প্রিভিউ":""}</p><h1>${esc(a.title)}</h1><p class="by"><b>${esc(a.author_name||"সাহিত্য বাতায়ন")}</b> · ${dateBn(when(a))} · ${bn(mins(a))} মিনিট পাঠ</p><div class="tools"><span class="m">লেখার সাইজ:</span><button class="tb" type="button" data-fs="1" aria-label="লেখা বড় করুন">অ+</button><button class="tb" type="button" data-fs="-1" aria-label="লেখা ছোট করুন">অ-</button><button class="tb" type="button" data-fs="0" aria-label="লেখার আকার স্বাভাবিক করুন">অ=</button><span class="sep"></span><a class="tb" id="shFb" target="_blank" rel="noopener">ফেসবুক</a><a class="tb" id="shWa" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a><a class="tb" id="shTg" target="_blank" rel="noopener">টেলিগ্রাম</a><a class="tb" id="shMail">ইমেইল</a><button class="tb" id="shCopy" type="button">লিংক কপি</button><span class="sep"></span><button class="tb pr" id="printBtn" type="button">প্রিন্ট / PDF</button></div><section class="article-engagement" id="articleEngagement" aria-label="পাঠসংখ্যা ও প্রতিক্রিয়া"><p class="eng-views">পাঠসংখ্যা ও প্রতিক্রিয়া লোড হচ্ছে…</p></section>${safeUrl(a.cover_image_url)?`<div class="cover">${img(a.cover_image_url,a.title,"r32")}</div>`:""}<div class="body">${body}</div><section class="cmts" id="cmts" aria-label="মন্তব্য"></section><div class="rule"></div><div class="printfoot">লেখাটি অনলাইনে: <span class="pu"></span></div><button class="back" data-back type="button">← প্রচ্ছদে ফিরুন</button>`;
   loadComments(a);
   const pool=published().filter(x=>x.id!==a.id);
   let rel=pool.filter(x=>norm(x.category)===norm(a.category)).slice(0,6);
@@ -131,10 +131,65 @@ function showArticle(key){
   if(rel.length<4)rel=rel.concat(pool.filter(x=>!rel.includes(x))).slice(0,6);
   $("relBox").hidden=!rel.length;
   $("relBox").innerHTML=rel.length?`<h2>এই বিভাগের আরও লেখা</h2><p class="m" style="margin-bottom:6px">${esc(a.category||"")}</p>${rel.map(x=>`<a class="rrow" href="${link(x)}"><div class="th">${img(x.cover_image_url,x.title,"r11")}</div><div><b>${esc(x.title)}</b><span class="m">${esc(x.author_name||"")}</span></div></a>`).join("")}`:"";
-  view("articleView");document.title=(a.title||"লেখা")+" | সাহিত্য বাতায়ন";wireTools(a);
+  view("articleView");document.title=(a.title||"লেখা")+" | সাহিত্য বাতায়ন";wireTools(a);loadArticleEngagement(a);
   document.querySelector('meta[name=description]').content=clean(a.excerpt||a.content).slice(0,160);
   $("ldJson").textContent=JSON.stringify({"@context":"https://schema.org","@type":"NewsArticle",headline:a.title,datePublished:a.published_at||a.created_at,author:{"@type":"Person",name:a.author_name||"সাহিত্য বাতায়ন"},publisher:{"@type":"Organization",name:"সাহিত্য বাতায়ন"},image:safeUrl(a.cover_image_url)||undefined,articleSection:a.category});
   if(window.gtag)gtag('event','page_view',{page_title:a.title});
+}
+
+let sbVisitorToken=null;
+function getSbVisitorToken(){
+  if(sbVisitorToken)return sbVisitorToken;
+  try{sbVisitorToken=localStorage.getItem("sb-visitor-token");}catch(_){}
+  if(!sbVisitorToken){
+    try{sbVisitorToken=crypto.randomUUID().replace(/-/g,"");}
+    catch(_){sbVisitorToken=Array.from({length:4},()=>Math.random().toString(36).slice(2)).join("").slice(0,40);}
+    try{localStorage.setItem("sb-visitor-token",sbVisitorToken);}catch(_){}
+  }
+  return sbVisitorToken;
+}
+const ENGAGEMENT_TYPES=["love","like","care","wow","sad"];
+const ENGAGEMENT_LABELS={love:"লাভ",like:"লাইক",care:"কেয়ার",wow:"বিস্ময়",sad:"দুঃখ"};
+const ENGAGEMENT_ICONS={love:"❤",like:"👍",care:"🤗",wow:"😮",sad:"😢"};
+function normalizeEngagement(data){
+  const src=data&&data.counts&&typeof data.counts==="object"?data.counts:{};
+  const counts={};ENGAGEMENT_TYPES.forEach(k=>counts[k]=Math.max(0,Number(src[k])||0));
+  return {counts,views:Math.max(0,Number(data&&data.views)||0),mine:ENGAGEMENT_TYPES.includes(data&&data.mine)?data.mine:null};
+}
+function renderArticleEngagement(box,state,message=""){
+  box._engagementState=state;
+  box.innerHTML=`<p class="eng-views">👁️ ${bn(state.views)} বার পড়া হয়েছে</p><div class="eng-actions" aria-label="লেখায় প্রতিক্রিয়া">${ENGAGEMENT_TYPES.map(k=>`<button type="button" class="eng-btn${state.mine===k?" is-active":""}" data-reaction="${k}" aria-pressed="${state.mine===k}" aria-label="${ENGAGEMENT_LABELS[k]}"><span>${ENGAGEMENT_ICONS[k]}</span><span>${ENGAGEMENT_LABELS[k]}</span><b>${bn(state.counts[k])}</b></button>`).join("")}</div>${message?`<p class="eng-message" role="status">${message}</p>`:""}`;
+  box.querySelectorAll("[data-reaction]").forEach(button=>button.addEventListener("click",()=>changeArticleReaction(box,button.dataset.reaction)));
+}
+async function changeArticleReaction(box,reaction){
+  if(box._engagementBusy)return;
+  const previous=box._engagementState;if(!previous)return;
+  box._engagementBusy=true;
+  const next={counts:{...previous.counts},views:previous.views,mine:previous.mine===reaction?null:reaction};
+  if(previous.mine)next.counts[previous.mine]=Math.max(0,next.counts[previous.mine]-1);
+  if(next.mine)next.counts[next.mine]+=1;
+  renderArticleEngagement(box,next);
+  try{
+    const {data,error}=await db.rpc("react_to_article",{p_article_id:box.dataset.articleId,p_reaction:next.mine,p_token:getSbVisitorToken()});
+    if(error)throw error;
+    renderArticleEngagement(box,normalizeEngagement(data));
+  }catch(error){
+    renderArticleEngagement(box,previous,error&&String(error.code)==="54000"?"একটু পরে আবার চেষ্টা করুন":"প্রতিক্রিয়া পাঠানো যায়নি। আবার চেষ্টা করুন।");
+  }finally{box._engagementBusy=false;}
+}
+async function loadArticleEngagement(article){
+  if(previewMode||article.status!=="published")return;
+  const box=document.getElementById("articleEngagement");if(!box)return;
+  box.dataset.articleId=String(article.id||"");
+  if(!box.dataset.articleId)return;
+  try{await db.rpc("record_view",{p_article_id:article.id,p_token:getSbVisitorToken()});}catch(_){}
+  try{
+    const {data,error}=await db.rpc("get_article_reactions",{p_article_id:article.id,p_token:getSbVisitorToken()});
+    if(error)throw error;
+    renderArticleEngagement(box,normalizeEngagement(data));
+  }catch(_){
+    box.innerHTML='<p class="eng-message" role="status">পাঠসংখ্যা ও প্রতিক্রিয়া এখন দেখা যাচ্ছে না।</p>';
+  }
 }
 function wireTools(a){
   const body=document.querySelector("#articleBody .body");if(!body)return;
