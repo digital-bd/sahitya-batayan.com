@@ -113,6 +113,16 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button{font:inheri
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0;max-width:740px}
 .tools .m{margin-right:2px}.tools .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
 .tb{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer;color:var(--ink);font-weight:600;font-family:inherit;display:inline-block}.tb:hover{border-color:var(--red);color:var(--red)}.tb.pr{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tb.pr:hover{background:var(--red);border-color:var(--red);color:#fff}
+.article-engagement{max-width:740px;margin:18px 0 22px;padding:14px 0;border-bottom:1px solid var(--line)}
+.eng-views{margin:0 0 10px;color:var(--mut);font-size:14px}
+.eng-actions{display:flex;flex-wrap:wrap;gap:8px}
+.eng-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:7px 12px;font:600 14px inherit;cursor:pointer}
+.eng-btn:hover,.eng-btn.is-active{border-color:var(--red);color:var(--red);background:var(--tint)}
+.eng-btn.is-active{box-shadow:inset 0 0 0 1px var(--red)}
+.eng-btn b{font-variant-numeric:tabular-nums}
+.eng-message{margin:8px 0 0;color:var(--mut);font-size:13px}
+@media(max-width:520px){.eng-actions{gap:6px}.eng-btn{padding:7px 10px;font-size:13px}}
+@media print{.article-engagement{display:none!important}}
 .artv .body p{font-size:var(--fs,20px)}
 .printhead,.printfoot{display:none}
 /* ছাপার সময়: শুধু লেখাটি, সাদা পাতায় */
