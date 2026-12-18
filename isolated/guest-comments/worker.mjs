@@ -50,9 +50,14 @@ export default {
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const limit = await env.COMMENT_LIMITER.limit({ key: ip });
-    if (!limit.success) {
-      return response({ ok: false, message: "অল্প সময়ে অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।" }, 429, allowedOrigin);
+    try {
+      const limit = await env.COMMENT_LIMITER.limit({ key: ip });
+      if (!limit.success) {
+        return response({ ok: false, message: "অল্প সময়ে অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।" }, 429, allowedOrigin);
+      }
+    } catch {
+      // Rate limiter ব্যর্থ হলে fail closed — সীমাহীন অনুরোধ গ্রহণ নয়।
+      return response({ ok: false, message: "মন্তব্য সেবা সাময়িকভাবে প্রস্তুত নয়।" }, 503, allowedOrigin);
     }
 
     const contentType = request.headers.get("Content-Type") || "";
