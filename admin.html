@@ -62,9 +62,17 @@ textarea{min-height:150px;resize:vertical}.row{display:grid;grid-template-column
       <button class="tab" data-tab="ads">বিজ্ঞাপন ব্যবস্থাপনা</button>
       <button class="tab" data-tab="epaper">ই-পেপার আপলোড</button>
       <button class="tab" data-tab="classics">ক্লাসিক কর্নার ও বই</button>
+      <button class="tab" data-tab="comments">মন্তব্য</button>
       <button class="tab admin-only" data-tab="freeapproval">লেখক Free Approval</button>
       <button class="tab admin-only" data-tab="editors">সম্পাদক ব্যবস্থাপনা</button>
     </nav>
+
+    <section id="tab-comments" class="panel hidden">
+      <h2>পাঠকের মন্তব্য ও উত্তর</h2>
+      <p class="muted">নতুন মন্তব্য ও উত্তর অনুমোদনের আগে প্রকাশিত হবে না। পাঠকের ইমেইল শুধু অনুমোদিত সম্পাদক/এডমিন দেখতে পারবেন।</p>
+      <div class="actions"><select id="commentFilter" style="max-width:210px"><option value="pending">অনুমোদনের অপেক্ষায়</option><option value="approved">অনুমোদিত</option><option value="rejected">বাতিল</option><option value="all">সব মন্তব্য</option></select><button id="refreshCommentsBtn" class="btn light" type="button">হালনাগাদ</button></div>
+      <div id="commentMsg" class="status hidden"></div><div id="commentList"><div class="empty">মন্তব্য লোড হচ্ছে…</div></div>
+    </section>
 
     <section id="tab-queue" class="panel">
       <h2>লেখকের জমা দেওয়া লেখা</h2>
@@ -262,7 +270,7 @@ textarea{min-height:150px;resize:vertical}.row{display:grid;grid-template-column
   const isAdmin = () => currentRole === "admin";
   let perms = {}, recovering = false;
   const can = k => isAdmin() || !!perms["can_"+k];
-  const TAB_PERM = {queue:["review"],create:["create"],all:["edit","review"],notices:["notices"],ads:["ads"],epaper:["epaper"],classics:["classics"]};
+  const TAB_PERM = {queue:["review"],create:["create"],all:["edit","review"],notices:["notices"],ads:["ads"],epaper:["epaper"],classics:["classics"],comments:["review"]};
   const tabAllowed = t => (t==="freeapproval"||t==="editors") ? isAdmin() : (TAB_PERM[t]||[]).some(can);
   const requireAdmin = (message="এই কাজটি শুধু Admin করতে পারবেন।") => { if(isAdmin()) return true; say("appMsg",message,"error"); return false; };
 // প্রচ্ছদ ছবি: সরাসরি ফাইল থেকে আপলোড
@@ -519,6 +527,29 @@ coverFileInput.addEventListener("change", async function () {
     const del=e.target.closest("[data-ep-delete]");if(del&&requireAdmin("ই-পেপার মোছা শুধু Admin করতে পারবেন।")&&confirm("ই-পেপার রেকর্ড মুছবেন? Storage ফাইল আলাদাভাবে থেকে যাবে।")){const {error}=await db.from("epaper_issues").delete().eq("id",del.dataset.epDelete);if(error)say("epMsg","মুছতে সমস্যা: "+error.message,"error");else await loadEpaperAdmin();}
   });
 
+  async function loadCommentsAdmin(){
+    const box=$("commentList");if(!box||!db)return;
+    box.innerHTML='<div class="empty">মন্তব্য লোড হচ্ছে…</div>';
+    const filter=$("commentFilter").value;
+    let q=db.from("comments").select("id,article_id,parent_id,author_name,body,status,created_at").order("created_at",{ascending:false}).limit(300);
+    if(filter!=="all")q=q.eq("status",filter);
+    const {data,error}=await q;
+    if(error){say("commentMsg","মন্তব্য আনা যায়নি: "+error.message,"error");box.innerHTML="";return;}
+    const rows=data||[],ids=[...new Set(rows.map(c=>c.article_id))];let titles={};
+    if(ids.length){const {data:arts}=await db.from("articles").select("id,title").in("id",ids);(arts||[]).forEach(a=>titles[a.id]=a.title);}
+    const {data:contacts,error:contactError}=rows.length?await db.from("comment_contacts").select("comment_id,email").in("comment_id",rows.map(c=>c.id)):{data:[],error:null};
+    if(contactError)say("commentMsg","ইমেইল আনা যায়নি: "+contactError.message,"error");
+    const emails={};(contacts||[]).forEach(c=>emails[c.comment_id]=c.email);
+    box.innerHTML=rows.length?rows.map(c=>'<article class="item"><div style="min-width:0;flex:1"><strong>'+safe(c.author_name)+'</strong><div class="muted">ইমেইল: '+safe(emails[c.id]||"পাওয়া যায়নি")+' · লেখা: '+safe(titles[c.article_id]||"অজানা লেখা")+' · '+safe(new Date(c.created_at).toLocaleString("bn-BD"))+(c.parent_id?' · এটি একটি উত্তর':'')+'</div><p style="white-space:pre-wrap;margin:10px 0">'+safe(c.body)+'</p><span class="tag">'+(c.status==="pending"?"অনুমোদনের অপেক্ষায়":c.status==="approved"?"অনুমোদিত":"বাতিল")+'</span></div><div class="actions">'+(c.status!=="approved"?'<button class="btn secondary" data-comment-status="approved" data-id="'+c.id+'">অনুমোদন</button>':'')+(c.status!=="rejected"?'<button class="btn light" data-comment-status="rejected" data-id="'+c.id+'">বাতিল</button>':'')+(isAdmin()?'<button class="btn danger" data-comment-delete="'+c.id+'">মুছুন</button>':'')+'</div></article>').join(""):'<div class="empty">এই তালিকায় কোনো মন্তব্য নেই।</div>';
+  }
+  $("commentFilter").addEventListener("change",loadCommentsAdmin);
+  $("refreshCommentsBtn").addEventListener("click",loadCommentsAdmin);
+  $("commentList").addEventListener("click",async e=>{
+    const b=e.target.closest("[data-comment-status],[data-comment-delete]");if(!b)return;
+    if(b.dataset.commentDelete){if(!isAdmin()||!confirm("মন্তব্যটি স্থায়ীভাবে মুছবেন?"))return;const {error}=await db.from("comments").delete().eq("id",b.dataset.commentDelete);if(error){say("commentMsg","মুছতে সমস্যা: "+error.message,"error");return;}}
+    else{const {error}=await db.from("comments").update({status:b.dataset.commentStatus,updated_at:new Date().toISOString()}).eq("id",b.dataset.id);if(error){say("commentMsg","অবস্থা পরিবর্তন হয়নি: "+error.message,"error");return;}}
+    await loadCommentsAdmin();
+  });
   function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   loadEmbeddedEpaperEditor();
   const statusBn={draft:"খসড়া",pending:"অপেক্ষমাণ",revision_requested:"সংশোধন চাওয়া হয়েছে",published:"প্রকাশিত",rejected:"বাতিল",archived:"আর্কাইভ"};
@@ -536,17 +567,18 @@ coverFileInput.addEventListener("change", async function () {
     $("allList").innerHTML=rows.length?rows.map(articleCard).join(""):'<div class="empty">কোনো লেখা পাওয়া যায়নি।</div>';
   }
   function switchTab(name){
-    if(!tabAllowed(name)){say("appMsg","এই ট্যাবের অনুমতি আপনার নেই।","error");name=["queue","create","all","notices","ads","epaper","classics"].find(tabAllowed)||"queue";}
+    if(!tabAllowed(name)){say("appMsg","এই ট্যাবের অনুমতি আপনার নেই।","error");name=["queue","create","all","notices","ads","epaper","classics","comments"].find(tabAllowed)||"queue";}
     document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
-    ["queue","create","all","notices","ads","epaper","classics","freeapproval","editors"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==name));
+    ["queue","create","all","notices","ads","epaper","classics","comments","freeapproval","editors"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==name));
     if(name==="freeapproval") loadFreeApproval();
     if(name==="editors") loadEditors();
     if(name==="classics") loadClassics();
+    if(name==="comments") loadCommentsAdmin();
   }
   function applyTabAccess(){
     document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("hidden",!tabAllowed(b.dataset.tab)));
-    const first=["queue","create","all","notices","ads","epaper","classics"].find(tabAllowed);
-    if(!isAdmin()&&!first){say("appMsg","আপনাকে এখনো কোনো কাজের অনুমতি দেওয়া হয়নি। Admin-এর সাথে যোগাযোগ করুন।","error");["queue","create","all","notices","ads","epaper","classics","freeapproval","editors"].forEach(t=>$("tab-"+t).classList.add("hidden"));return;}
+    const first=["queue","create","all","notices","ads","epaper","classics","comments"].find(tabAllowed);
+    if(!isAdmin()&&!first){say("appMsg","আপনাকে এখনো কোনো কাজের অনুমতি দেওয়া হয়নি। Admin-এর সাথে যোগাযোগ করুন।","error");["queue","create","all","notices","ads","epaper","classics","comments","freeapproval","editors"].forEach(t=>$("tab-"+t).classList.add("hidden"));return;}
     const active=document.querySelector(".tab.active");
     if(!active||!tabAllowed(active.dataset.tab))switchTab(first||"queue");
     openRequestedTab();
