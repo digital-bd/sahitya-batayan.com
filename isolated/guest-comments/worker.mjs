@@ -55,12 +55,18 @@ export default {
       return response({ ok: false, message: "অল্প সময়ে অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।" }, 429, allowedOrigin);
     }
 
-    const length = Number(request.headers.get("Content-Length") || 0);
-    if (length > 12000) return response({ ok: false, message: "অনুরোধটি অনেক বড়।" }, 413, allowedOrigin);
+    const contentType = request.headers.get("Content-Type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) {
+      return response({ ok: false, message: "অনুরোধের ধরন সঠিক নয়।" }, 415, allowedOrigin);
+    }
 
-    let input;
+    let rawBody, input;
     try {
-      input = await request.json();
+      rawBody = await request.text();
+      if (new TextEncoder().encode(rawBody).byteLength > 12000) {
+        return response({ ok: false, message: "অনুরোধটি অনেক বড়।" }, 413, allowedOrigin);
+      }
+      input = JSON.parse(rawBody);
     } catch {
       return response({ ok: false, message: "অনুরোধটি সঠিক নয়।" }, 400, allowedOrigin);
     }
@@ -109,7 +115,7 @@ export default {
     } catch {
       return response({ ok: false, message: "নিরাপত্তা যাচাই করা যায়নি। আবার চেষ্টা করুন।" }, 502, allowedOrigin);
     }
-    if (!captcha?.success || (captcha.hostname && new URL(allowedOrigin).hostname !== captcha.hostname)) {
+    if (!captcha?.success || captcha.hostname !== new URL(allowedOrigin).hostname || captcha.action !== "guest_comment") {
       return response({ ok: false, message: "নিরাপত্তা যাচাই ব্যর্থ হয়েছে। আবার চেষ্টা করুন।" }, 400, allowedOrigin);
     }
 
