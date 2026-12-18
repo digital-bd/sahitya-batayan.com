@@ -269,49 +269,27 @@ async function loadAds(){
 /* ===== মন্তব্য ===== */
 let cmReply=null;
 async function loadComments(a){
-  const box=$("cmts");if(!box)return;cmReply=null;
-  const {data:{session}}=await db.auth.getSession();const uid=session?session.user.id:null;
-  const {data:profile}=uid?await db.from("profiles").select("role,display_name").eq("id",uid).maybeSingle():{data:null};
-  const canComment=!!session&&String(profile?.role||"").toLowerCase()==="writer";
+  const box=$("cmts");if(!box)return;
+  const {data:{session}}=await db.auth.getSession(),uid=session?.user?.id||null;
   const {data,error}=await db.from("comments").select("id,parent_id,author_id,author_name,body,status,created_at").eq("article_id",a.id).order("created_at",{ascending:true}).limit(500);
   if(error){box.innerHTML='<h2>মন্তব্য</h2><p class="m">মন্তব্য আনা যায়নি।</p>';return;}
-  const all=data||[],isAdmin=!!staff&&String(staff.role).toLowerCase()==="admin";
-  const vis=all.filter(c=>c.status==="approved"||c.author_id===uid||!!staff);
-  const kids=id=>vis.filter(c=>(c.parent_id||null)===id);
-  const one=(c,d)=>{
-    const st=c.status==="approved"?"":`<span class="cmb">${c.status==="pending"?"অনুমোদনের অপেক্ষায়":"বাতিল"}</span>`;
-    const ac=[];
-    if(canComment&&c.status==="approved"&&d<2)ac.push(`<button type="button" class="cma" data-cm="reply" data-id="${esc(c.id)}" data-nm="${esc(c.author_name)}">উত্তর দিন</button>`);
-    if(staff&&c.status!=="approved")ac.push(`<button type="button" class="cma" data-cm="approved" data-id="${esc(c.id)}">অনুমোদন</button>`);
-    if(staff&&c.status!=="rejected")ac.push(`<button type="button" class="cma" data-cm="rejected" data-id="${esc(c.id)}">বাতিল</button>`);
-    if(isAdmin)ac.push(`<button type="button" class="cma" data-cm="delete" data-id="${esc(c.id)}">মুছুন</button>`);
-    return `<div class="cm${d?" rp":""}"><p class="cmh"><b>${esc(c.author_name||"পাঠক")}</b> · <span class="m">${dateBn(c.created_at)}</span> ${st}</p><p class="cmt">${esc(c.body).replace(/\n/g,"<br>")}</p>${ac.length?`<p class="cmx">${ac.join("")}</p>`:""}${d<2?kids(c.id).map(k=>one(k,d+1)).join(""):""}</div>`;
-  };
+  const all=data||[],visible=all.filter(c=>c.status==="approved"||(staff&&(c.status==="pending"||c.status==="rejected"))||(uid&&c.author_id===uid));
+  const kids=id=>visible.filter(c=>(c.parent_id||null)===id);
+  const one=(c,d)=>'<div class="cm'+(d?' rp':'')+'"><p class="cmh"><b>'+esc(c.author_name||"পাঠক")+'</b> · <span class="m">'+dateBn(c.created_at)+'</span>'+(c.status!=="approved"?' <span class="cmb">'+(c.status==="pending"?"অনুমোদনের অপেক্ষায়":"বাতিল")+'</span>':"")+'</p><p class="cmt">'+esc(c.body).replace(/\n/g,"<br>")+'</p>'+(d<2?'<p class="cmx"><button type="button" class="cma" data-cm="reply" data-id="'+esc(c.id)+'" data-nm="'+esc(c.author_name)+'">উত্তর দিন</button></p>'+kids(c.id).map(k=>one(k,d+1)).join(""):"")+'</div>';
   const top=kids(null),cnt=all.filter(c=>c.status==="approved").length;
-  let form;
-  if(canComment){form=`<form id="cmForm" class="cmf"><p class="m" id="cmTo" hidden></p><textarea id="cmBody" maxlength="2000" rows="4" placeholder="আপনার মন্তব্য লিখুন…" aria-label="মন্তব্য"></textarea><p class="m">মন্তব্য সম্পাদকের অনুমোদনের পর প্রকাশিত হবে।</p><button class="btn" type="submit">মন্তব্য পাঠান</button> <button class="back" type="button" id="cmCancel" hidden>উত্তর বাতিল</button><p class="m" id="cmMsg" role="status"></p></form>`;}
-  else if(session)form='<p class="cmf m">শুধু নিবন্ধিত লেখকেরা মন্তব্য করতে পারবেন।</p>';
-  else form='<p class="cmf m">মন্তব্য করতে <a href="writer.html" style="color:var(--red);font-weight:600">লগইন বা নিবন্ধন করুন</a>।</p>';
-  box.innerHTML=`<h2>মন্তব্য${cnt?" ("+bn(cnt)+")":""}</h2>${top.length?top.map(c=>one(c,0)).join(""):'<p class="m">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনি করুন।</p>'}${form}`;
-  box.onclick=async e=>{
-    const b=e.target.closest("[data-cm]");if(!b)return;const act=b.dataset.cm,id=b.dataset.id;
-    if(act==="reply"){cmReply=id;$("cmTo").hidden=false;$("cmTo").textContent=b.dataset.nm+"-কে উত্তর";$("cmCancel").hidden=false;$("cmBody").focus();return;}
-    if(act==="delete"){if(!confirm("মন্তব্যটি স্থায়ীভাবে মুছবেন?"))return;await db.from("comments").delete().eq("id",id);}
-    else await db.from("comments").update({status:act}).eq("id",id);
-    loadComments(a);
+  box.innerHTML='<h2>মন্তব্য'+(cnt?' ('+bn(cnt)+')':'')+'</h2>'+(top.length?top.map(c=>one(c,0)).join(""):'<p class="m">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনি করুন।</p>')+
+  '<form id="cmForm" class="cmf"><p class="m" id="cmTo" hidden></p><label for="cmName">নাম</label><input id="cmName" type="text" maxlength="100" required autocomplete="name" placeholder="আপনার নাম"><label for="cmEmail">ইমেইল</label><input id="cmEmail" type="email" maxlength="254" required autocomplete="email" placeholder="আপনার ইমেইল"><label for="cmBody">মন্তব্য</label><textarea id="cmBody" maxlength="2000" rows="4" required placeholder="আপনার মন্তব্য লিখুন…" aria-label="মন্তব্য"></textarea><p class="m">মন্তব্য ও উত্তর এডমিন/সম্পাদকের অনুমোদনের পর প্রকাশিত হবে। আপনার ইমেইল প্রকাশ করা হবে না।</p><button class="btn" type="submit">মন্তব্য পাঠান</button> <button class="back" type="button" id="cmCancel" hidden>উত্তর বাতিল</button><p class="m" id="cmMsg" role="status"></p></form>';
+  box.onclick=e=>{const b=e.target.closest('[data-cm="reply"]');if(!b)return;cmReply=b.dataset.id;$("cmTo").hidden=false;$("cmTo").textContent=b.dataset.nm+"-কে উত্তর";$("cmCancel").hidden=false;$("cmBody").focus();};
+  $("cmCancel").onclick=()=>{cmReply=null;$("cmTo").hidden=true;$("cmCancel").hidden=true;};
+  $("cmForm").onsubmit=async e=>{
+    e.preventDefault();const name=$("cmName").value.trim(),email=$("cmEmail").value.trim(),body=$("cmBody").value.trim(),msg=$("cmMsg"),btn=e.currentTarget.querySelector('button[type="submit"]');
+    if(!name||!email||!body){msg.textContent="নাম, ইমেইল ও মন্তব্য পূরণ করুন।";return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="সঠিক ইমেইল ঠিকানা দিন।";return;}
+    btn.disabled=true;msg.textContent="মন্তব্য জমা হচ্ছে…";
+    const {error:er}=await db.rpc("submit_comment",{p_article_id:a.id,p_parent_id:cmReply,p_author_name:name,p_author_email:email,p_body:body});
+    if(er){btn.disabled=false;msg.textContent="মন্তব্য পাঠানো যায়নি: "+er.message;return;}
+    e.currentTarget.reset();cmReply=null;$("cmTo").hidden=true;$("cmCancel").hidden=true;msg.textContent="ধন্যবাদ! মন্তব্য জমা হয়েছে। অনুমোদনের পর প্রকাশিত হবে।";btn.disabled=false;
   };
-  const f=$("cmForm");
-  if(f){
-    $("cmCancel").onclick=()=>{cmReply=null;$("cmTo").hidden=true;$("cmCancel").hidden=true;};
-    f.onsubmit=async e=>{
-      e.preventDefault();const body=$("cmBody").value.trim(),msg=$("cmMsg");
-      if(!body){msg.textContent="মন্তব্য খালি রাখা যাবে না।";return;}
-      const {error:er}=await db.from("comments").insert({article_id:a.id,parent_id:cmReply,author_id:uid,author_name:(profile&&profile.display_name)||"লেখক",body,status:"pending"});
-      if(er){msg.textContent="মন্তব্য পাঠানো যায়নি: "+er.message;return;}
-      f.querySelector("button[type=submit]").disabled=true;msg.textContent="ধন্যবাদ! মন্তব্য জমা হয়েছে, অনুমোদনের পর প্রকাশিত হবে।";
-      $("cmBody").value="";setTimeout(()=>loadComments(a),1800);
-    };
-  }
 }
 async function init(){
   const {data:{session}}=await db.auth.getSession();
