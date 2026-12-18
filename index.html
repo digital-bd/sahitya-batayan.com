@@ -271,6 +271,8 @@ let cmReply=null;
 async function loadComments(a){
   const box=$("cmts");if(!box)return;cmReply=null;
   const {data:{session}}=await db.auth.getSession();const uid=session?session.user.id:null;
+  const {data:profile}=uid?await db.from("profiles").select("role,display_name").eq("id",uid).maybeSingle():{data:null};
+  const canComment=!!session&&String(profile?.role||"").toLowerCase()==="writer";
   const {data,error}=await db.from("comments").select("id,parent_id,author_id,author_name,body,status,created_at").eq("article_id",a.id).order("created_at",{ascending:true}).limit(500);
   if(error){box.innerHTML='<h2>মন্তব্য</h2><p class="m">মন্তব্য আনা যায়নি।</p>';return;}
   const all=data||[],isAdmin=!!staff&&String(staff.role).toLowerCase()==="admin";
@@ -279,7 +281,7 @@ async function loadComments(a){
   const one=(c,d)=>{
     const st=c.status==="approved"?"":`<span class="cmb">${c.status==="pending"?"অনুমোদনের অপেক্ষায়":"বাতিল"}</span>`;
     const ac=[];
-    if(uid&&c.status==="approved"&&d<2)ac.push(`<button type="button" class="cma" data-cm="reply" data-id="${esc(c.id)}" data-nm="${esc(c.author_name)}">উত্তর দিন</button>`);
+    if(canComment&&c.status==="approved"&&d<2)ac.push(`<button type="button" class="cma" data-cm="reply" data-id="${esc(c.id)}" data-nm="${esc(c.author_name)}">উত্তর দিন</button>`);
     if(staff&&c.status!=="approved")ac.push(`<button type="button" class="cma" data-cm="approved" data-id="${esc(c.id)}">অনুমোদন</button>`);
     if(staff&&c.status!=="rejected")ac.push(`<button type="button" class="cma" data-cm="rejected" data-id="${esc(c.id)}">বাতিল</button>`);
     if(isAdmin)ac.push(`<button type="button" class="cma" data-cm="delete" data-id="${esc(c.id)}">মুছুন</button>`);
@@ -287,7 +289,8 @@ async function loadComments(a){
   };
   const top=kids(null),cnt=all.filter(c=>c.status==="approved").length;
   let form;
-  if(session){form=`<form id="cmForm" class="cmf"><p class="m" id="cmTo" hidden></p><textarea id="cmBody" maxlength="2000" rows="4" placeholder="আপনার মন্তব্য লিখুন…" aria-label="মন্তব্য"></textarea><p class="m">মন্তব্য সম্পাদকের অনুমোদনের পর প্রকাশিত হবে।</p><button class="btn" type="submit">মন্তব্য পাঠান</button> <button class="back" type="button" id="cmCancel" hidden>উত্তর বাতিল</button><p class="m" id="cmMsg" role="status"></p></form>`;}
+  if(canComment){form=`<form id="cmForm" class="cmf"><p class="m" id="cmTo" hidden></p><textarea id="cmBody" maxlength="2000" rows="4" placeholder="আপনার মন্তব্য লিখুন…" aria-label="মন্তব্য"></textarea><p class="m">মন্তব্য সম্পাদকের অনুমোদনের পর প্রকাশিত হবে।</p><button class="btn" type="submit">মন্তব্য পাঠান</button> <button class="back" type="button" id="cmCancel" hidden>উত্তর বাতিল</button><p class="m" id="cmMsg" role="status"></p></form>`;}
+  else if(session)form='<p class="cmf m">শুধু নিবন্ধিত লেখকেরা মন্তব্য করতে পারবেন।</p>';
   else form='<p class="cmf m">মন্তব্য করতে <a href="writer.html" style="color:var(--red);font-weight:600">লগইন বা নিবন্ধন করুন</a>।</p>';
   box.innerHTML=`<h2>মন্তব্য${cnt?" ("+bn(cnt)+")":""}</h2>${top.length?top.map(c=>one(c,0)).join(""):'<p class="m">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনি করুন।</p>'}${form}`;
   box.onclick=async e=>{
@@ -303,8 +306,7 @@ async function loadComments(a){
     f.onsubmit=async e=>{
       e.preventDefault();const body=$("cmBody").value.trim(),msg=$("cmMsg");
       if(!body){msg.textContent="মন্তব্য খালি রাখা যাবে না।";return;}
-      const {data:p}=await db.from("profiles").select("display_name").eq("id",uid).maybeSingle();
-      const {error:er}=await db.from("comments").insert({article_id:a.id,parent_id:cmReply,author_id:uid,author_name:(p&&p.display_name)||"পাঠক",body,status:"pending"});
+      const {error:er}=await db.from("comments").insert({article_id:a.id,parent_id:cmReply,author_id:uid,author_name:(profile&&profile.display_name)||"লেখক",body,status:"pending"});
       if(er){msg.textContent="মন্তব্য পাঠানো যায়নি: "+er.message;return;}
       f.querySelector("button[type=submit]").disabled=true;msg.textContent="ধন্যবাদ! মন্তব্য জমা হয়েছে, অনুমোদনের পর প্রকাশিত হবে।";
       $("cmBody").value="";setTimeout(()=>loadComments(a),1800);
