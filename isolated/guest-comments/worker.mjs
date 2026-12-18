@@ -60,8 +60,8 @@ export default {
       return response({ ok: false, message: "মন্তব্য সেবা সাময়িকভাবে প্রস্তুত নয়।" }, 503, allowedOrigin);
     }
 
-    const contentType = request.headers.get("Content-Type") || "";
-    if (!contentType.toLowerCase().includes("application/json")) {
+    const contentType = (request.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+    if (contentType !== "application/json") {
       return response({ ok: false, message: "অনুরোধের ধরন সঠিক নয়।" }, 415, allowedOrigin);
     }
 

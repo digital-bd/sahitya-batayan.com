@@ -59,10 +59,24 @@ begin
 
   -- উত্তর হলে parent একই লেখার এবং অনুমোদিত মন্তব্য হতে হবে।
   if p_parent_id is not null and not exists (
-    select 1 from public.comments c
+    select 1
+    from public.comments c
     where c.id = p_parent_id
       and c.article_id = p_article_id
       and c.status::text = 'approved'
+      -- Public UI supports root, reply, and reply-to-reply only.
+      -- Reject a reply whose parent is already at the deepest visible level.
+      and (
+        c.parent_id is null
+        or exists (
+          select 1
+          from public.comments root
+          where root.id = c.parent_id
+            and root.article_id = p_article_id
+            and root.parent_id is null
+            and root.status::text = 'approved'
+        )
+      )
   ) then
     return jsonb_build_object('ok', false, 'message', 'যে মন্তব্যের উত্তর দিচ্ছেন, সেটি গ্রহণযোগ্য নয়।');
   end if;

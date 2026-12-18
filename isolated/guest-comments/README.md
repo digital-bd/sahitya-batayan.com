@@ -29,7 +29,9 @@ Binding:
 
 Request ও CAPTCHA যাচাই:
 - JSON request body সর্বোচ্চ ১২,০০০ byte; Content-Length এবং streaming body—দুইভাবেই সীমা যাচাই হয়।
-- Turnstile token server-side যাচাই হয়; HTTP failure, hostname mismatch বা `guest_comment` action mismatch হলে মন্তব্য গ্রহণ করা হয় না।
+- `Content-Type`-এ শুধু `application/json` media type গ্রহণ করা হয়; অন্য media type প্রত্যাখ্যাত।
+- Turnstile token server-side যাচাই হয়; HTTP failure, hostname mismatch বা `guest_comment` action mismatch হলে মন্তব্য গ্রহণ করা হয় না.
+- SQL RPC একই লেখার অনুমোদিত parent যাচাই করে এবং সাইটের দৃশ্যমান reply-depth সীমা অতিক্রম করা উত্তর প্রত্যাখ্যান করে।
 
 ## গুরুত্বপূর্ণ নিরাপত্তা
 1. Service-role key কখনো HTML/JavaScript, GitHub repository, browser storage বা chat-এ রাখা যাবে না। শুধু Cloudflare Worker Secret হিসেবে দিতে হবে।
@@ -44,5 +46,5 @@ Request ও CAPTCHA যাচাই:
 1. আলাদা Worker preview-তে valid/invalid origin, method ও payload পরীক্ষা।
 2. Turnstile success/failure/expired token পরীক্ষা।
 3. Rate limit trigger পরীক্ষা।
-4. SQL migration staging/test project-এ চালিয়ে article validation, pending status, reply validation ও email privacy পরীক্ষা।
+4. SQL migration staging/test project-এ চালিয়ে article validation, pending status, একই লেখার parent validation, সর্বোচ্চ দৃশ্যমান reply-depth, invalid parent rejection ও email privacy পরীক্ষা।
 5. Frontend integration-এর আগে সব পরীক্ষা ও code review সম্পন্ন করা।
