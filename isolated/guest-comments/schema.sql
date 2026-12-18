@@ -4,9 +4,9 @@
 
 begin;
 
-create table if not exists public.comment_private_details (
+create table public.comment_private_details (
   comment_id uuid primary key references public.comments(id) on delete cascade,
-  email text not null,
+  email text not null check (char_length(email) between 3 and 254),
   created_at timestamptz not null default now()
 );
 
@@ -24,7 +24,7 @@ create or replace function public.submit_guest_comment(
 )
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = public, pg_temp
 as $function$
 declare
@@ -86,5 +86,6 @@ revoke all on function public.submit_guest_comment(uuid, uuid, text, text, text)
   from public, anon, authenticated;
 grant execute on function public.submit_guest_comment(uuid, uuid, text, text, text)
   to service_role;
+grant insert on table public.comment_private_details to service_role;
 
 commit;
