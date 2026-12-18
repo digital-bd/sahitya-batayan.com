@@ -30,7 +30,7 @@ Binding:
 Request ও CAPTCHA যাচাই:
 - JSON request body সর্বোচ্চ ১২,০০০ byte; Content-Length এবং streaming body—দুইভাবেই সীমা যাচাই হয়।
 - `Content-Type`-এ শুধু `application/json` media type গ্রহণ করা হয়; অন্য media type প্রত্যাখ্যাত।
-- Turnstile token server-side যাচাই হয়; HTTP failure, hostname mismatch বা `guest_comment` action mismatch হলে মন্তব্য গ্রহণ করা হয় না.
+- Turnstile token server-side যাচাই হয়; HTTP failure, hostname mismatch বা `guest_comment` action mismatch হলে মন্তব্য গ্রহণ করা হয় না।
 - SQL RPC একই লেখার অনুমোদিত parent যাচাই করে এবং সাইটের দৃশ্যমান reply-depth সীমা অতিক্রম করা উত্তর প্রত্যাখ্যান করে।
 
 ## গুরুত্বপূর্ণ নিরাপত্তা

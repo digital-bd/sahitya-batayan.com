@@ -33,7 +33,7 @@ declare
   v_body text;
   v_comment_id uuid;
 begin
-  v_name := regexp_replace(btrim(coalesce(p_author_name, '')), '\s+', ' ', 'g');
+  v_name := regexp_replace(btrim(coalesce(p_author_name, '')), '[[:space:]]+', ' ', 'g');
   v_email := lower(btrim(coalesce(p_email, '')));
   v_body := btrim(coalesce(p_body, ''));
 
