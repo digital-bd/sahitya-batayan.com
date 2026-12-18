@@ -25,7 +25,11 @@ Secrets (Cloudflare Worker Secrets হিসেবে):
 - `ALLOWED_ORIGIN` — সাইটের সুনির্দিষ্ট origin, যেমন `https://digital-bd.github.io`।
 
 Binding:
-- `COMMENT_LIMITER` — Cloudflare Rate Limiting binding। এটি না থাকলে Worker ইচ্ছাকৃতভাবে 503 দেবে (fail closed)।
+- `COMMENT_LIMITER` — Cloudflare Rate Limiting binding। এটি না থাকলে বা binding ব্যর্থ হলে Worker ইচ্ছাকৃতভাবে 503 দেবে (fail closed)।
+
+Request ও CAPTCHA যাচাই:
+- JSON request body সর্বোচ্চ ১২,০০০ byte; Content-Length এবং streaming body—দুইভাবেই সীমা যাচাই হয়।
+- Turnstile token server-side যাচাই হয়; HTTP failure, hostname mismatch বা `guest_comment` action mismatch হলে মন্তব্য গ্রহণ করা হয় না।
 
 ## গুরুত্বপূর্ণ নিরাপত্তা
 1. Service-role key কখনো HTML/JavaScript, GitHub repository, browser storage বা chat-এ রাখা যাবে না। শুধু Cloudflare Worker Secret হিসেবে দিতে হবে।

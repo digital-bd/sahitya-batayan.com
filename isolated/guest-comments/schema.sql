@@ -15,7 +15,7 @@ alter table public.comment_private_details enable row level security;
 -- ই-মেইল টেবিলে anon/authenticated/public-এর কোনো সরাসরি অধিকার থাকবে না।
 revoke all on table public.comment_private_details from public, anon, authenticated;
 
-create or replace function public.submit_guest_comment(
+create function public.submit_guest_comment(
   p_article_id uuid,
   p_parent_id uuid,
   p_author_name text,
@@ -41,7 +41,7 @@ begin
     return jsonb_build_object('ok', false, 'message', 'নাম সঠিক নয়।');
   end if;
 
-  if char_length(v_email) > 254 or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then
+  if char_length(v_email) > 254 or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$' then
     return jsonb_build_object('ok', false, 'message', 'ই-মেইল ঠিকানা সঠিক নয়।');
   end if;
 
