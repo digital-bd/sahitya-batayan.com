@@ -65,12 +65,35 @@ export default {
       return response({ ok: false, message: "অনুরোধের ধরন সঠিক নয়।" }, 415, allowedOrigin);
     }
 
-    let rawBody, input;
+    let input;
     try {
-      rawBody = await request.text();
-      if (new TextEncoder().encode(rawBody).byteLength > 12000) {
+      const declaredLength = Number(request.headers.get("Content-Length") || 0);
+      if (declaredLength > 12000) {
         return response({ ok: false, message: "অনুরোধটি অনেক বড়।" }, 413, allowedOrigin);
       }
+      if (!request.body) {
+        return response({ ok: false, message: "অনুরোধটি সঠিক নয়।" }, 400, allowedOrigin);
+      }
+      const reader = request.body.getReader();
+      const chunks = [];
+      let total = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > 12000) {
+          await reader.cancel();
+          return response({ ok: false, message: "অনুরোধটি অনেক বড়।" }, 413, allowedOrigin);
+        }
+        chunks.push(value);
+      }
+      const bytes = new Uint8Array(total);
+      let offset = 0;
+      for (const chunk of chunks) {
+        bytes.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      const rawBody = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       input = JSON.parse(rawBody);
     } catch {
       return response({ ok: false, message: "অনুরোধটি সঠিক নয়।" }, 400, allowedOrigin);
@@ -116,6 +139,9 @@ export default {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: verifyBody
       });
+      if (!check.ok) {
+        return response({ ok: false, message: "নিরাপত্তা যাচাই করা যায়নি। আবার চেষ্টা করুন।" }, 502, allowedOrigin);
+      }
       captcha = await check.json();
     } catch {
       return response({ ok: false, message: "নিরাপত্তা যাচাই করা যায়নি। আবার চেষ্টা করুন।" }, 502, allowedOrigin);
