@@ -1,79 +1,153 @@
-// দ্রষ্টব্য: এখানে ইচ্ছে করেই <meta http-equiv="refresh"> নেই — ফেসবুকের বট ওটাকে রিডাইরেক্ট ধরে মূল সাইটে চলে যায়। রিডাইরেক্ট শুধু জাভাস্ক্রিপ্টে (বট জাভাস্ক্রিপ্ট চালায় না)।
-// প্রতিটি প্রকাশিত লেখার জন্য আলাদা শেয়ার-পাতা বানায় (a/<slug>.html)।
-// ফেসবুক/টেলিগ্রাম/হোয়াটসঅ্যাপের বট এই পাতার শিরোনাম, বর্ণনা ও ছবি পড়ে; মানুষ খুললে সরাসরি লেখায় চলে যায়।
-// Node 18+ লাগে (GitHub Actions-এ নিজে থেকেই চলে)।
-import { mkdirSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
+// প্রকাশিত প্রতিটি লেখার জন্য পূর্ণাঙ্গ, সার্চ-ইঞ্জিনে পাঠযোগ্য HTML পাতা ও sitemap তৈরি করে।
+// বিদ্যমান a/<slug-or-id>.html URL অপরিবর্তিত রাখা হয়; কোনো পুরোনো HTML ফাইল স্বয়ংক্রিয়ভাবে মোছা হয় না.
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || "https://wiaovopnunhdzcjfchkv.supabase.co").replace(/\/$/, "");
-const KEY = process.env.SUPABASE_KEY || "sb_publishable_A4bEGZp8sZyRBTC1MmY61A_wFWf6Eld"; // সাইটে যে প্রকাশ্য চাবি আছে, সেটাই
+const KEY = process.env.SUPABASE_KEY || "sb_publishable_A4bEGZp8sZyRBTC1MmY61A_wFWf6Eld";
 const SITE = (process.env.SITE_URL || "https://digital-bd.github.io/sahitya-batayan.com/").replace(/\/?$/, "/");
 const OUT = process.env.OUT_DIR || "a";
 const FALLBACK_IMG = SITE + "og-banner.jpg";
 const PAGE = 500;
+const STATIC_URLS = ["", "epaper.html", "notices.html", "about.html", "contact.html", "privacy.html"];
 
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
 const seg = new Intl.Segmenter("bn", { granularity: "grapheme" });
-function cut(s, n) {            // বাংলা যুক্তাক্ষর না ভেঙে n অক্ষর পর্যন্ত কাটে
-  let out = "", i = 0;
-  for (const { segment } of seg.segment(s)) { if (i++ >= n) return out.trimEnd() + "…"; out += segment; }
+function cut(value, max) {
+  let out = "", count = 0;
+  for (const { segment } of seg.segment(String(value ?? ""))) {
+    if (count++ >= max) return out.trimEnd() + "…";
+    out += segment;
+  }
   return out;
 }
-const safeFile = (a) => (a.slug && /^[A-Za-z0-9_-]+$/.test(a.slug) ? a.slug : String(a.id));   // ফাইলের নাম
-const siteKey = (a) => encodeURIComponent(a.slug || a.id);                                      // সাইটের #article-... চাবি (index.html-এর link() এর মতো)
-
+function safeFile(article) {
+  if (article.slug && /^[A-Za-z0-9_-]+$/.test(article.slug)) return article.slug;
+  const id = String(article.id ?? "");
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new Error("লেখার নিরাপদ ID পাওয়া যায়নি; কোনো ফাইল লেখা হয়নি।");
+  return id;
+}
+function validDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+}
+function safeImage(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return url.protocol === "https:" ? url.href : FALLBACK_IMG;
+  } catch {
+    return FALLBACK_IMG;
+  }
+}
+function xmlEsc(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+  }[c]));
+}
 async function fetchAll() {
   const rows = [];
-  for (let off = 0; ; off += PAGE) {
-    const url = `${SUPABASE_URL}/rest/v1/articles?select=id,slug,title,category,author_name,content,cover_image_url,published_at&status=eq.published&order=published_at.desc,id.asc&limit=${PAGE}&offset=${off}`;
-    const r = await fetch(url, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } });
-    if (!r.ok) throw new Error(`ডাটাবেস থেকে আনা যায়নি: HTTP ${r.status} ${await r.text()}`);
-    const part = await r.json();
-    rows.push(...part);
-    if (part.length < PAGE) break;
+  for (let offset = 0; ; offset += PAGE) {
+    const query = "select=id,slug,title,seo_title,seo_description,excerpt,category,author_name,content,cover_image_url,published_at,updated_at,created_at&status=eq.published&order=published_at.desc,id.asc&limit=" + PAGE + "&offset=" + offset;
+    const response = await fetch(SUPABASE_URL + "/rest/v1/articles?" + query, {
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY }
+    });
+    if (!response.ok) throw new Error("ডাটাবেস থেকে প্রকাশিত লেখা আনা যায়নি: HTTP " + response.status + " " + await response.text());
+    const batch = await response.json();
+    if (!Array.isArray(batch)) throw new Error("ডাটাবেসের উত্তর প্রত্যাশিত তালিকা নয়।");
+    rows.push(...batch);
+    if (batch.length < PAGE) break;
+    if (rows.length > 50000) throw new Error("৫০,০০০-এর বেশি লেখা পাওয়া গেছে; sitemap সীমা যাচাই প্রয়োজন।");
   }
   return rows;
 }
-
-function pageHtml(a) {
-  const title = String(a.title || "সাহিত্য বাতায়ন").replace(/\s+/g, " ").trim();
-  const author = String(a.author_name || "").replace(/\s+/g, " ").trim();
-  const snippet = cut(String(a.content || "").replace(/\s+/g, " ").trim(), 150);
-  const desc = [author && `লেখক: ${author}`, snippet].filter(Boolean).join(" — ");
-  const img = /^https:\/\//i.test(a.cover_image_url || "") ? a.cover_image_url : FALLBACK_IMG;
-  const self = `${SITE}a/${encodeURIComponent(safeFile(a))}.html`;
-  const target = `${SITE}index.html#article-${siteKey(a)}`;
-  const when = a.published_at ? new Date(a.published_at).toISOString() : "";
-  return `<!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(title)} | সাহিত্য বাতায়ন</title>
-<meta name="description" content="${esc(desc)}">
-<meta name="robots" content="noindex,follow">
+function pageHtml(article) {
+  const title = String(article.seo_title || article.title || "সাহিত্য বাতায়ন").replace(/\s+/g, " ").trim();
+  const originalTitle = String(article.title || title).replace(/\s+/g, " ").trim();
+  const author = String(article.author_name || "সাহিত্য বাতায়ন").replace(/\s+/g, " ").trim();
+  const content = String(article.content || "").trim();
+  const plain = content.replace(/\s+/g, " ").trim();
+  const description = String(article.seo_description || article.excerpt || cut(plain, 180)).replace(/\s+/g, " ").trim();
+  const image = safeImage(article.cover_image_url);
+  const file = safeFile(article);
+  const self = SITE + "a/" + encodeURIComponent(file) + ".html";
+  const target = SITE + "index.html#article-" + encodeURIComponent(article.slug || article.id);
+  const published = validDate(article.published_at || article.created_at);
+  const modified = validDate(article.updated_at) || published;
+  const paragraphs = content.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)
+    .map((p) => "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>").join("\n");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: originalTitle,
+    description,
+    image: [image],
+    author: { "@type": "Person", name: author },
+    publisher: { "@type": "Organization", name: "সাহিত্য বাতায়ন", email: "sahityabatayan@gmail.com" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": self },
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+    ...(article.category ? { articleSection: String(article.category) } : {})
+  };
+  const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+  return `<!doctype html>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} | সাহিত্য বাতায়ন</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${esc(self)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="সাহিত্য বাতায়ন"><meta property="og:locale" content="bn_BD">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${esc(self)}">
-<meta property="og:image" content="${esc(img)}"><meta property="og:image:secure_url" content="${esc(img)}"><meta property="og:image:alt" content="${esc(title)}">
-${author ? `<meta property="article:author" content="${esc(author)}">\n` : ""}${a.category ? `<meta property="article:section" content="${esc(a.category)}">\n` : ""}${when ? `<meta property="article:published_time" content="${when}">\n` : ""}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(img)}">
-<script>location.replace(${JSON.stringify(target)});</script>
-</head><body style="font-family:sans-serif;text-align:center;padding:48px 16px">
-<h1 style="font-size:22px">${esc(title)}</h1>${author ? `<p>${esc(author)}</p>` : ""}
-<p><a href="${esc(target)}">লেখাটি পড়তে এখানে ক্লিক করুন</a></p>
+<meta property="og:type" content="article"><meta property="og:site_name" content="সাহিত্য বাতায়ন"><meta property="og:locale" content="bn_BD">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(self)}"><meta property="og:image" content="${esc(image)}"><meta property="og:image:secure_url" content="${esc(image)}">
+<meta property="og:image:alt" content="${esc(originalTitle)}">
+${published ? `<meta property="article:published_time" content="${published}">\n` : ""}${article.category ? `<meta property="article:section" content="${esc(article.category)}">\n` : ""}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
+<script type="application/ld+json">${json}</script>
+<style>body{max-width:850px;margin:32px auto;padding:0 18px;font-family:system-ui,'Noto Sans Bengali',sans-serif;line-height:1.9;color:#20242b}header,footer{border-bottom:1px solid #ddd;padding:12px 0;color:#555}h1{line-height:1.5}article{font-size:18px;white-space:normal}article p{margin:0 0 1.2em}img{max-width:100%;height:auto}a{color:#164c83}</style>
+</head><body>
+<header><a href="${esc(SITE)}">সাহিত্য বাতায়ন</a> · সাহিত্যের আলোয়, সমাজের পথে...</header>
+<main><article>
+<p>${esc(article.category || "সাহিত্য")}</p><h1>${esc(originalTitle)}</h1>
+<p><strong>লেখক:</strong> ${esc(author)}${published ? " · <time datetime=\"" + published + "\">" + esc(new Date(published).toLocaleDateString("bn-BD")) + "</time>" : ""}</p>
+<img src="${esc(image)}" alt="${esc(originalTitle)}">
+${paragraphs}
+</article></main>
+<footer><p><a href="${esc(target)}">মূল ওয়েবসাইটে লেখাটি দেখুন</a></p><p>সাহিত্য বাতায়ন · sahityabatayan@gmail.com</p></footer>
 </body></html>
 `;
 }
+function buildSitemap(articles) {
+  const entries = STATIC_URLS.map((path) => "  <url><loc>" + xmlEsc(SITE + path) + "</loc></url>");
+  for (const article of articles) {
+    const file = safeFile(article);
+    const loc = SITE + "a/" + encodeURIComponent(file) + ".html";
+    const lastmod = validDate(article.updated_at) || validDate(article.published_at);
+    entries.push("  <url><loc>" + xmlEsc(loc) + "</loc>" + (lastmod ? "<lastmod>" + lastmod + "</lastmod>" : "") + "</url>");
+  }
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries.join("\n") + "\n</urlset>\n";
+}
 
 const articles = await fetchAll();
-if (!articles.length) { console.error("কোনো প্রকাশিত লেখা পাওয়া যায়নি — পুরনো পাতা মোছা হলো না।"); process.exit(1); }
-
-const used = new Map(), files = [];
-for (const a of articles) {
-  const f = safeFile(a) + ".html";
-  if (used.has(f)) { console.warn(`একই ফাইল-নাম (${f}) — পরেরটি বাদ`); continue; }
-  used.set(f, a.id); files.push([f, pageHtml(a)]);
+if (!articles.length) throw new Error("কোনো প্রকাশিত লেখা পাওয়া যায়নি; নিরাপত্তার জন্য বিদ্যমান পাতা ও sitemap অপরিবর্তিত রাখা হয়েছে।");
+const used = new Set();
+const generated = [];
+for (const article of articles) {
+  if (!article.id || !article.title || !String(article.content || "").trim()) {
+    console.warn("অসম্পূর্ণ প্রকাশিত রেকর্ড বাদ:", article.id || "(ID নেই)");
+    continue;
+  }
+  const file = safeFile(article) + ".html";
+  if (used.has(file)) throw new Error("একই ফাইল-নাম একাধিক লেখায় ব্যবহৃত: " + file + "; কোনো পুরোনো ফাইল মোছা হয়নি।");
+  used.add(file);
+  generated.push([file, pageHtml(article)]);
 }
+if (!generated.length) throw new Error("কোনো বৈধ প্রকাশিত লেখা পাওয়া যায়নি; sitemap অপরিবর্তিত রাখা হয়েছে।");
+
 mkdirSync(OUT, { recursive: true });
-if (existsSync(OUT)) for (const f of readdirSync(OUT)) if (f.endsWith(".html")) rmSync(join(OUT, f));   // মুছে-ফেলা/অপ্রকাশিত লেখার পুরনো পাতা সরানো
-for (const [f, html] of files) writeFileSync(join(OUT, f), html);
-console.log(`শেয়ার-পাতা তৈরি: ${files.length}টি → ${OUT}/`);
+for (const [file, html] of generated) writeFileSync(join(OUT, file), html, "utf8");
+// ইচ্ছাকৃতভাবে পুরোনো HTML ফাইল মোছা হয় না—পুরোনো শেয়ার URL সচল থাকে.
+writeFileSync("sitemap.xml", buildSitemap(articles.filter(a => a.id && a.title && String(a.content || "").trim())), "utf8");
+console.log("SEO পাতা তৈরি/হালনাগাদ:", generated.length, "| পুরোনো URL ফাইল মোছা হয়নি | sitemap.xml হালনাগাদ");

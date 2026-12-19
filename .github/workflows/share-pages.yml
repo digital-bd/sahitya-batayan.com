@@ -1,9 +1,9 @@
-name: Build share pages
+name: Build SEO article pages and sitemap
 
 on:
   schedule:
-    - cron: "*/30 * * * *"      # প্রতি আধা ঘণ্টায় নতুন লেখা খুঁজে পাতা বানায়
-  workflow_dispatch:             # হাতে চালানোর বোতাম
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -25,16 +25,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Build share pages
+      - name: Validate generator syntax
+        run: node --check scripts/build-share-pages.mjs
+      - name: Build article pages and sitemap
         run: node scripts/build-share-pages.mjs
-      - name: Commit changes
+      - name: Validate generated sitemap
+        run: |
+          test -s sitemap.xml
+          grep -q '<urlset' sitemap.xml
+          grep -q '</urlset>' sitemap.xml
+          test -d a
+          test "$(find a -maxdepth 1 -type f -name '*.html' | wc -l)" -gt 0
+      - name: Commit generated pages and sitemap
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add a
+          git add a sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "auto: update share pages"
+            git commit -m "auto: update SEO article pages and sitemap"
             git push
           fi
