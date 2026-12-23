@@ -1,0 +1,104 @@
+/* Writer Corner and Free Approval preview styles. Preview-only; no production selectors. */
+:root{--writer-navy:#102b49;--writer-gold:#c49a48;--writer-cream:#f7f3e9;--writer-paper:#fffdf8;--writer-ink:#202b35;--writer-muted:#6f7880;--writer-line:#e7dfd0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--writer-cream);color:var(--writer-ink);font-family:"Noto Sans Bengali",sans-serif}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+.mock-banner{text-align:center;background:#fff0c8;color:#71551c;padding:7px 12px;font-size:11px}
+.mast{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:block}.brand h1{font:800 27px "Noto Serif Bengali";margin:0;color:var(--writer-navy)}.brand p{font:13px "Noto Serif Bengali";color:#987638;margin:0}
+.social{display:flex;gap:8px}.social span{border:1px solid var(--writer-line);border-radius:30px;background:var(--writer-paper);padding:7px 11px;font-size:11px}
+nav{background:var(--writer-navy);border-top:3px solid var(--writer-gold);color:#fff}
+nav .wrap{display:flex;gap:0;overflow:auto;white-space:nowrap}
+nav a{padding:13px 16px;font-size:12px}
+nav a.active,nav a:first-child{background:var(--writer-gold);color:var(--writer-navy);font-weight:700}
+.writer-wrap{width:min(1160px,calc(100% - 36px));margin:26px auto 50px}
+.writer-intro{background:linear-gradient(110deg,#102b49,#244866);color:#fff;padding:30px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:4px solid var(--writer-gold)}
+.writer-intro .eyebrow{color:#e4c47d}.writer-intro h2{font:700 clamp(24px,3vw,34px)/1.45 "Noto Serif Bengali";margin:8px 0}.writer-intro p{font-size:13px;color:#dce5ec;margin:0;max-width:650px;line-height:1.8}
+.intro-mark{font-size:64px;color:#e2c27d;opacity:.9}
+.demo-alert{margin:16px 0;background:#fff4d9;border:1px solid #e9d7aa;color:#6e531d;padding:11px 14px;font-size:11px;line-height:1.7}
+.auth-layout{display:grid;grid-template-columns:1fr 1.08fr;gap:18px;margin-top:18px}
+.auth-aside,.auth-card{background:var(--writer-paper);border:1px solid var(--writer-line);padding:28px}
+.auth-aside{background:#f0eadc;border-top:3px solid var(--writer-gold)}
+.auth-aside h3,.auth-card h3{font:700 20px "Noto Serif Bengali";color:var(--writer-navy);margin:0 0 12px}
+.auth-aside p,.auth-aside li{font-size:13px;line-height:1.85;color:#505a61}
+.auth-aside ul{padding-left:20px;margin:14px 0}
+.auth-note{border-left:3px solid var(--writer-gold);padding:10px 12px;background:#fffaf0;font-size:11px;line-height:1.8}
+.auth-tabs{display:flex;border-bottom:1px solid var(--writer-line);margin:-5px 0 20px}
+.auth-tab{flex:1;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 8px;font:600 13px "Noto Sans Bengali";color:var(--writer-muted);cursor:pointer}
+.auth-tab.is-active{color:var(--writer-navy);border-color:var(--writer-gold)}
+.auth-form{display:grid;gap:12px}
+.auth-form label,.submission-form label{display:grid;gap:6px;font-size:12px;font-weight:600;color:#35424d}
+.auth-form input,.submission-form input,.submission-form select,.submission-form textarea{width:100%;border:1px solid #d8d2c6;border-radius:3px;background:#fff;padding:11px 12px;color:var(--writer-ink);font:13px "Noto Sans Bengali"}
+.auth-form input:focus,.submission-form input:focus,.submission-form select:focus,.submission-form textarea:focus{outline:2px solid #d9bd7e;outline-offset:1px}
+.primary-btn{border:0;background:var(--writer-navy);color:#fff;padding:11px 18px;font:600 13px "Noto Sans Bengali";cursor:pointer}
+.primary-btn:hover{background:#1d496c}
+.secondary-btn{border:1px solid var(--writer-line);background:var(--writer-paper);color:var(--writer-navy);padding:8px 13px;font:600 12px "Noto Sans Bengali";cursor:pointer}
+.form-foot{font-size:10px;color:var(--writer-muted);line-height:1.7}
+.form-status{font-size:11px;color:#315c4b;line-height:1.7}
+.writer-dashboard{margin-top:24px}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}
+.dashboard-heading h2{font:700 26px "Noto Serif Bengali";color:var(--writer-navy);margin:5px 0}
+.dashboard-heading p{font-size:12px;color:var(--writer-muted);margin:0}
+.dashboard-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.stat-card{background:var(--writer-paper);border:1px solid var(--writer-line);padding:15px 17px;display:grid;gap:5px}
+.stat-card span{font-size:11px;color:var(--writer-muted)}
+.stat-card strong{font:700 26px Georgia,serif;color:var(--writer-navy)}
+.stat-card small{font-size:10px;color:var(--writer-muted)}
+.free-card{background:var(--writer-paper);border:1px solid #d9c69b;border-top:4px solid var(--writer-gold);padding:22px 24px;margin:20px 0}
+.free-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.free-head h3{font:700 23px "Noto Serif Bengali";color:var(--writer-navy);margin:3px 0}
+.free-head p{font-size:12px;color:var(--writer-muted);margin:0}
+.status-pill{border-radius:30px;padding:5px 12px;font-size:11px;font-weight:700;white-space:nowrap}
+.status-off{background:#f4ead8;color:#805d25}.status-on{background:#e3f1e7;color:#27613a}
+.free-progress{margin:20px 0 18px}
+.progress-copy{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:8px}
+.progress-copy strong{color:var(--writer-navy)}.progress-copy span{color:var(--writer-muted)}
+.progress-track{height:10px;background:#eee8dc;border-radius:20px;overflow:hidden}
+.progress-track span{display:block;height:100%;background:linear-gradient(90deg,#c49a48,#e1c27e);border-radius:20px;transition:width .2s}
+.progress-note{font-size:11px;color:var(--writer-muted);line-height:1.7;margin:8px 0 0}
+.free-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--writer-line);border-bottom:1px solid var(--writer-line);padding:16px 0}
+.free-rules>div{display:flex;gap:10px;align-items:flex-start}
+.rule-icon{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;background:#f0e6d0;color:#785a24;border-radius:50%;font:700 12px Georgia}
+.free-rules p{margin:0;display:grid;gap:4px}.free-rules b{font-size:11px;color:var(--writer-navy)}.free-rules small{font-size:10px;color:var(--writer-muted);line-height:1.65}
+.free-foot{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:13px;font-size:11px;color:#59636d}
+.text-btn{background:transparent;border:0;color:#8a6728;text-decoration:underline;font:600 11px "Noto Sans Bengali";cursor:pointer}
+.mock-only-note{font-size:9px;color:#8b7c60;margin:8px 0 0}
+.workspace{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;margin-top:20px;align-items:start}
+.workspace-nav,.workspace-content{background:var(--writer-paper);border:1px solid var(--writer-line)}
+.workspace-nav{padding:10px}
+.workspace-tab{display:flex;align-items:center;gap:10px;width:100%;border:0;border-left:3px solid transparent;background:transparent;text-align:left;padding:12px 10px;color:#4c5964;font:600 12px "Noto Sans Bengali";cursor:pointer}
+.workspace-tab.is-active{border-left-color:var(--writer-gold);background:#f3ecdc;color:var(--writer-navy)}
+.daily-limit{margin:18px 4px 4px;background:#f2eee5;padding:12px;display:grid;gap:4px}
+.daily-limit b{font-size:10px;color:var(--writer-muted)}.daily-limit strong{font:700 20px "Noto Serif Bengali";color:var(--writer-navy)}.daily-limit small{font-size:9px;color:var(--writer-muted)}
+.workspace-content{padding:22px}
+.pane-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--writer-line);padding-bottom:13px;margin-bottom:18px}
+.pane-heading h3{font:700 19px "Noto Serif Bengali";color:var(--writer-navy);margin:0 0 4px}
+.pane-heading p{font-size:11px;color:var(--writer-muted);margin:0}
+.required-note{font-size:10px;color:#9b6a32}
+.submission-form{display:grid;gap:14px}
+.submission-form label small{font-size:9px;color:var(--writer-muted);font-weight:400}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.submission-form textarea{resize:vertical;line-height:1.8}
+.submission-policy{background:#f6f0e3;border-left:3px solid var(--writer-gold);padding:12px 14px}
+.submission-policy b{font-size:11px;color:var(--writer-navy)}.submission-policy p{font-size:11px;color:#59636d;line-height:1.7;margin:5px 0 0}
+.submit-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.article-list{display:grid;gap:10px}
+.writer-article{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px;border:1px solid var(--writer-line);background:#fff}
+.writer-article h4{font:600 15px "Noto Serif Bengali";color:var(--writer-navy);margin:6px 0 3px}
+.writer-article small,.article-muted{font-size:10px;color:var(--writer-muted)}
+.writer-article>a{font-size:11px;color:#896522;white-space:nowrap}
+.article-state{display:inline-block;border-radius:20px;padding:3px 9px;font-size:9px;font-weight:700}
+.state-published{background:#e3f1e7;color:#27613a}.state-pending{background:#fff2d4;color:#805d25}.state-revision{background:#e7eef8;color:#365c89}.state-rejected{background:#f7e5e3;color:#984b45}
+.editor-note{font-size:10px;color:#795e2e;background:#fbf5e8;padding:8px;margin:8px 0 0}
+.profile-preview{display:flex;align-items:center;gap:15px;background:#f5f0e5;padding:18px}
+.avatar{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--writer-navy);color:#fff;font:700 18px "Noto Serif Bengali"}
+.profile-preview h4{font:700 16px "Noto Serif Bengali";color:var(--writer-navy);margin:0 0 4px}.profile-preview p{font-size:11px;color:var(--writer-muted);margin:0 0 4px}
+.profile-hint{font-size:10px;color:var(--writer-muted);line-height:1.8;margin-top:14px}
+.writer-footer{background:#0d243c;color:#e9e3d7;padding:20px 0}
+.writer-footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.writer-footer strong{font:700 16px "Noto Serif Bengali";color:#e4c47d}.writer-footer span,.writer-footer a{font-size:11px;color:#d1d8de}.writer-footer a{margin-left:auto}
+@media(max-width:850px){.auth-layout{grid-template-columns:1fr}.auth-aside{padding:22px}.workspace{grid-template-columns:1fr}.workspace-nav{display:flex;flex-wrap:wrap;align-items:center}.workspace-tab{width:auto;flex:1 1 140px}.daily-limit{margin:4px;flex:1 1 150px}.free-rules{grid-template-columns:1fr}.dashboard-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap,.writer-wrap{width:calc(100% - 24px)}.mast{flex-wrap:wrap}.brand h1{font-size:22px}.social{display:none}.writer-intro{padding:23px 20px}.intro-mark{font-size:44px}.auth-aside,.auth-card{padding:20px}.dashboard-heading{align-items:flex-start}.dashboard-heading h2{font-size:22px}.stat-card{padding:12px}.free-card{padding:17px}.free-head{align-items:flex-start}.free-foot,.submit-row{align-items:flex-start;flex-direction:column}.workspace-content{padding:16px}.form-grid{grid-template-columns:1fr}.writer-article{align-items:flex-start;flex-direction:column}.writer-footer a{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.progress-track span{transition:none}}
