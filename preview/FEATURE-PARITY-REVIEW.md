@@ -78,3 +78,6 @@
 
 ## Article Mockup P0 implementation update — ২৩ ডিসেম্বর ২০২৬
 Article preview source now includes all five reaction choices, one-at-a-time local selection, five share targets, copy-link, sample-labelled view count, print masthead/footer, font-size reset, approved sample comment and author-reply display, reply submission UI, and pending-moderation feedback. These are mockup-only and do not persist or call Supabase. Status: **preview UI implemented; browser QA and live integration not done**.
+
+## Homepage P0 implementation update — ২৩ ডিসেম্বর ২০২৬
+Homepage preview now includes a latest-updates ticker with pause/resume and reduced-motion support; labelled placeholders for top, in-content/sidebar, middle and bottom ad placements; a separate book-ad promotion block; and working internal/contact links for quick navigation and footer destinations. All ads are placeholders, no ad service/analytics connected. Social links currently point to platform homepages, not the publication's verified profiles. Browser visual QA remains outstanding.
