@@ -48,21 +48,6 @@
       theme.setAttribute('aria-pressed',dark?'true':'false');
     });
 
-    // Mockup-only category and author filters; no backend calls.
-    document.querySelectorAll('[data-category-filter]').forEach(function(button){
-      button.addEventListener('click',function(){
-        var value=button.getAttribute('data-category-filter');
-        var cards=[].slice.call(document.querySelectorAll('main .cards .card'));
-        cards.forEach(function(card){
-          var label=card.querySelector('.label');
-          var match=value==='all'||(label&&label.textContent.trim()===value);
-          card.hidden=!match;
-        });
-        document.querySelectorAll('[data-category-filter]').forEach(function(b){b.setAttribute('aria-pressed',b===button?'true':'false');});
-        var status=document.querySelector('[data-filter-status]');
-        if(status) status.textContent=value==='all'?'সব নমুনা লেখা দেখানো হচ্ছে।':'“'+value+'” বিভাগের নমুনা লেখা দেখানো হচ্ছে।';
-      });
-    });
     // One local-only reaction can be selected at a time.
     document.querySelectorAll('[data-reaction]').forEach(function(button){
       var count=button.querySelector('.reaction-count');
