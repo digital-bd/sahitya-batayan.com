@@ -25,3 +25,14 @@
 - Article/profile-এর বাস্তব public data mapping এবং author URL strategy নির্ধারণ করতে হবে।
 - Preview layout-কে বিদ্যমান interaction, comments, reactions, SEO, ads, navigation, accessibility এবং mobile behavior অক্ষত রেখে ধাপে ধাপে integrate করতে হবে।
 - Browser visual testing এই branch review-এ করা হয়নি।
+
+## Phase 1 — Shared Foundation (implemented on preview branch)
+- Added one reusable logo slot at `preview/assets/sahityabatayan-logo.png` (optional file path). Until the official PNG is uploaded, the visible fallback remains **“সা”**. Uploading the logo to this exact path later replaces the fallback automatically; no HTML edits should be needed.
+- Added shared header controls and `shared-preview.js` for mobile navigation, page-local preview search, and theme switching. These interactions are mockup-only and do not call Supabase.
+- All four mockups now load the local `shared-preview.css`; the Category and Author Profile pages no longer depend on raw.githubusercontent.com for their shared stylesheet.
+- The original page-specific content order and sample layout are retained. No production files or database objects were changed.
+- Logo file has intentionally not been added yet. The “সা” fallback is expected until the official image is uploaded.
+
+## Phase 1 verification notes
+- Source-level checks: logo fallback path, local CSS/JS references, and no production-path edits.
+- Browser visual QA at 360/390/768/1024/1366px is still pending and must be completed before Phase 1 is marked fully QA-passed.
