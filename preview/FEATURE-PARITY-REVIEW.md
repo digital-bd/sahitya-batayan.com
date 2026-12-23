@@ -87,3 +87,12 @@ Added a dedicated Writer Corner preview page with login/registration, sample aut
 
 ## E-paper and Notices preview implementation update — ২৩ ডিসেম্বর ২০২৬
 Added dedicated E-paper and Notices mockup pages and shared stylesheet. E-paper preview includes issue reader shell, previous/next navigation, online/PDF/fullscreen demo actions and searchable/filterable archive. Notices preview includes priority categories, search, expandable detail and editorial contact. Homepage E-paper and Notices entry points route to these previews. All content/actions are sample-only. No production files, database, storage, file proxy or live services changed. Browser visual QA remains outstanding.
+
+
+## Search, Category ও Author Profile P0 implementation update — ২৩ ডিসেম্বর ২০২৬
+- **Search:** dedicated search-results preview added; header search now opens a query-based results page. It demonstrates title/body/topic/category/author matching, result count and empty state. The search index is sample-only and is not a global production index.
+- **Category:** reusable category template now supports Poetry, Story, Essay, Feature, Language & Grammar, Culture & Heritage, and Books & Publishing with query-string selection, sample counts, sorting, empty state, and linked article/author destinations.
+- **Author Profile:** stable sample profile key `?author=sample-writer`, profile identity/bio/stat fields, authored article list, category filters and article links added. Article, homepage, category and search samples link to the profile.
+- **Navigation:** primary navigation destinations unified across the seven preview page families; stale production-relative E-paper and homepage hash links removed from those navs.
+- **Scope:** preview-only. Production does not currently gain a new author route, global search API, or database integration from this work. No live site, Supabase, storage, Cloudflare Worker or Search Console changes were made.
+- **Verification status:** source-level structural/link/noindex checks and JavaScript syntax checks are being run; real-browser visual QA remains outstanding.
