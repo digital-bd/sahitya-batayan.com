@@ -1,0 +1,31 @@
+/* Phase 1 shared identity and controls */
+.brand-lockup{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{width:60px;height:60px;flex:0 0 60px;border:2px solid var(--gold);border-radius:50%;background:var(--paper);display:grid;place-items:center;overflow:hidden;color:var(--gold);font:700 27px Georgia,serif}
+.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-mark img:not([src]),.brand-mark img[hidden]{display:none}
+.brand-mark [data-brand-fallback]{display:none}
+.brand-mark img[data-logo-failed="true"]{display:none}
+.brand-mark img[data-logo-failed="true"]+[data-brand-fallback]{display:block}
+.brand-lockup .brand{font:800 28px "Noto Serif Bengali";color:var(--navy)}
+.preview-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.preview-tools button{border:1px solid var(--line);background:var(--paper);color:var(--navy);border-radius:4px;padding:8px 10px;font:600 12px "Noto Sans Bengali",sans-serif;cursor:pointer}
+.preview-tools form{display:flex;gap:5px;flex-basis:100%;justify-content:flex-end}
+.preview-tools form[hidden]{display:none}
+.preview-tools input{max-width:260px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:4px;font:13px "Noto Sans Bengali",sans-serif}
+nav [data-mobile-hidden="true"]{display:none}
+body.preview-dark{--cream:#111b27;--paper:#192838;--ink:#e8edf1;--muted:#b5c0ca;--line:#344658;background:var(--cream);color:var(--ink)}
+body.preview-dark .brand-lockup .brand,body.preview-dark .title,body.preview-dark .sectionhead,body.preview-dark .sidebox h3{color:#e8d09a}
+body.preview-dark .panel,body.preview-dark .sidebox,body.preview-dark .card{background:var(--paper);border-color:var(--line)}
+body.preview-dark .filters span{background:var(--paper);color:var(--ink);border-color:var(--line)}
+@media(max-width:760px){
+ .head{gap:10px;flex-wrap:wrap}
+ .brand-mark{width:48px;height:48px;flex-basis:48px}
+ .brand-lockup .brand{font-size:23px}
+ .preview-tools{margin-left:auto}
+ .preview-tools button{padding:7px 8px}
+ nav{position:relative;display:flex;flex-wrap:wrap;gap:0;padding:0 12px;white-space:normal}
+ nav a{padding:10px 12px}
+ nav[data-collapsed="true"] a:nth-child(n+4){display:none}
+ nav[data-collapsed="false"] a{display:inline-block}
+}
+@media(max-width:430px){.brand-mark{width:44px;height:44px;flex-basis:44px}.preview-tools button span{display:none}.preview-tools form{order:3}}
