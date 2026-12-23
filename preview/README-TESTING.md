@@ -114,3 +114,13 @@
 - **Responsive/accessibility:** category search ও article controls-এর focus-visible state, mobile stacking এবং dark-mode surfaces রাখা হয়েছে।
 - **Source checks:** Article ও Category-তে noindex,nofollow আছে; Article-এ duplicate ID বা `href="#"` নেই; category JS এবং shared/homepage/admin JS-এর syntax parse সফল; category taxonomy JSON যাচাই করে ৯/১০৭ নিশ্চিত করা হয়েছে।
 - **Not done / limits:** browser-based visual QA, actual print dialog, mobile touch, keyboard traversal এবং external share handoff বাস্তবে চালানো হয়নি। Sample title, author, article text, counts and category cards are not live data. No Supabase/API/auth/production route has been connected.
+
+
+## Phase 5 — Writer Corner ও Free Approval — ২৪ ডিসেম্বর ২০২৬
+- Writer dashboard-এর নমুনা পরিসংখ্যান এখন ১০টি মোট জমা ও ৫টি প্রকাশিত লেখা দেখায়; Free Approval-এর ৫/৫ যোগ্যতার অগ্রগতির সঙ্গে সংখ্যাগুলো সামঞ্জস্যপূর্ণ।
+- Free Approval চালু করার কোনো লেখক-পক্ষের toggle নেই। যোগ্যতা পূরণের পর লেখক কেবল Admin approval panel-এর preview link দেখতে পান।
+- Admin preview panel থেকে অনুমোদন/স্থগিতের local sessionStorage demo state নিয়ন্ত্রণ করা যায়; writer preview একই browser session-এ সেই state পড়ে এবং দৈনিক সর্বোচ্চ একটি স্বপ্রকাশিত লেখার demo guard দেখায়।
+- Admin panel-এ `#panel-freeapproval` deep link এখন Free Approval tab খুলে সংশ্লিষ্ট panel-এ scroll করে।
+- Author Profile breadcrumb semantic navigation (`nav`) হিসেবে চিহ্নিত; public author profile link writer dashboard-এ রয়েছে।
+- Writer Corner submission form-এর field set অপরিবর্তিত: title, category, cover, excerpt, content।
+- Source validation: Admin JS syntax parse সফল; Free Approval tab/panel/action selectors, writer-to-admin link, author profile link, noindex এবং semantic breadcrumb যাচাই করা হয়েছে। Browser QA, multi-tab/session behaviour ও real database enforcement পরীক্ষা করা হয়নি। সব state কেবল preview-local; production/Supabase-এ কোনো পরিবর্তন নেই।
