@@ -92,17 +92,17 @@
   <section class="free-card" aria-labelledby="free-title">
    <div class="free-head"><div><span class="eyebrow">লেখকের বিশেষ সুবিধা</span><h3 id="free-title">Free Approval</h3><p>নিয়মিত মানসম্মত লেখা প্রকাশের মাধ্যমে স্বপ্রকাশের যোগ্যতা অর্জন করুন।</p></div><span class="status-pill status-off" data-free-status>চালু নয়</span></div>
    <div class="free-progress">
-    <div class="progress-copy"><strong>যোগ্যতার অগ্রগতি</strong><span><b data-approved-count>৩</b> / ৫টি যোগ্য লেখা</span></div>
-    <div class="progress-track" role="progressbar" aria-label="Free Approval যোগ্যতার অগ্রগতি" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" data-progress><span style="width:60%" data-progress-fill></span></div>
-    <p class="progress-note" data-progress-note>আরও ২টি যোগ্য লেখা সম্পাদক কর্তৃক অনুমোদিত ও প্রকাশিত হলে Admin-এর বিবেচনার জন্য যোগ্যতা পূর্ণ হবে।</p>
+    <div class="progress-copy"><strong>যোগ্যতার অগ্রগতি</strong><span><b data-approved-count>৫</b> / ৫টি যোগ্য লেখা</span></div>
+    <div class="progress-track" role="progressbar" aria-label="Free Approval যোগ্যতার অগ্রগতি" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5" data-progress><span style="width:100%" data-progress-fill></span></div>
+    <p class="progress-note" data-progress-note>৫টি যোগ্য লেখা প্রকাশিত হয়েছে। এখন Admin-এর অনুমোদনের অপেক্ষা।</p>
    </div>
    <div class="free-rules">
     <div><span class="rule-icon">১</span><p><b>৫টি যোগ্য লেখা</b><small>সম্পাদক কর্তৃক পর্যালোচিত ও অনুমোদিত প্রকাশনা।</small></p></div>
     <div><span class="rule-icon">২</span><p><b>Admin-এর অনুমোদন</b><small>যোগ্যতা পূরণ হলেই সুবিধা স্বয়ংক্রিয়ভাবে চালু হয় না। Admin অনুমোদন প্রয়োজন।</small></p></div>
     <div><span class="rule-icon">৩</span><p><b>দৈনিক সর্বোচ্চ ১টি</b><small>Free Approval সক্রিয় হলে সীমার মধ্যে জমা দেওয়া লেখা স্বয়ংক্রিয়ভাবে প্রকাশিত হবে।</small></p></div>
    </div>
-   <div class="free-foot"><span data-free-message>বর্তমান অবস্থা: Admin অনুমোদন পাওয়া যায়নি। সাধারণ নিয়মে লেখা সম্পাদকের কাছে যাবে।</span><button type="button" class="text-btn" data-toggle-free-demo>সক্রিয় অবস্থার নমুনা দেখুন</button></div>
-   <p class="mock-only-note">এই নমুনা বোতামটি শুধু UI দেখায়। বাস্তবে Free Approval কেবল Admin চালু/স্থগিত করতে পারবেন।</p>
+   <div class="free-foot"><span data-free-message>৫টি যোগ্য লেখা প্রকাশিত। Free Approval চালুর জন্য Admin-এর অনুমোদন প্রয়োজন।</span><a class="text-btn" href="admin-mockup.html#panel-freeapproval">Admin অনুমোদন ব্যবস্থার নমুনা দেখুন ↗</a></div>
+   <p class="mock-only-note">এটি ডেমো অবস্থা। বাস্তবে Free Approval কেবল Admin চালু বা স্থগিত করতে পারবেন।</p>
   </section>
   <div class="workspace">
    <aside class="workspace-nav">
@@ -136,7 +136,7 @@
     <section class="workspace-pane" data-workspace-pane="profile" hidden>
      <div class="pane-heading"><div><h3>লেখক প্রোফাইল</h3><p>প্রকাশিত লেখায় ব্যবহৃত পরিচিতি।</p></div></div>
      <div class="profile-preview"><div class="avatar">মু</div><div><h4 data-profile-name>মুহিতুল ইসলাম মুন্না</h4><p data-profile-email>m***@example.com</p><span class="article-muted">লেখক · নমুনা প্রোফাইল</span></div></div>
-     <p class="profile-hint">ব্যক্তিগত ইমেইল পাঠকের কাছে প্রকাশ করা হবে না। প্রোফাইলের তথ্য সম্পাদনার বাস্তব সুবিধা বর্তমান সাইটের অ্যাকাউন্ট ব্যবস্থার সঙ্গে মিলিয়ে পরবর্তী পর্যায়ে যুক্ত করতে হবে।</p>
+     <p class="profile-hint">ব্যক্তিগত ইমেইল পাঠকের কাছে প্রকাশ করা হবে না। লেখকের প্রকাশ্য পরিচিতি ও প্রকাশিত লেখার তালিকা আলাদাভাবে দেখা যাবে।</p><a class="primary-btn profile-public-link" href="author-profile-mockup.html?author=sample-writer">আমার প্রকাশ্য লেখক প্রোফাইল দেখুন ↗</a>
     </section>
    </div>
   </div>
@@ -148,7 +148,12 @@
 (function(){
  'use strict';
  var auth=document.getElementById('auth-panel'),desk=document.getElementById('writer-dashboard');
- var status=document.querySelector('[data-auth-status]'),demoName='মুহিতুল ইসলাম মুন্না',freeActive=false;
+ var status=document.querySelector('[data-auth-status]'),demoName='মুহিতুল ইসলাম মুন্না';
+ var FREE_KEY='sb-preview-free-approval',DAILY_KEY='sb-preview-free-submitted-date';
+ function getSession(key){try{return window.sessionStorage.getItem(key)}catch(e){return null}}
+ function setSession(key,value){try{window.sessionStorage.setItem(key,value)}catch(e){}}
+ function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ var freeActive=getSession(FREE_KEY)==='active';
  function setAuth(which){
   document.querySelectorAll('[data-auth-tab]').forEach(function(b){var active=b.dataset.authTab===which;b.classList.toggle('is-active',active);b.setAttribute('aria-selected',active?'true':'false');});
   document.querySelector('[data-login-form]').hidden=which!=='login';
@@ -171,34 +176,36 @@
   document.querySelectorAll('[data-workspace-pane]').forEach(function(p){p.hidden=p.dataset.workspacePane!==name;});
  }
  document.querySelectorAll('[data-workspace-tab]').forEach(function(b){b.addEventListener('click',function(){switchPane(b.dataset.workspaceTab);});});
- function setFree(active){
-  freeActive=active;
-  var count=active?5:3;
-  document.querySelector('[data-free-status]').textContent=active?'সক্রিয়':'চালু নয়';
-  document.querySelector('[data-free-status]').className='status-pill '+(active?'status-on':'status-off');
-  document.querySelector('[data-approved-count]').textContent=count;
-  document.querySelector('[data-progress]').setAttribute('aria-valuenow',count);
-  document.querySelector('[data-progress-fill]').style.width=(count*20)+'%';
-  document.querySelector('[data-progress-note]').textContent=active?'নমুনা সক্রিয় অবস্থা: Admin অনুমোদন দিয়েছেন। দৈনিক সীমার মধ্যে জমা দেওয়া লেখা স্বয়ংক্রিয়ভাবে প্রকাশিত হবে।':'আরও ২টি যোগ্য লেখা সম্পাদক কর্তৃক অনুমোদিত ও প্রকাশিত হলে Admin-এর বিবেচনার জন্য যোগ্যতা পূর্ণ হবে।';
-  document.querySelector('[data-free-message]').textContent=active?'বর্তমান অবস্থা: Admin অনুমোদনে Free Approval সক্রিয়। দৈনিক সর্বোচ্চ ১টি লেখা স্বপ্রকাশিত হবে।':'বর্তমান অবস্থা: Admin অনুমোদন পাওয়া যায়নি। সাধারণ নিয়মে লেখা সম্পাদকের কাছে যাবে।';
-  document.querySelector('[data-submission-policy]').textContent=active?'Free Approval সক্রিয় (নমুনা)। দৈনিক সীমার মধ্যে জমা দিলে লেখা স্বয়ংক্রিয়ভাবে প্রকাশিত হবে।':'Free Approval চালু নয়। জমা দেওয়ার পর লেখা সম্পাদকের কাছে যাবে; অনুমোদন না হওয়া পর্যন্ত প্রকাশিত হবে না।';
-  document.querySelector('[data-toggle-free-demo]').textContent=active?'চালু নয়—এমন অবস্থা দেখুন':'সক্রিয় অবস্থার নমুনা দেখুন';
+ function renderFreeState(){
+  var statusEl=document.querySelector('[data-free-status]'),count=5,approved=document.querySelector('[data-approved-count]');
+  if(approved)approved.textContent=String(count);
+  document.querySelector('[data-progress]').setAttribute('aria-valuenow',String(count));
+  document.querySelector('[data-progress-fill]').style.width='100%';
+  statusEl.textContent=freeActive?'সক্রিয়':'অনুমোদনের অপেক্ষায়';
+  statusEl.className='status-pill '+(freeActive?'status-on':'status-off');
+  document.querySelector('[data-progress-note]').textContent='৫টি যোগ্য লেখা প্রকাশিত। '+(freeActive?'Admin অনুমোদনে Free Approval সক্রিয়।':'Free Approval চালুর জন্য Admin-এর অনুমোদন প্রয়োজন।');
+  document.querySelector('[data-free-message]').textContent=freeActive?'Admin অনুমোদনে Free Approval সক্রিয়। দৈনিক সর্বোচ্চ ১টি লেখা স্বপ্রকাশিত হবে।':'যোগ্যতা পূর্ণ হয়েছে; Admin-এর সিদ্ধান্তের অপেক্ষা।';
+  document.querySelector('[data-submission-policy]').textContent=freeActive?'Free Approval সক্রিয় (নমুনা)। দিনে সর্বোচ্চ ১টি লেখা স্বয়ংক্রিয়ভাবে প্রকাশিত হতে পারে।':'Free Approval চালু নয়। জমা দেওয়া লেখা সম্পাদকের কাছে যাবে; অনুমোদনের আগে প্রকাশিত হবে না।';
+  var sentToday=getSession(DAILY_KEY)===todayKey();
+  var submit=document.querySelector('[data-submission-form] button[type="submit"]');
+  if(freeActive&&sentToday){submit.disabled=true;submit.textContent='আজকের Free Approval লেখা জমা হয়েছে';}
+  else{submit.disabled=false;submit.textContent=freeActive?'আজকের লেখা স্বপ্রকাশের জন্য জমা দিন':'সম্পাদকের কাছে জমা দিন';}
  }
- document.querySelector('[data-toggle-free-demo]').addEventListener('click',function(){setFree(!freeActive);});
+ renderFreeState();
  document.querySelector('[data-submission-form]').addEventListener('submit',function(e){
   e.preventDefault();var fd=new FormData(e.currentTarget),title=String(fd.get('title')||'').trim(),content=String(fd.get('content')||'').trim();
-  if(!title||content.length<30)return;
-  var statusText=freeActive?'Free Approval সক্রিয় (নমুনা): লেখাটি স্বয়ংক্রিয়ভাবে প্রকাশিত হয়েছে।':'নমুনা লেখা সম্পাদকের কাছে জমা হয়েছে। অনুমোদনের আগে এটি প্রকাশিত হবে না।';
+  if(!title||content.length<30){document.querySelector('[data-submission-status]').textContent='শিরোনাম ও কমপক্ষে ৩০ অক্ষরের লেখা দিন।';return;}
+  if(freeActive&&getSession(DAILY_KEY)===todayKey()){document.querySelector('[data-submission-status]').textContent='আজকের একটি Free Approval লেখা ইতোমধ্যে জমা হয়েছে। আগামী দিন আবার জমা দিতে পারবেন।';renderFreeState();return;}
+  var statusText=freeActive?'Free Approval সক্রিয় (নমুনা): আজকের লেখাটি স্বয়ংক্রিয়ভাবে প্রকাশিত হয়েছে।':'নমুনা লেখা সম্পাদকের কাছে জমা হয়েছে। অনুমোদনের আগে এটি প্রকাশিত হবে না।';
   document.querySelector('[data-submission-status]').textContent=statusText;
-  var item=document.createElement('article');item.className='writer-article';
-  var details=document.createElement('div'),pill=document.createElement('span'),heading=document.createElement('h4'),meta=document.createElement('small');
-  pill.className='article-state '+(freeActive?'state-published':'state-pending');pill.textContent=freeActive?'প্রকাশিত (নমুনা)':'সম্পাদকের অপেক্ষায় (নমুনা)';
+  var item=document.createElement('article'),details=document.createElement('div'),pill=document.createElement('span'),heading=document.createElement('h4'),meta=document.createElement('small');
+  item.className='writer-article';pill.className='article-state '+(freeActive?'state-published':'state-pending');pill.textContent=freeActive?'প্রকাশিত (নমুনা)':'সম্পাদকের অপেক্ষায় (নমুনা)';
   heading.textContent=title;meta.textContent=String(fd.get('category')||'বিভাগ')+' · এইমাত্র';
   details.append(pill,heading,meta);item.append(details);document.querySelector('[data-article-list]').prepend(item);
   document.querySelector('[data-total-count]').textContent=String(Number(document.querySelector('[data-total-count]').textContent)+1);
-  if(freeActive)document.querySelector('[data-published-count]').textContent=String(Number(document.querySelector('[data-published-count]').textContent)+1);
+  if(freeActive){document.querySelector('[data-published-count]').textContent=String(Number(document.querySelector('[data-published-count]').textContent)+1);setSession(DAILY_KEY,todayKey());}
   else document.querySelector('[data-pending-count]').textContent=String(Number(document.querySelector('[data-pending-count]').textContent)+1);
-  e.currentTarget.reset();
+  e.currentTarget.reset();renderFreeState();
  });
 })();
 </script>
