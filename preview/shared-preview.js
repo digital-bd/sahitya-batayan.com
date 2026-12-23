@@ -47,6 +47,15 @@
         if(matches[0]) matches[0].scrollIntoView({behavior:'smooth',block:'center'});
       });
     }
+    var ticker=document.querySelector('.news-ticker');
+    var tickerToggle=document.querySelector('[data-ticker-toggle]');
+    if(ticker&&tickerToggle){
+      tickerToggle.addEventListener('click',function(){
+        var paused=ticker.classList.toggle('is-paused');
+        tickerToggle.setAttribute('aria-pressed',paused?'true':'false');
+        tickerToggle.textContent=paused?'চালু করুন':'বিরতি';
+      });
+    }
     var theme=document.querySelector('[data-theme-toggle]');
     if(theme) theme.addEventListener('click',function(){
       var dark=document.body.classList.toggle('preview-dark');
