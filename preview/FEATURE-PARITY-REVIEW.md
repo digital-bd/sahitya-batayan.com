@@ -81,3 +81,6 @@ Article preview source now includes all five reaction choices, one-at-a-time loc
 
 ## Homepage P0 implementation update — ২৩ ডিসেম্বর ২০২৬
 Homepage preview now includes a latest-updates ticker with pause/resume and reduced-motion support; labelled placeholders for top, in-content/sidebar, middle and bottom ad placements; a separate book-ad promotion block; and working internal/contact links for quick navigation and footer destinations. All ads are placeholders, no ad service/analytics connected. Social links currently point to platform homepages, not the publication's verified profiles. Browser visual QA remains outstanding.
+
+## Writer Corner / Free Approval UI implementation update — ২৩ ডিসেম্বর ২০২৬
+Added a dedicated Writer Corner preview page with login/registration, sample author dashboard, submission form, article history/statuses, editorial note, author profile preview, five-writing progress indicator, explicit Admin-grant requirement, and one-submission-per-day Free Approval rule. Homepage writer links now route to this preview. All controls are local demo only; no live authentication, database, email verification, file upload or Admin action. Browser visual QA remains outstanding.
