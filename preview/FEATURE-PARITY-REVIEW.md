@@ -105,3 +105,12 @@ Added dedicated E-paper and Notices mockup pages and shared stylesheet. E-paper 
 - Category preview now offers Bengali search across the existing 9 groups / 107 subcategories, clear/reset, result counts, empty state, selected category context and illustrative category article cards. A group-title match exposes all subcategories within that group.
 - Existing category-data.js was not changed. Alias mappings and taxonomy remain canonical.
 - Browser visual QA, physical/mobile device testing, print-dialog verification and external share handoff remain outstanding. No live data, production route, Supabase, Worker or deployment changes.
+
+
+## Phase 5 — Writer Corner / Free Approval parity refinement — ২৪ ডিসেম্বর ২০২৬
+- Writer dashboard sample counters aligned: ১০টি মোট জমা, ৫টি প্রকাশিত; Free Approval progress is ৫/৫. This is illustrative data, not a real author record.
+- Author-side activation control removed; only the Admin preview panel exposes grant/suspend demo actions. Writer Corner links to `admin-mockup.html#panel-freeapproval`.
+- Admin deep-link handling opens the Free Approval tab and scrolls to its panel. Grant/suspend state is shared only through browser `sessionStorage`, and the writer preview demonstrates the one-per-day limit locally.
+- Author profile breadcrumb uses a semantic `nav`; writer profile links to the canonical sample author profile.
+- Submission form fields remain unchanged. No additional SEO fields or other inputs were introduced.
+- Source-level JS syntax and key selector/link checks passed. Browser, multi-tab and real moderation/database tests remain outstanding. No production, Supabase, Cloudflare, hosting or DNS changes.
