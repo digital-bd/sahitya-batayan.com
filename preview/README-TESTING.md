@@ -45,3 +45,13 @@
 - Homepage navigation and utility links now point to the matching preview pages or existing writer, e-paper, and notice pages. Category and content-list links use the category mockup as a safe preview destination.
 - Remaining QA: open all four pages in a real browser and test at 360, 390, 768, 1024, and 1366px; verify menu open/close, search, theme, category filters, article controls, and internal links. Browser visual QA has not yet been performed in this environment.
 - No production integration is authorized by this phase.
+
+## Article Mockup P0 parity update
+- Added all five reaction choices (Love, Like, Care, Wow, Sad) with one active selection at a time. Counts are illustrative and reset on reload.
+- Added Facebook, WhatsApp, Telegram, email and copy-link share targets using the current preview URL.
+- Added sample view count with an explicit sample-data label; it is not a live analytics count.
+- Added print masthead/footer and print-specific layout rules.
+- Added font-size increase/decrease/reset controls.
+- Added approved sample comments, an author-reply example, reply forms, and pending-moderation feedback for new comments/replies. Email is never displayed in the sample thread.
+- All Article interactions remain browser-local demonstration only. No form submission, reaction, count, or comment is sent to Supabase or any production endpoint.
+- Browser visual QA and live-route/share-preview verification remain outstanding.
