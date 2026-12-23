@@ -42,3 +42,55 @@ body.preview-dark .filters span{background:var(--paper);color:var(--ink);border-
 .preview-comment-entry{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .preview-comment-entry p{margin:6px 0}
 @media print{.preview-tools,nav,.preview-share,.preview-reactions,.preview-comment-form{display:none!important}.bodycopy{font-size:12pt!important}}
+
+/* Article P0 parity: reactions, sharing, reading and moderated discussion */
+.article-byline{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.sample-tag{font-size:10px;color:#8a6a2c;border:1px solid #d9c18d;border-radius:20px;padding:1px 7px}
+.article-actions{margin-top:22px}
+.action-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.preview-reactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.preview-reactions button,.share-tools button,.share-tools a,.reading-tools button,.reply-toggle,.reply-form button,.preview-comment-form button{border:1px solid var(--line);background:var(--paper);color:var(--navy);padding:8px 11px;border-radius:4px;font:600 12px "Noto Sans Bengali",sans-serif;cursor:pointer}
+.preview-reactions button[aria-pressed="true"],.preview-reactions button.is-selected{background:var(--navy);color:#fff;border-color:var(--navy)}
+.reaction-count{font-variant-numeric:tabular-nums;font-weight:700}
+.article-tool-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.share-tools,.reading-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.share-tools a{text-decoration:none}
+.action-status{margin:12px 0 0}
+.comments-section{margin-top:28px}
+.comment-policy{background:#f8f0dc;border-left:3px solid var(--gold);padding:10px 12px}
+.comment-list{display:grid;gap:12px;margin:16px 0 24px}
+.comment-card{background:var(--paper);border:1px solid var(--line);padding:16px}
+.comment-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.comment-head time{margin-left:auto}
+.approved-label,.author-reply-label{font-size:10px;color:#326b48;background:#e9f4ec;border-radius:20px;padding:2px 8px}
+.comment-card>p{margin:8px 0}
+.reply-toggle{padding:5px 9px}
+.reply-form{display:grid;gap:8px;margin:12px 0;padding:12px;background:var(--cream);border:1px solid var(--line)}
+.reply-form[hidden]{display:none}
+.reply-form label,.preview-comment-form label{display:grid;gap:5px;font-size:13px}
+.reply-form input,.reply-form textarea,.preview-comment-form input,.preview-comment-form textarea{width:100%;border:1px solid var(--line);padding:9px;font:14px "Noto Sans Bengali",sans-serif;background:var(--paper);color:var(--ink);border-radius:4px}
+.comment-replies{margin:12px 0 0 20px;padding-left:14px;border-left:2px solid var(--gold)}
+.reply-entry{padding:8px 0}
+.reply-entry p{margin:5px 0}
+.comment-form-title{font:700 18px "Noto Serif Bengali";color:var(--navy);margin:18px 0 10px}
+.preview-comment-form{display:grid;gap:10px}
+.pending-note{background:#fff6df;border:1px solid #e6d4a7;padding:10px;margin-top:10px}
+.pending-note p{margin:5px 0}
+.print-masthead,.print-footer{display:none}
+@media(max-width:600px){.article-tool-row{display:grid}.share-tools,.reading-tools{gap:6px}.share-tools a,.share-tools button,.reading-tools button{padding:7px 8px}.comment-head time{margin-left:0}}
+@media print{
+ @page{margin:18mm 16mm}
+ body{background:#fff!important;color:#111!important;font-size:11pt}
+ .disclaimer,.top,header,nav,.crumb,aside,.preview-tools,.article-actions,.comments-section,.footer{display:none!important}
+ .wrap{width:100%;max-width:none;margin:0}
+ .grid{display:block}
+ .panel{border:0;padding:0}
+ .title{color:#111!important;font-size:24pt}
+ .bodycopy{font-size:12pt!important;line-height:1.8!important;color:#111!important}
+ .heroimg{height:0;margin:0}
+ .print-masthead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:18px}
+ .print-masthead strong{font:700 18pt "Noto Serif Bengali"}
+ .print-masthead span,.print-footer{font-size:9pt;color:#444}
+ .print-footer{display:block;border-top:1px solid #aaa;margin-top:24px;padding-top:8px;text-align:center}
+ .meta{color:#444!important}
+}
