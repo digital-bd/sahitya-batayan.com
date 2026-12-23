@@ -102,3 +102,14 @@ nav a.active,nav a:first-child{background:var(--writer-gold);color:var(--writer-
 @media(max-width:850px){.auth-layout{grid-template-columns:1fr}.auth-aside{padding:22px}.workspace{grid-template-columns:1fr}.workspace-nav{display:flex;flex-wrap:wrap;align-items:center}.workspace-tab{width:auto;flex:1 1 140px}.daily-limit{margin:4px;flex:1 1 150px}.free-rules{grid-template-columns:1fr}.dashboard-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.wrap,.writer-wrap{width:calc(100% - 24px)}.mast{flex-wrap:wrap}.brand h1{font-size:22px}.social{display:none}.writer-intro{padding:23px 20px}.intro-mark{font-size:44px}.auth-aside,.auth-card{padding:20px}.dashboard-heading{align-items:flex-start}.dashboard-heading h2{font-size:22px}.stat-card{padding:12px}.free-card{padding:17px}.free-head{align-items:flex-start}.free-foot,.submit-row{align-items:flex-start;flex-direction:column}.workspace-content{padding:16px}.form-grid{grid-template-columns:1fr}.writer-article{align-items:flex-start;flex-direction:column}.writer-footer a{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.progress-track span{transition:none}}
+
+/* Phase 5 — writer dashboard and Free Approval demo */
+.profile-public-link{display:inline-flex;margin-top:14px;padding:10px 14px;background:var(--writer-navy);color:#fff!important;text-decoration:none;font-size:11px;font-weight:700}
+.profile-public-link:hover{background:#244d70}
+.free-foot a.text-btn{display:inline-block;color:var(--writer-navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.daily-limit{border:1px solid var(--writer-line);background:#f6f0e3;padding:12px}
+.daily-limit strong{display:block;color:var(--writer-navy);font-size:17px;margin:4px 0}
+.daily-limit small{line-height:1.6}
+.submission-form button:disabled{opacity:.65;cursor:not-allowed}
+.mock-only-note{font-size:10px;line-height:1.8;color:var(--writer-muted);margin:12px 0 0}
+@media(max-width:600px){.profile-public-link{width:100%;justify-content:center}.free-foot a.text-btn{line-height:1.8}}
