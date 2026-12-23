@@ -46,10 +46,10 @@
 <link rel="stylesheet" href="shared-controls.css"></head>
 <body>
 <div class="mocknote">পরীক্ষামূলক ডিজাইন — এটি শুধু মকআপ; কোনো বাস্তব লেখা বা লাইভ সাইটের ডেটা পরিবর্তন করে না।</div>
-<div class="w meta sb-live-meta"><time data-sb-date lang="en"></time><a href="mailto:sahityabatayan@gmail.com">লেখা পাঠান</a></div>
+<div class="w meta sb-live-meta"><span data-sb-date lang="en"></span><a href="mailto:sahityabatayan@gmail.com">লেখা পাঠান</a></div>
 <header class="w hd2 sb-live-header">
  <div class="hl" aria-label="সাইট নিয়ন্ত্রণ">
-  <button class="ib" id="menuBtn" type="button" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="ib plain" id="menuBtn" type="button" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <button class="ib" id="searchBtn" type="button" aria-label="অনুসন্ধান" title="অনুসন্ধান" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
   <button class="ib" id="themeBtn" type="button" aria-label="মোড বদলান" title="মোড বদলান" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
  </div>
@@ -64,7 +64,16 @@
 <div class="w"><div class="thick"></div></div>
 <div class="sbox" id="searchBox"><div class="w"><form id="headerSearchForm" role="search"><input id="searchInput" type="search" placeholder="লেখা, লেখক বা বিভাগ খুঁজুন…" aria-label="অনুসন্ধান"><button class="ib" type="submit" aria-label="খুঁজুন">⌕</button></form></div></div>
 <div class="dovl" id="dovl" hidden></div>
-<aside class="drawer" id="drawer" hidden aria-label="মূল মেনু"><div class="dh"><button class="ib" id="drawerClose" type="button" aria-label="মেনু বন্ধ করুন">×</button><button class="ib" id="drawerSearch" type="button" aria-label="অনুসন্ধান">⌕</button></div><nav class="dn" id="drawerGroups" aria-label="বিভাগসমূহ"><a href="homepage-mockup.html" class="on" aria-current="page">প্রচ্ছদ</a></nav></aside>
+<aside class="drawer" id="drawer" hidden aria-label="মূল মেনু">
+ <div class="dh"><button id="drawerClose" type="button" aria-label="মেনু বন্ধ করুন">×</button><button id="drawerSearch" type="button" aria-label="অনুসন্ধান">⌕</button></div>
+ <nav class="dn" aria-label="বিভাগসমূহ">
+  <a href="homepage-mockup.html" class="on" aria-current="page">প্রচ্ছদ</a>
+  <div id="drawerGroups"></div>
+  <a href="epaper-mockup.html">ই-পেপার</a><a href="notices-mockup.html">নোটিশ</a>
+  <a href="writer-corner-mockup.html">লেখক হোন / লগইন</a><a href="mailto:sahityabatayan@gmail.com">লেখা পাঠান</a>
+  <a href="../about.html">আমাদের সম্পর্কে</a><a href="../contact.html">যোগাযোগ</a>
+ </nav>
+</aside>
 <section class="news-ticker" aria-label="সাহিত্য বাতায়নের সর্বশেষ সংবাদ"><div class="ticker-label">সর্বশেষ</div><div class="ticker-window"><div class="ticker-track" data-ticker-track><span>নতুন লেখকদের জন্য লেখা আহ্বান চলছে</span><span>সাহিত্য বাতায়নের সর্বশেষ ই-পেপার পড়ুন</span><span>নতুন প্রকাশনা ও নোটিশ দেখুন</span><span>নতুন লেখকদের জন্য লেখা আহ্বান চলছে</span><span>সাহিত্য বাতায়নের সর্বশেষ ই-পেপার পড়ুন</span><span>নতুন প্রকাশনা ও নোটিশ দেখুন</span></div></div><button type="button" class="ticker-pause" data-ticker-toggle aria-pressed="false">বিরতি</button></section>
 <div class="ad-render ad-top-render" data-ad-placement="top" hidden></div>
 <main class="wrap">
