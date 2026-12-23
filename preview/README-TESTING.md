@@ -82,3 +82,13 @@
 - Both pages use `noindex,nofollow`, shared preview controls and a visible Preview Mode warning. The sample data, download controls and reader are not connected to Supabase or real files.
 - Preserve existing production `epaper.html`, `notices.html`, PDF.js/file proxy behavior, issue records, active-date rules, notice priority, attachments and storage paths during any later integration.
 - Manual browser visual, accessibility and mobile testing remains outstanding.
+
+
+## Search, Category ও Author Profile P0 update — ২৩ ডিসেম্বর ২০২৬
+- Added `search-results-mockup.html` as a dedicated, query-string-driven preview results page. Header search on preview pages now navigates to this page instead of hiding/filtering only the current page's DOM.
+- Search results preview covers sample title, body/topic, category and author text, result count, no-results state, and article/author links. The dataset is illustrative and is not a complete global index of live published articles.
+- Expanded `category-mockup.html` into a reusable sample template for Poetry, Story, Essay, Feature, Language & Grammar, Culture & Heritage, and Books & Publishing. Category selection is reflected in the query string; sample cards link to the article preview and author profile. Added working new/old/title sorting and empty state.
+- Added a stable sample author identifier (`?author=sample-writer`) to `author-profile-mockup.html`, sample bio/stat fields, article list, category filters, and links from article/category/search/homepage cards to the author profile.
+- Unified the primary navigation across Homepage, Article, Category, Author Profile, E-paper, Notices and Writer Corner preview pages. Removed stale `../epaper.html` and homepage hash destinations from these shared navigation areas.
+- All changes are preview-only. No Supabase, production search, real author identity, or live article route has been implemented. Every page remains `noindex,nofollow`.
+- Source-level verification performed after edits: navigation destination checks, noindex checks, link-presence checks and JavaScript syntax checks. Real browser visual QA, keyboard testing and responsive testing remain outstanding.
