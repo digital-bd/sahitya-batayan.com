@@ -155,3 +155,21 @@ body.preview-dark #searchBox{background:var(--paper);color:var(--ink)}
  .sb-live-header .sb-live-word{font-size:18px!important}
  .sb-live-header .sb-live-mark{width:27px;height:27px;font-size:14px}
 }
+
+
+/* Final typography and control states for the homepage masthead. */
+.sb-live-header .word{font:800 29px/1.25 "Noto Serif Bengali",serif;color:var(--navy);text-decoration:none}
+.sb-live-header .tag{margin-top:3px;color:#9b7837;font:13px "Noto Serif Bengali",serif}
+.sb-live-header .soc{display:grid;place-items:center;width:34px;height:34px;color:var(--navy);border:1px solid var(--line);background:var(--paper);border-radius:50%;transition:background .15s,color .15s,transform .15s}
+.sb-live-header .soc svg{display:block;width:18px;height:18px}
+.sb-live-header .soc:hover{background:var(--navy);color:#fff;transform:translateY(-1px)}
+.sb-live-header .ib:focus-visible,#drawer button:focus-visible,#drawer a:focus-visible,#searchBox input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sb-live-quick .tl2 a{color:var(--navy);text-decoration:none;font-weight:600}
+.sb-live-quick .tl2 a:hover{color:var(--red)}
+#searchBox{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+#searchBox form{width:min(1160px,calc(100% - 36px));margin:0 auto}
+#searchBox form button{flex:0 0 42px}
+@media(max-width:700px){
+ .sb-live-header .word{font-size:clamp(19px,5vw,25px)}
+ .sb-live-header .tag{display:none}
+}
