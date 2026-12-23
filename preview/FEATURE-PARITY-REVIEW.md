@@ -75,3 +75,6 @@
 ## ৭. পরবর্তী বাস্তবায়নের প্রস্তাব
 
 পরবর্তী নিরাপদ ধাপ হবে P0-এর Article mockup parity সম্পন্ন করা, তারপর Homepage ticker/ad placement, এরপর Writer/E-paper/Notices-এর পৃথক UI specification। প্রতিটি ধাপে শুধু preview branch-এ কাজ হবে; production integration আলাদা অনুমোদন ছাড়া হবে না।
+
+## Article Mockup P0 implementation update — ২৩ ডিসেম্বর ২০২৬
+Article preview source now includes all five reaction choices, one-at-a-time local selection, five share targets, copy-link, sample-labelled view count, print masthead/footer, font-size reset, approved sample comment and author-reply display, reply submission UI, and pending-moderation feedback. These are mockup-only and do not persist or call Supabase. Status: **preview UI implemented; browser QA and live integration not done**.
