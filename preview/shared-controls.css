@@ -98,3 +98,60 @@ body.preview-dark .filters span{background:var(--paper);color:var(--ink);border-
 .sb-topline{background:#102b49;color:#f8f3e8;font:12px "Noto Sans Bengali",sans-serif}.sb-topline>.wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}.sb-topline time{letter-spacing:.2px}.sb-toplinks{display:flex;gap:18px}.sb-toplinks a{color:#f4d99c}.sb-head-controls{background:#f7f3e9;border-bottom:1px solid #e7dfd0}.sb-head-controls>.wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0}.sb-head-controls .preview-tools{justify-content:flex-start;flex:1}.sb-head-controls .preview-tools form{flex-basis:auto}.sb-social{display:flex;align-items:center;gap:8px}.sb-social a{width:32px;height:32px;display:grid;place-items:center;border:1px solid #d9cfbd;border-radius:50%;background:#fffdf8;color:#102b49;font:700 14px Arial,sans-serif}.sb-brandbar{display:flex;justify-content:center;align-items:center;padding:16px 12px 12px;background:#fffdf8}.sb-brand{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;color:#102b49}.sb-brand-mark{width:52px;height:52px;display:grid;place-items:center;border:2px solid #c49a48;border-radius:50%;color:#c49a48;font:700 27px Georgia,serif;background:#fffdf8}.sb-brand strong{display:block;font:800 29px "Noto Serif Bengali",serif}.sb-brand small{display:block;color:#9b7837;font:13px "Noto Serif Bengali",serif;margin-top:1px}.sb-quickbar{background:#fffdf8;border-bottom:3px solid #c49a48}.sb-quickbar>.wrap{display:flex;justify-content:flex-end;gap:22px;padding:8px 0}.sb-quickbar a{font:600 13px "Noto Sans Bengali",sans-serif;color:#102b49;border-bottom:1px solid #c49a48;padding-bottom:3px}.sb-head-controls .preview-tools button{min-width:40px}.sb-head-controls .preview-tools form input{max-width:220px}
 @media(max-width:760px){.sb-topline>.wrap{padding:7px 0;font-size:10px}.sb-toplinks{gap:10px}.sb-head-controls>.wrap{padding:7px 12px}.sb-social{gap:5px}.sb-social a{width:28px;height:28px}.sb-brandbar{padding:12px}.sb-brand-mark{width:45px;height:45px}.sb-brand strong{font-size:23px}.sb-brand small{font-size:11px}.sb-quickbar>.wrap{justify-content:center;gap:24px;padding:8px 12px}.sb-head-controls .preview-tools form{position:absolute;z-index:10;top:100%;left:12px;right:12px;background:#fffdf8;padding:8px;box-shadow:0 5px 16px #102b4922}.sb-head-controls .preview-tools form input{flex:1;max-width:none}}
 @media(max-width:390px){.sb-topline>.wrap{font-size:9px}.sb-toplinks{gap:7px}.sb-brand strong{font-size:21px}.sb-head-controls .preview-tools button{padding:6px}.sb-head-controls .preview-tools button span{display:none}}
+
+
+/* Homepage live-header reconstruction — preview branch only. */
+.sb-live-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.sb-live-meta [data-sb-date]{font-variant-numeric:tabular-nums}
+.sb-live-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.sb-live-header .brandc{min-width:0;text-align:center}
+.sb-live-header .sb-live-word{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+.sb-live-header .sb-live-mark{display:inline-grid;place-items:center;width:38px;height:38px;border:2px solid var(--gold);border-radius:50%;color:var(--gold);font:700 19px "Noto Serif Bengali",serif}
+.sb-live-header .hl,.sb-live-header .hr{min-width:0}
+.sb-live-quick .tl2{justify-content:flex-end}
+#searchBox{display:none}
+#searchBox.open{display:block}
+#searchBox form{display:flex;gap:8px;align-items:center;padding:10px 0}
+#searchBox input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px "Noto Sans Bengali",sans-serif}
+#drawer[hidden],#dovl[hidden]{display:none!important}
+#drawer.drawer{position:fixed;z-index:100;top:0;left:0;bottom:0;width:min(88vw,380px);max-width:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--navy);color:#fff;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 28px rgba(0,0,0,.22)}
+#drawer.drawer.open{transform:translateX(0)}
+#dovl.dovl{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.56)}
+#drawer .dh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.18)}
+#drawer .dh button{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:25px;cursor:pointer}
+#drawer .dn{display:block;width:100%;padding:0 0 24px;overflow:visible;white-space:normal}
+#drawer .dn>a,#drawer .dn .dgb{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:12px 18px;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;text-align:left;text-decoration:none;font:600 15px "Noto Sans Bengali",sans-serif;cursor:pointer}
+#drawer .dn>a:hover,#drawer .dn .dgb:hover{background:rgba(255,255,255,.09);color:#f4d58d}
+#drawer .dn .dgp{display:block;padding:5px 0 9px;background:rgba(0,0,0,.17)}
+#drawer .dn .dgp[hidden]{display:none}
+#drawer .dn .dgp a{display:block;padding:9px 18px 9px 34px;border:0;color:#f4efe4;font:400 13px/1.55 "Noto Sans Bengali",sans-serif;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+#drawer .dn .dgp a.all{color:#f4d58d;font-weight:700}
+#drawer .dn .dgp a:hover{background:rgba(255,255,255,.08)}
+#drawer .sb-drawer-group{display:block}
+body.noscroll{overflow:hidden}
+body.preview-dark{--paper:#20242b;--card:#252a32;--ink:#eee9df;--muted:#b6b0a5;--line:#424852;--cream:#292e36;--navy:#17283d;background:#171b21;color:#eee9df}
+body.preview-dark .sb-live-meta,body.preview-dark .sb-live-header,body.preview-dark .sb-live-quick{color:var(--ink)}
+body.preview-dark .sb-live-header .ib{background:var(--card);color:var(--ink);border-color:var(--line)}
+body.preview-dark .sb-live-header .ib.plain{background:transparent;border-color:transparent}
+body.preview-dark #searchBox{background:var(--paper);color:var(--ink)}
+@media(max-width:700px){
+ .sb-live-header{grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
+ .sb-live-header .hl{gap:3px}
+ .sb-live-header .hr{gap:4px}
+ .sb-live-header .brandc .tag{display:none}
+ .sb-live-header .sb-live-word{gap:5px;font-size:clamp(19px,5vw,25px)!important}
+ .sb-live-header .sb-live-mark{width:31px;height:31px;font-size:16px}
+ .sb-live-header .ib{width:36px;height:36px}
+ .sb-live-header .ib.plain{width:36px}
+ .sb-live-header .soc{width:29px;height:29px}
+ .sb-live-quick .tl2{justify-content:center;gap:8px;font-size:13px}
+}
+@media(max-width:390px){
+ .sb-live-header{gap:2px}
+ .sb-live-header .hl{gap:0}
+ .sb-live-header .ib,.sb-live-header .ib.plain{width:32px;height:34px}
+ .sb-live-header .hr{gap:1px}
+ .sb-live-header .soc{width:25px;height:25px}
+ .sb-live-header .sb-live-word{font-size:18px!important}
+ .sb-live-header .sb-live-mark{width:27px;height:27px;font-size:14px}
+}
