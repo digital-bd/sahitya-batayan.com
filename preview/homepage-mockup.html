@@ -38,42 +38,6 @@
 @media(max-width:760px){.ticker-label{padding:11px 12px}.ticker-pause{padding:0 9px}.book-ad-slot{align-items:flex-start;flex-direction:column;padding:18px}.book-ad-slot h3{font-size:17px}.ad-slot{padding:14px 12px}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none;white-space:normal;flex-wrap:wrap;padding:8px 12px;gap:8px}.ticker-window{overflow:visible}.news-ticker{flex-wrap:wrap}.ticker-pause{display:none}}
 
-/* Reference-led masthead refinement: preserve all existing homepage sections and controls */
-.date-strip{background:#f0e8d7;border-bottom:1px solid #d9c9a8;color:#24384a;font-size:12px}
-.date-strip .wrap{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.date-strip time{font-weight:700}
-.date-strip .date-en{color:#65717a}
-.notice{background:#102b49}
-.mast{padding:25px 0 22px;min-height:112px}
-.brand-mark{width:76px;height:76px;flex:0 0 76px;border:2px solid var(--gold);border-radius:50%;background:#fffdf8;display:grid;place-items:center;overflow:hidden;position:relative}
-.brand-mark img{width:100%;height:100%;object-fit:contain;padding:4px}
-.brand-mark [data-brand-fallback]{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font:700 30px "Noto Serif Bengali";background:#fffdf8}
-.brand-mark img:not([src=""])+[data-brand-fallback]{display:none}
-.brand h1{font-size:32px;letter-spacing:.1px}
-.brand p{font-size:14px}
-nav{border-top:4px solid var(--gold);box-shadow:0 3px 10px rgba(16,43,73,.12)}
-nav .wrap{min-height:51px}
-nav a{padding:16px 14px;font-weight:600;transition:background .18s ease,color .18s ease}
-nav a:hover{background:#244967;color:#f2d69c}
-nav a:first-child{background:var(--gold);color:var(--navy);box-shadow:inset 0 -3px 0 #8d6b2f}
-.quick{padding-top:12px}
-@media(max-width:760px){
- .date-strip .wrap{justify-content:center;text-align:center;padding:7px 0;gap:3px 12px}
- .mast{padding:16px 0;min-height:0}
- .brand-mark{width:56px;height:56px;flex-basis:56px}
- .brand h1{font-size:23px}
- .brand p{font-size:11px}
- nav .wrap{min-height:45px}
- nav a{padding:13px 11px}
-}
-@media(max-width:420px){
- .brand{gap:9px}
- .brand-mark{width:48px;height:48px;flex-basis:48px}
- .brand h1{font-size:20px}
- .brand p{font-size:10px}
- .date-strip{font-size:10px}
-}
-
 </style>
 
 <link rel="stylesheet" href="shared-controls.css"></head>
