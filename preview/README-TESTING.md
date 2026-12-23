@@ -36,3 +36,10 @@
 ## Phase 1 verification notes
 - Source-level checks: logo fallback path, local CSS/JS references, and no production-path edits.
 - Browser visual QA at 360/390/768/1024/1366px is still pending and must be completed before Phase 1 is marked fully QA-passed.
+
+## Phase 2 — Mockup interaction coverage
+- Article mockup: local-only sample reactions, copy-link control, print trigger, text-size controls, and a comment preview form. No comments or reactions are sent to Supabase.
+- Category and Author Profile mockups: category chips now filter the sample cards in-page.
+- These controls demonstrate intended interactions only. They do not represent production persistence, moderation, analytics, or backend behavior.
+- Existing live features identified for later parity work include article views and reactions, share/print, approved comments and replies, related articles, searchable published content, writer submission and Free Approval, e-paper PDF/HTML viewing and download, and notices.
+- Remaining Phase 2 work: connect the approved mockup navigation to correct preview/live routes and review the homepage's remaining placeholder links. No production integration is authorized by this phase.
