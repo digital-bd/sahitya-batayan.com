@@ -73,3 +73,12 @@
 - All forms are local-only; no auth, email, file upload, Supabase, database or production endpoint is connected. Sample counters and articles are illustrative.
 - Homepage writer entry links now point to the Writer Corner preview page.
 - Browser visual QA, keyboard flow and responsive checks remain outstanding.
+
+## E-paper and Notices preview pages
+- Added `epaper-mockup.html`: sample latest-issue reader, issue navigation, online-reader/PDF action states, fullscreen preview, and year/month/title archive filtering.
+- Added `notices-mockup.html`: sample notice cards, important/general filters, text search, expandable detail blocks, publication metadata, and editorial contact.
+- Added `publication-pages.css` for shared page styling and responsive layouts.
+- Homepage E-paper and Notices links now open the matching preview pages.
+- Both pages use `noindex,nofollow`, shared preview controls and a visible Preview Mode warning. The sample data, download controls and reader are not connected to Supabase or real files.
+- Preserve existing production `epaper.html`, `notices.html`, PDF.js/file proxy behavior, issue records, active-date rules, notice priority, attachments and storage paths during any later integration.
+- Manual browser visual, accessibility and mobile testing remains outstanding.
