@@ -114,3 +114,14 @@ Added dedicated E-paper and Notices mockup pages and shared stylesheet. E-paper 
 - Author profile breadcrumb uses a semantic `nav`; writer profile links to the canonical sample author profile.
 - Submission form fields remain unchanged. No additional SEO fields or other inputs were introduced.
 - Source-level JS syntax and key selector/link checks passed. Browser, multi-tab and real moderation/database tests remain outstanding. No production, Supabase, Cloudflare, hosting or DNS changes.
+
+
+## Phase 6 — Admin panel completion (2026-12-24)
+
+- Replaced the 10 placeholder workspaces with functional, local-only demo interfaces; all 11 existing tabs and Admin-only tab markers are retained.
+- Added sample queue review actions (publish, request revision, reject), article create/edit/status/archive/delete and search/filter.
+- Added notice, ad and e-paper metadata forms with edit/toggle/delete demo controls; ad placements remain exactly `top`, `side`, `portrait`, `bottom`, `book`.
+- Added Classics/Wikisource and Book Drop forms, source/verification requirements and a 60-year copyright guard matching the production admin's approximate rule (posthumous first-publication year + 60). The UI explicitly warns this is not legal advice.
+- Added comment moderation/reply, writer search/detail (read-only), and editor search/add/remove with selectable permissions; no Delete permission is offered.
+- All demo data is sessionStorage-only. No Supabase calls, live uploads, production actions or main-site edits are made. E-paper file upload and live Wikisource retrieval remain explicitly nonfunctional in this mockup.
+- Static validation: 11/11 tabs and panels, no remaining placeholder blocks, no duplicate IDs, `noindex,nofollow`, JS syntax validation passed. Real-browser/mobile/keyboard/print QA remains pending.
