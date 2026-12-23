@@ -156,7 +156,7 @@
         var items=(group.items||[]).map(function(item){
           return '<a class="dgp-link" href="category-mockup.html?group='+index+'&category='+encodeURIComponent(item.value)+'">'+escapeHtml(item.label)+'</a>';
         }).join('');
-        return '<section class="sb-drawer-group"><button class="dgb" type="button" aria-expanded="false" aria-controls="sb-dgp-'+index+'"><span>'+escapeHtml(group.name)+'</span><span class="pm" aria-hidden="true">+</span></button><div class="dgp" id="sb-dgp-'+index+'" hidden><a class="all" href="category-mockup.html?group='+index+'">এই বিভাগের সব লেখা →</a>'+items+'</div></section>';
+        return '<section class="sb-drawer-group"><button class="dgb" type="button" aria-expanded="false" aria-controls="sb-dgp-'+index+'"><span>'+escapeHtml(group.name)+'</span><span class="pm" aria-hidden="true">+</span></button><div class="dgp" id="sb-dgp-'+index+'" hidden><a class="all" href="category-mockup.html?group='+index+'&category='+encodeURIComponent(group.name)+'">এই বিভাগের সব লেখা →</a>'+items+'</div></section>';
       }).join('');
     }
 
