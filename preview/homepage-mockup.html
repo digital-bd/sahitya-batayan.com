@@ -109,7 +109,7 @@ nav a:first-child{background:var(--gold);color:var(--navy);box-shadow:inset 0 -3
   if(!bn||!en)return;
   const updateDate=function(){
     const now=new Date();
-    bn.textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Dhaka"}).format(now)+" বঙ্গাব্দ";
+    bn.textContent=new Intl.DateTimeFormat("bn-BD-u-ca-beng",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Dhaka"}).format(now)+" বঙ্গাব্দ";
     en.textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Dhaka"}).format(now);
   };
   updateDate();
