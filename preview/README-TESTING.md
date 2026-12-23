@@ -64,3 +64,12 @@
 - Social footer links point to official service homepages only; replace with Sahitya Batayan's verified social profile URLs when supplied.
 - All ad placements are illustrative only. No ad inventory, impression tracking, paid placement or live advertiser content is connected.
 - Browser visual QA remains outstanding.
+
+## Writer Corner + Free Approval UI
+- Added `writer-corner-mockup.html` and `writer-corner-mockup.css` as an isolated preview-only author portal.
+- Includes login and registration views, sample dashboard, writing statistics, article submission form, article status list, editorial note, and profile preview.
+- Free Approval panel shows the five eligible editor-approved/published writings threshold, Admin grant requirement, active/suspended concept in policy copy, and one-writing-per-day limit.
+- Local demo toggle shows the Free Approval active/inactive presentation only; it is not an Admin control and does not change any real profile or article status.
+- All forms are local-only; no auth, email, file upload, Supabase, database or production endpoint is connected. Sample counters and articles are illustrative.
+- Homepage writer entry links now point to the Writer Corner preview page.
+- Browser visual QA, keyboard flow and responsive checks remain outstanding.
