@@ -2,6 +2,9 @@
 (function(){
   'use strict';
   function init(){
+    var dateNode=document.querySelector('[data-sb-date]');
+    if(dateNode){dateNode.textContent=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date());}
+
     document.querySelectorAll('[data-brand-logo]').forEach(function(img){
       img.addEventListener('error',function(){img.setAttribute('data-logo-failed','true');});
       if(img.complete && img.naturalWidth===0) img.setAttribute('data-logo-failed','true');
