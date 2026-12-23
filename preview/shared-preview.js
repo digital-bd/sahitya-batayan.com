@@ -28,23 +28,9 @@
       });
       searchForm.addEventListener('submit',function(event){
         event.preventDefault();
-        var q=(searchInput.value||'').trim().toLocaleLowerCase('bn');
-        var candidates=[].slice.call(document.querySelectorAll('main article,.poem,.feature,.card,.list article'));
-        var matches=[];
-        candidates.forEach(function(node){
-          var match=!q || node.textContent.toLocaleLowerCase('bn').indexOf(q)!==-1;
-          node.hidden=!match;
-          if(match && q) matches.push(node);
-        });
-        var old=document.querySelector('[data-search-result]');
-        if(old) old.remove();
-        var status=document.createElement('p');
-        status.setAttribute('data-search-result','');
-        status.setAttribute('role','status');
-        status.className='meta';
-        status.textContent=q?(matches.length?'মিল পাওয়া গেছে: '+matches.length+'টি':'কোনো মিল পাওয়া যায়নি'):'সার্চের শব্দ লিখুন';
-        searchForm.insertAdjacentElement('afterend',status);
-        if(matches[0]) matches[0].scrollIntoView({behavior:'smooth',block:'center'});
+        var q=(searchInput.value||'').trim();
+        if(!q){searchInput.focus();return;}
+        window.location.href='search-results-mockup.html?q='+encodeURIComponent(q);
       });
     }
     var ticker=document.querySelector('.news-ticker');
