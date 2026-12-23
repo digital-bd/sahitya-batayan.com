@@ -55,3 +55,12 @@
 - Added approved sample comments, an author-reply example, reply forms, and pending-moderation feedback for new comments/replies. Email is never displayed in the sample thread.
 - All Article interactions remain browser-local demonstration only. No form submission, reaction, count, or comment is sent to Supabase or any production endpoint.
 - Browser visual QA and live-route/share-preview verification remain outstanding.
+
+## Homepage P0 parity update
+- Added an accessible latest-updates ticker with pause/resume control and reduced-motion handling.
+- Added labelled, non-clickable sample placeholders for top banner, in-content/sidebar, middle banner and bottom banner ad placements.
+- Added a dedicated book-ad promotion area with an email contact link; no advertiser or book is fabricated.
+- Replaced the homepage quick e-paper placeholder with the actual preview e-paper route and linked footer About, Contact, Privacy and category links to available page paths.
+- Social footer links point to official service homepages only; replace with Sahitya Batayan's verified social profile URLs when supplied.
+- All ad placements are illustrative only. No ad inventory, impression tracking, paid placement or live advertiser content is connected.
+- Browser visual QA remains outstanding.
