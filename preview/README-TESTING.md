@@ -124,3 +124,15 @@
 - Author Profile breadcrumb semantic navigation (`nav`) হিসেবে চিহ্নিত; public author profile link writer dashboard-এ রয়েছে।
 - Writer Corner submission form-এর field set অপরিবর্তিত: title, category, cover, excerpt, content।
 - Source validation: Admin JS syntax parse সফল; Free Approval tab/panel/action selectors, writer-to-admin link, author profile link, noindex এবং semantic breadcrumb যাচাই করা হয়েছে। Browser QA, multi-tab/session behaviour ও real database enforcement পরীক্ষা করা হয়নি। সব state কেবল preview-local; production/Supabase-এ কোনো পরিবর্তন নেই।
+
+
+## Phase 6 — Admin Panel-এর ১০টি অসম্পূর্ণ অংশ — ২৪ ডিসেম্বর ২০২৬
+- Admin preview-এর ১০টি placeholder workspace সরিয়ে মূল Admin-এর ১১টি ট্যাবের সঙ্গে মিল রেখে পূর্ণ local-demo workspace যোগ করা হয়েছে: অনুমোদন অপেক্ষমাণ, নতুন লেখা, সব লেখা, নোটিশ, বিজ্ঞাপন, ই-পেপার, ক্লাসিক কর্নার/বই, মন্তব্য, লেখক ব্যবস্থাপনা, Free Approval, সম্পাদক ব্যবস্থাপনা।
+- লেখা: নমুনা queue, publish/revision/reject, create/edit, status filter, archive/delete। SEO Title ও SEO Description Admin form-এ রাখা হয়েছে; Writer submission form-এর field set বদলায়নি।
+- নোটিশ/বিজ্ঞাপন: create/edit/toggle/delete demo; date/priority/link/image metadata; বিজ্ঞাপনের পাঁচটি অনুমোদিত placement অপরিবর্তিত—top, side, portrait, bottom, book।
+- ই-পেপার: title/issue/subtitle/date/description, HTML/PDF/cover file selection ও publish state-এর metadata demo। ফাইল প্রকৃত Storage-এ upload হয় না; designer/Wikisource live fetch সংযুক্ত নয়।
+- ক্লাসিক কর্নার ও বই: Wikisource URL validation, source/verification fields, author death year, first publication year, posthumous flag এবং মূল Admin-এর আনুমানিক ৬০ বছরের copyright guard অনুসারে validation। বইয়ের ক্ষেত্রে পড়ার/EPUB/কেনার অন্তত একটি লিংক প্রয়োজন; free PDF/EPUB publish করলে verification ও copyright guard প্রযোজ্য। আইনি নিশ্চয়তা নয়।
+- মন্তব্য: pending/approved/rejected filter, approve/reject/reply demo; কোনো email field বা email display নেই। লেখক ব্যবস্থাপনা read-only search/detail; সম্পাদক ব্যবস্থাপনায় sample-user lookup, permission selection, add/remove; Delete permission কোনো editor-কে দেওয়া হয় না।
+- সব পরিবর্তন শুধু sessionStorage-এ; কোনো Supabase, auth, live upload, API বা production action নেই। Admin-only তিনটি ট্যাবের marker অক্ষুণ্ণ।
+- Source QA পুনরায়: JS syntax parse PASS; ১১/১১ tab-panel mapping; ০ placeholder; ০ duplicate ID; noindex,nofollow; demo JS-এ Supabase/API/fetch call নেই; ad placements, SEO fields, book copyright metadata যাচাই করা হয়েছে। GitHub compare-এ পরিবর্তিত ২২টি ফাইলই preview/-এর ভেতরে; production admin.html blob SHA অপরিবর্তিত।
+- **বাকি QA:** real browser rendering, mobile viewport/touch, keyboard/screen-reader, print এবং end-to-end browser interactions বাস্তবে চালানো হয়নি। তাই code/static checks সফল হলেও Phase 6-কে পূর্ণ Browser QA Passed বলা যাবে না।
