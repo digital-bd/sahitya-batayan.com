@@ -84,3 +84,6 @@ Homepage preview now includes a latest-updates ticker with pause/resume and redu
 
 ## Writer Corner / Free Approval UI implementation update — ২৩ ডিসেম্বর ২০২৬
 Added a dedicated Writer Corner preview page with login/registration, sample author dashboard, submission form, article history/statuses, editorial note, author profile preview, five-writing progress indicator, explicit Admin-grant requirement, and one-submission-per-day Free Approval rule. Homepage writer links now route to this preview. All controls are local demo only; no live authentication, database, email verification, file upload or Admin action. Browser visual QA remains outstanding.
+
+## E-paper and Notices preview implementation update — ২৩ ডিসেম্বর ২০২৬
+Added dedicated E-paper and Notices mockup pages and shared stylesheet. E-paper preview includes issue reader shell, previous/next navigation, online/PDF/fullscreen demo actions and searchable/filterable archive. Notices preview includes priority categories, search, expandable detail and editorial contact. Homepage E-paper and Notices entry points route to these previews. All content/actions are sample-only. No production files, database, storage, file proxy or live services changed. Browser visual QA remains outstanding.
