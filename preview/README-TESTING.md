@@ -42,4 +42,6 @@
 - Category and Author Profile mockups: category chips now filter the sample cards in-page.
 - These controls demonstrate intended interactions only. They do not represent production persistence, moderation, analytics, or backend behavior.
 - Existing live features identified for later parity work include article views and reactions, share/print, approved comments and replies, related articles, searchable published content, writer submission and Free Approval, e-paper PDF/HTML viewing and download, and notices.
-- Remaining Phase 2 work: connect the approved mockup navigation to correct preview/live routes and review the homepage's remaining placeholder links. No production integration is authorized by this phase.
+- Homepage navigation and utility links now point to the matching preview pages or existing writer, e-paper, and notice pages. Category and content-list links use the category mockup as a safe preview destination.
+- Remaining QA: open all four pages in a real browser and test at 360, 390, 768, 1024, and 1366px; verify menu open/close, search, theme, category filters, article controls, and internal links. Browser visual QA has not yet been performed in this environment.
+- No production integration is authorized by this phase.
