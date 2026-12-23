@@ -102,3 +102,15 @@
 - Improved mobile stacking, card link focus states, dark-mode surfaces and ad-slot behavior. Kept homepage content inside the semantic main landmark.
 - Source-level QA: all nine preview HTML pages contain `noindex,nofollow`; no duplicate IDs were found; homepage has no `#` or parent-directory links; homepage ad keys match the five approved placements. The category data file was not modified.
 - Browser rendering, actual touch/keyboard navigation and viewport-by-viewport visual QA have **not** been performed. The sample article, author, publication and ad data remain illustrative; this phase does not connect live services.
+
+
+## Phase 4 — Article ও Category অভিজ্ঞতা — ২৪ ডিসেম্বর ২০২৬
+- **Article reading:** breadcrumb navigation-কে লিংকসহ সাজানো হয়েছে; প্রচ্ছদচিত্রের নমুনা ও caption, অনুচ্ছেদভিত্তিক পাঠ বিন্যাস এবং স্পষ্ট sample editorial note যোগ হয়েছে। প্রকৃত লেখার সম্পূর্ণ পাঠ বসানোর জায়গা আলাদা করে চিহ্নিত।
+- **Author & related reading:** লেখকের সব লেখা লিংক sample author identifier-সহ দেওয়া হয়েছে; পাশের আরও-পড়ুন তালিকার প্রতিটি নমুনা শিরোনাম article preview-তে যায়।
+- **Topic navigation:** লেখার বিষয়/ট্যাগ এখন category preview-তে নিয়ে যায়; খালি `href="#"` share destinations সরিয়ে script-ready বাস্তব share service base URLs রাখা হয়েছে। Share script বর্তমান preview URL/title যোগ করে।
+- **Reader tools:** বিদ্যমান local-only reactions, font-size controls, copy-link, print action বজায় রেখে print stylesheet যোগ হয়েছে; print-এ header, share/reaction controls, comments ও sidebar বাদ দিয়ে মূল লেখা দেখানোর নিয়ম।
+- **Comments:** নাম/ইমেইল/মন্তব্য ফর্ম, approval notice, reply demo এবং email privacy notice অক্ষুণ্ণ। সব জমা কেবল browser-local pending state; কোনো সার্ভারে যায় না।
+- **Category discovery:** ৯ বিভাগ ও ১০৭ উপবিভাগের বিদ্যমান taxonomy অপরিবর্তিত রেখে বাংলা search, clear/reset control, match count, no-result message এবং নির্বাচিত বিভাগের sample article cards যোগ হয়েছে। বিভাগ-নামের search-এ ওই বিভাগের সব উপবিভাগ দৃশ্যমান হয়।
+- **Responsive/accessibility:** category search ও article controls-এর focus-visible state, mobile stacking এবং dark-mode surfaces রাখা হয়েছে।
+- **Source checks:** Article ও Category-তে noindex,nofollow আছে; Article-এ duplicate ID বা `href="#"` নেই; category JS এবং shared/homepage/admin JS-এর syntax parse সফল; category taxonomy JSON যাচাই করে ৯/১০৭ নিশ্চিত করা হয়েছে।
+- **Not done / limits:** browser-based visual QA, actual print dialog, mobile touch, keyboard traversal এবং external share handoff বাস্তবে চালানো হয়নি। Sample title, author, article text, counts and category cards are not live data. No Supabase/API/auth/production route has been connected.
