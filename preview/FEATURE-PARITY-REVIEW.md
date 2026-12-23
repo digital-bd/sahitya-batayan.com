@@ -96,3 +96,12 @@ Added dedicated E-paper and Notices mockup pages and shared stylesheet. E-paper 
 - **Navigation:** primary navigation destinations unified across the seven preview page families; stale production-relative E-paper and homepage hash links removed from those navs.
 - **Scope:** preview-only. Production does not currently gain a new author route, global search API, or database integration from this work. No live site, Supabase, storage, Cloudflare Worker or Search Console changes were made.
 - **Verification status:** source-level structural/link/noindex checks and JavaScript syntax checks are being run; real-browser visual QA remains outstanding.
+
+
+## Phase 4 — Article and Category experience update — ২৪ December 2026
+- Article preview now has linked breadcrumbs, a labelled sample cover treatment, paragraph reading flow, a clear placeholder note for the actual article body, navigable topic links, related-article links and the canonical sample author-profile URL.
+- Article interactions retained: sample reactions, dynamic font size, copy link, social share URL generation, print, comment and reply forms. Added print-only presentation rules that focus the printed page on article content and hide interactive preview controls.
+- Comment submission and replies remain local-only and display moderation-pending feedback. Email addresses are not rendered in the public sample thread.
+- Category preview now offers Bengali search across the existing 9 groups / 107 subcategories, clear/reset, result counts, empty state, selected category context and illustrative category article cards. A group-title match exposes all subcategories within that group.
+- Existing category-data.js was not changed. Alias mappings and taxonomy remain canonical.
+- Browser visual QA, physical/mobile device testing, print-dialog verification and external share handoff remain outstanding. No live data, production route, Supabase, Worker or deployment changes.
