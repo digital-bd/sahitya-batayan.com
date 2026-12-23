@@ -127,3 +127,125 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+
+/* Homepage masthead controls: isolated preview-only implementation. */
+(function(){
+  'use strict';
+  function initLiveMasthead(){
+    var menuButton=document.getElementById('menuBtn');
+    var drawer=document.getElementById('drawer');
+    var overlay=document.getElementById('dovl');
+    var closeButton=document.getElementById('drawerClose');
+    var groupsRoot=document.getElementById('drawerGroups');
+    var searchButton=document.getElementById('searchBtn');
+    var searchBox=document.getElementById('searchBox');
+    var searchInput=document.getElementById('searchInput');
+    var searchForm=document.getElementById('headerSearchForm');
+    var drawerSearch=document.getElementById('drawerSearch');
+    var themeButton=document.getElementById('themeBtn');
+    if(!menuButton||!drawer||!overlay)return;
+
+    function escapeHtml(value){
+      return String(value).replace(/[&<>"']/g,function(ch){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+      });
+    }
+    var groups=window.SB_CATEGORY_GROUPS||[];
+    if(groupsRoot){
+      groupsRoot.innerHTML=groups.map(function(group,index){
+        var items=(group.items||[]).map(function(item){
+          return '<a class="dgp-link" href="category-mockup.html?group='+index+'&category='+encodeURIComponent(item.value)+'">'+escapeHtml(item.label)+'</a>';
+        }).join('');
+        return '<section class="sb-drawer-group"><button class="dgb" type="button" aria-expanded="false" aria-controls="sb-dgp-'+index+'"><span>'+escapeHtml(group.name)+'</span><span class="pm" aria-hidden="true">+</span></button><div class="dgp" id="sb-dgp-'+index+'" hidden><a class="all" href="category-mockup.html?group='+index+'">এই বিভাগের সব লেখা →</a>'+items+'</div></section>';
+      }).join('');
+    }
+
+    var returnFocus=null;
+    function openMenu(){
+      if(!drawer.hidden)return;
+      returnFocus=document.activeElement;
+      drawer.hidden=false;overlay.hidden=false;
+      requestAnimationFrame(function(){drawer.classList.add('open');});
+      menuButton.setAttribute('aria-expanded','true');
+      menuButton.setAttribute('aria-label','মেনু বন্ধ করুন');
+      document.body.classList.add('noscroll');
+      if(closeButton)closeButton.focus();
+    }
+    function closeMenu(restoreFocus){
+      drawer.classList.remove('open');
+      menuButton.setAttribute('aria-expanded','false');
+      menuButton.setAttribute('aria-label','মেনু খুলুন');
+      document.body.classList.remove('noscroll');
+      window.setTimeout(function(){drawer.hidden=true;overlay.hidden=true;},210);
+      if(restoreFocus!==false){
+        if(returnFocus&&returnFocus.focus)returnFocus.focus();
+        else menuButton.focus();
+      }
+    }
+    menuButton.addEventListener('click',function(){if(drawer.hidden)openMenu();else closeMenu(true);});
+    if(closeButton)closeButton.addEventListener('click',function(){closeMenu(true);});
+    overlay.addEventListener('click',function(){closeMenu(true);});
+    drawer.addEventListener('click',function(event){
+      var groupButton=event.target.closest('.dgb');
+      if(groupButton){
+        var panel=document.getElementById(groupButton.getAttribute('aria-controls'));
+        var expanded=groupButton.getAttribute('aria-expanded')==='true';
+        groupButton.setAttribute('aria-expanded',expanded?'false':'true');
+        if(panel)panel.hidden=expanded;
+        var mark=groupButton.querySelector('.pm');
+        if(mark)mark.textContent=expanded?'+':'−';
+        return;
+      }
+      if(event.target.closest('a'))closeMenu(false);
+    });
+    if(drawerSearch)drawerSearch.addEventListener('click',function(){
+      closeMenu(false);
+      window.setTimeout(openSearch,220);
+    });
+    document.addEventListener('keydown',function(event){
+      if(event.key==='Escape'&&!drawer.hidden){event.preventDefault();closeMenu(true);return;}
+      if(event.key==='Tab'&&!drawer.hidden){
+        var focusable=drawer.querySelectorAll('button:not([disabled]),a[href],input:not([disabled])');
+        if(!focusable.length)return;
+        var first=focusable[0],last=focusable[focusable.length-1];
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+        else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+      }
+    });
+
+    function openSearch(){
+      if(!searchBox)return;
+      searchBox.classList.add('open');
+      if(searchButton)searchButton.setAttribute('aria-expanded','true');
+      if(searchInput)searchInput.focus();
+    }
+    function closeSearch(){
+      if(!searchBox)return;
+      searchBox.classList.remove('open');
+      if(searchButton)searchButton.setAttribute('aria-expanded','false');
+    }
+    if(searchButton)searchButton.addEventListener('click',function(){
+      if(searchBox&&searchBox.classList.contains('open'))closeSearch();else openSearch();
+    });
+    if(searchForm)searchForm.addEventListener('submit',function(event){
+      event.preventDefault();
+      var query=searchInput?searchInput.value.trim():'';
+      if(!query){if(searchInput)searchInput.focus();return;}
+      window.location.href='search-results-mockup.html?q='+encodeURIComponent(query);
+    });
+
+    if(themeButton){
+      var savedTheme=null;
+      try{savedTheme=window.localStorage.getItem('sb-preview-theme');}catch(ignore){}
+      if(savedTheme==='dark')document.body.classList.add('preview-dark');
+      themeButton.setAttribute('aria-pressed',document.body.classList.contains('preview-dark')?'true':'false');
+      themeButton.addEventListener('click',function(){
+        var dark=document.body.classList.toggle('preview-dark');
+        themeButton.setAttribute('aria-pressed',dark?'true':'false');
+        try{window.localStorage.setItem('sb-preview-theme',dark?'dark':'light');}catch(ignore){}
+      });
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLiveMasthead);
+  else initLiveMasthead();
+})();
