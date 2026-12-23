@@ -92,3 +92,13 @@
 - Unified the primary navigation across Homepage, Article, Category, Author Profile, E-paper, Notices and Writer Corner preview pages. Removed stale `../epaper.html` and homepage hash destinations from these shared navigation areas.
 - All changes are preview-only. No Supabase, production search, real author identity, or live article route has been implemented. Every page remains `noindex,nofollow`.
 - Source-level verification performed after edits: navigation destination checks, noindex checks, link-presence checks and JavaScript syntax checks. Real browser visual QA, keyboard testing and responsive testing remain outstanding.
+
+
+## Phase 3 — Homepage design and content hierarchy — ২৪ ডিসেম্বর ২০২৬
+- Refined the lead editorial story with a clear article-preview action and improved the hierarchy of featured, latest, editor-selected, poetry, story, book and e-paper sections.
+- Made editorial selection, poetry, story and book cards navigable to the relevant article/category preview routes; added a homepage mission panel using the platform's established “সুপ্ত প্রতিভা বিকশিত হোক” purpose.
+- Kept the exact five preview ad placement keys: `top`, `side`, `portrait`, `book`, `bottom`. Rendering remains driven only by the local `window.SB_PREVIEW_ADS` demo array; no Supabase or production ad inventory is read.
+- Replaced homepage footer links that pointed outside the preview folder with a local About anchor or editorial email contact. No unavailable privacy/about production page is presented as part of this mockup.
+- Improved mobile stacking, card link focus states, dark-mode surfaces and ad-slot behavior. Kept homepage content inside the semantic main landmark.
+- Source-level QA: all nine preview HTML pages contain `noindex,nofollow`; no duplicate IDs were found; homepage has no `#` or parent-directory links; homepage ad keys match the five approved placements. The category data file was not modified.
+- Browser rendering, actual touch/keyboard navigation and viewport-by-viewport visual QA have **not** been performed. The sample article, author, publication and ad data remain illustrative; this phase does not connect live services.
