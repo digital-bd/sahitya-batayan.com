@@ -64,4 +64,4 @@ if(a==='writer-detail'){var w=data.writers.find(x=>x.id===id),box=document.query
 if(a==='editor-add'){var w=data.writers.find(x=>x.id===id);if(w&&!data.editors.some(x=>x.email===w.email)){var checks=[].slice.call(document.querySelectorAll('[data-editor-permissions] input[type=checkbox]:checked'));var perms=checks.map(x=>({review:'লেখা ও মন্তব্য পর্যালোচনা',create:'লেখা তৈরি',edit:'লেখা সম্পাদনা',notices:'নোটিশ ব্যবস্থাপনা',ads:'বিজ্ঞাপন ব্যবস্থাপনা',epaper:'ই-পেপার ব্যবস্থাপনা',classics:'ক্লাসিক কর্নার ও বই'}[x.value]));data.editors.push({id:'ed-'+w.id,name:w.name,email:w.email,permissions:perms.length?perms:['কোনো অনুমতি নির্বাচিত হয়নি']})}save();renderEditors();return}
 if(a==='editor-remove'){if(confirm('নমুনা সম্পাদক তালিকা থেকে বাদ দেবেন?'))data.editors=data.editors.filter(x=>x.id!==id);save();renderEditors();return}
 });
-});
+})();
