@@ -41,6 +41,25 @@
 
 /* Conditional ad render targets: no reserved space when no active creative exists. */
 .ad-render{margin:16px auto}.ad-render[hidden]{display:none}.ad-render:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#f1eadb;border:1px solid #dfcfaa;padding:14px 18px;color:var(--navy);min-height:70px;text-align:center}.ad-render img{max-width:100%;height:auto;object-fit:contain}.ad-render .ad-copy{font:600 14px "Noto Serif Bengali"}.ad-render .ad-label{font-size:10px;color:#876a32}.ad-side-render:not([hidden]),.ad-portrait-render:not([hidden]){margin:8px 0;min-height:0;flex-direction:column}.ad-portrait-render img{max-height:300px;width:auto}.ad-book-render:not([hidden]){border-left:5px solid var(--gold);justify-content:space-between}
+
+/* Homepage-only compact category + account links row. Social icons/header remain untouched. */
+.sb-home-quick{overflow:visible!important}
+.sb-home-quick-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;min-height:44px}
+.sb-home-quick .sb-main-categories{display:flex;align-items:center;justify-content:flex-start;gap:clamp(7px,1.15vw,16px);flex:1 1 auto;min-width:0;white-space:nowrap;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;padding:5px 2px}
+.sb-home-quick .sb-category-item{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
+.sb-home-quick .sb-category-trigger{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;padding:7px 2px;color:var(--navy);font:700 12px "Noto Sans Bengali",sans-serif;white-space:nowrap;cursor:pointer}
+.sb-home-quick .sb-category-trigger:after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 0 3px 3px}
+.sb-home-quick .sb-category-trigger:hover,.sb-home-quick .sb-category-trigger:focus-visible,.sb-home-quick .sb-category-item.is-open>.sb-category-trigger{color:var(--gold);outline-offset:3px}
+.sb-home-quick .sb-category-dropdown{display:none;position:absolute;z-index:120;top:100%;left:0;min-width:220px;max-width:min(340px,85vw);max-height:65vh;overflow-y:auto;padding:8px 0;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.16);white-space:normal}
+.sb-home-quick .sb-category-item:hover>.sb-category-dropdown,.sb-home-quick .sb-category-item:focus-within>.sb-category-dropdown,.sb-home-quick .sb-category-item.is-open>.sb-category-dropdown{display:block}
+.sb-home-quick .sb-category-dropdown a{display:block;padding:7px 13px;color:var(--ink);font:500 12px "Noto Sans Bengali",sans-serif;text-decoration:none}
+.sb-home-quick .sb-category-dropdown a:hover,.sb-home-quick .sb-category-dropdown a:focus-visible{background:rgba(190,151,77,.14);color:var(--navy)}
+.sb-home-quick .sb-category-dropdown .sb-category-all{font-weight:800;color:var(--navy);border-bottom:1px solid var(--line);margin-bottom:4px}
+.sb-home-quick .tl2{display:flex!important;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;white-space:nowrap;padding:6px 8px}
+.sb-home-quick .tl2 a{padding:3px 2px}
+.sb-home-quick .tl2 span{margin:0 1px}
+@media(max-width:900px){.sb-home-quick-inner{gap:8px}.sb-home-quick .sb-main-categories{gap:9px}.sb-home-quick .sb-category-trigger{font-size:11px}.sb-home-quick .tl2{gap:3px;font-size:11px}}
+@media(max-width:650px){.sb-home-quick-inner{gap:6px;align-items:center}.sb-home-quick .sb-main-categories{gap:8px}.sb-home-quick .sb-category-trigger{font-size:10px}.sb-home-quick .tl2{gap:2px;padding:5px 4px}.sb-home-quick .tl2 a{font-size:10px}.sb-home-quick .tl2 span{display:none}}
 </style>
 
 <link rel="stylesheet" href="shared-controls.css"></head>
@@ -60,7 +79,7 @@
   <a class="soc" href="https://wa.me/message/KVEANAV5OTGAP1" target="_blank" rel="noopener noreferrer" aria-label="হোয়াটসঅ্যাপ" title="হোয়াটসঅ্যাপ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 .9-.4 0-.7-.2a7.5 7.5 0 0 1-2.3-2c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.6-1-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.2 3.7c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4s.2-1.3.1-1.4-.2-.2-.5-.4z" fill="currentColor"/></svg></a>
  </div>
 </header>
-<div class="w hb sb-live-quick"><nav class="tl2" aria-label="দ্রুত লিংক"><a href="writer-corner-mockup.html">লগইন</a><span aria-hidden="true">|</span><a href="writer-corner-mockup.html">লেখক হোন</a><span aria-hidden="true">|</span><a href="epaper-mockup.html">ই-পেপার</a><span aria-hidden="true">|</span><a href="notices-mockup.html">নোটিশ</a></nav></div>
+<div class="w hb sb-live-quick sb-home-quick"><div class="sb-home-quick-inner"><nav class="sb-main-categories" data-home-category-nav aria-label="প্রধান বিভাগ"></nav><nav class="tl2" aria-label="দ্রুত লিংক"><a href="writer-corner-mockup.html">লগইন</a><span aria-hidden="true">|</span><a href="writer-corner-mockup.html">লেখক হোন</a><span aria-hidden="true">|</span><a href="epaper-mockup.html">ই-পেপার</a><span aria-hidden="true">|</span><a href="notices-mockup.html">নোটিশ</a></nav></div></div>
 <div class="w"><div class="thick"></div></div>
 <div class="sbox" id="searchBox"><div class="w"><form id="headerSearchForm" role="search"><input id="searchInput" type="search" placeholder="লেখা, লেখক বা বিভাগ খুঁজুন…" aria-label="অনুসন্ধান"><button class="ib" type="submit" aria-label="খুঁজুন">⌕</button></form></div></div>
 <div class="dovl" id="dovl" hidden></div>
@@ -90,5 +109,32 @@
 <div class="wrap ad-render ad-book-render" data-ad-placement="book" hidden></div><div class="wrap ad-render ad-bottom-render" data-ad-placement="bottom" hidden></div>
 </main>
 <section class="home-about wrap" id="about" aria-labelledby="home-about-title"><div><span class="eyebrow">আমাদের অঙ্গীকার</span><h2 id="home-about-title">সুপ্ত প্রতিভা বিকশিত হোক</h2><p>নতুন ও প্রতিষ্ঠিত লেখকের সৃজনশীল প্রকাশের জন্য একটি উন্মুক্ত সাহিত্যপরিসর—যেখানে লেখার মর্যাদা, পাঠকের অংশগ্রহণ এবং সুস্থ সাহিত্যচর্চা গুরুত্ব পায়।</p></div><a href="writer-corner-mockup.html">লেখক হিসেবে যুক্ত হোন <span aria-hidden="true">→</span></a></section><footer class="footer"><div class="wrap"><div class="footgrid"><div><h3>সাহিত্য বাতায়ন</h3><p>সাহিত্যের আলোয়, সমাজের পথে...</p><p>sahityabatayan@gmail.com</p></div><div><h3>প্রয়োজনীয় পাতা</h3><a href="#about">আমাদের সম্পর্কে</a><a href="mailto:sahityabatayan@gmail.com">যোগাযোগ</a><a href="mailto:sahityabatayan@gmail.com?subject=%E0%A6%97%E0%A7%8B%E0%A6%AA%E0%A6%A8%E0%A7%80%E0%A7%9F%E0%A6%A4%E0%A6%BE%20%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%82%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%20%E0%A6%9C%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%B8%E0%A6%BE">গোপনীয়তা নীতি বিষয়ে যোগাযোগ</a></div><div><h3>সাহিত্য বিভাগ</h3><a href="category-mockup.html?group=0&category=%E0%A6%95%E0%A6%AC%E0%A6%BF%E0%A6%A4%E0%A6%BE">কবিতা</a><a href="category-mockup.html?group=0&category=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA">গল্প</a><a href="category-mockup.html?group=0&category=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7">প্রবন্ধ</a><a href="category-mockup.html?group=8&category=%E0%A6%AB%E0%A6%BF%E0%A6%9A%E0%A6%BE%E0%A6%B0">ফিচার</a></div><div><h3>সামাজিক যোগাযোগ</h3><a href="https://www.facebook.com/profile.php?id=61594281560159" rel="noopener noreferrer">ফেসবুক</a><a href="https://t.me/sahityabatayan" rel="noopener noreferrer">টেলিগ্রাম</a><a href="https://wa.me/message/KVEANAV5OTGAP1" rel="noopener noreferrer">হোয়াটসঅ্যাপ</a></div></div><div class="copyright">© সাহিত্য বাতায়ন · পরীক্ষামূলক নকশা; লাইভ সাইটের অংশ নয়।</div></div></footer>
-<script src="homepage-mockup.js" defer></script><script src="category-data.js" defer></script><script src="shared-preview.js" defer></script>
+<script src="homepage-mockup.js" defer></script><script src="category-data.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var root=document.querySelector('[data-home-category-nav]');
+  var groups=window.SB_CATEGORY_GROUPS||[];
+  if(!root||!groups.length)return;
+  function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  root.innerHTML=groups.map(function(group,index){
+    var links=(group.items||[]).map(function(item){
+      return '<a href="category-mockup.html?group='+index+'&category='+encodeURIComponent(item.value)+'">'+esc(item.label)+'</a>';
+    }).join('');
+    var all='<a class="sb-category-all" href="category-mockup.html?group='+index+'&category='+encodeURIComponent(group.name)+'">সব উপবিভাগ দেখুন</a>';
+    return '<div class="sb-category-item"><button class="sb-category-trigger" type="button" aria-expanded="false" aria-controls="sb-home-category-menu-'+index+'">'+esc(group.name)+'</button><div class="sb-category-dropdown" id="sb-home-category-menu-'+index+'">'+all+links+'</div></div>';
+  }).join('');
+  root.querySelectorAll('.sb-category-trigger').forEach(function(button){
+    button.addEventListener('click',function(){
+      var item=button.parentElement,opening=!item.classList.contains('is-open');
+      root.querySelectorAll('.sb-category-item').forEach(function(other){other.classList.remove('is-open');var b=other.querySelector('.sb-category-trigger');if(b)b.setAttribute('aria-expanded','false');});
+      if(opening){item.classList.add('is-open');button.setAttribute('aria-expanded','true');}
+    });
+    button.addEventListener('keydown',function(event){
+      if(event.key==='Escape'){button.parentElement.classList.remove('is-open');button.setAttribute('aria-expanded','false');button.focus();}
+    });
+  });
+  document.addEventListener('click',function(event){if(!root.contains(event.target)){root.querySelectorAll('.sb-category-item.is-open').forEach(function(item){item.classList.remove('is-open');var b=item.querySelector('.sb-category-trigger');if(b)b.setAttribute('aria-expanded','false');});}});
+});
+</script>
+<script src="shared-preview.js" defer></script>
 </body></html>
