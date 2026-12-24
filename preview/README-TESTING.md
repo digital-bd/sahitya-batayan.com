@@ -136,3 +136,7 @@
 - সব পরিবর্তন শুধু sessionStorage-এ; কোনো Supabase, auth, live upload, API বা production action নেই। Admin-only তিনটি ট্যাবের marker অক্ষুণ্ণ।
 - Source QA পুনরায়: JS syntax parse PASS; ১১/১১ tab-panel mapping; ০ placeholder; ০ duplicate ID; noindex,nofollow; demo JS-এ Supabase/API/fetch call নেই; ad placements, SEO fields, book copyright metadata যাচাই করা হয়েছে। GitHub compare-এ পরিবর্তিত ২২টি ফাইলই preview/-এর ভেতরে; production admin.html blob SHA অপরিবর্তিত।
 - **বাকি QA:** real browser rendering, mobile viewport/touch, keyboard/screen-reader, print এবং end-to-end browser interactions বাস্তবে চালানো হয়নি। তাই code/static checks সফল হলেও Phase 6-কে পূর্ণ Browser QA Passed বলা যাবে না।
+
+- Admin image fields: article cover, notice image, advertisement image and book cover now accept direct local image selection as well as the existing URL option; e-paper cover selection has an in-browser preview. Selected image names and local previews are UI-only. No binary file is uploaded to Supabase/Storage or persisted as a real asset.
+- Admin category selects load the canonical `category-data.js` taxonomy: 9 primary groups and 107 subcategory entries. The article and book category selectors use the same exact group/item labels and values; no taxonomy edits were made.
+- Browser recheck required after hard refresh: verify category option counts, image selection previews, form reset/edit behavior, and all 11 tab interactions. Static/source checks do not replace this browser QA.
