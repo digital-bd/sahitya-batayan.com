@@ -113,3 +113,35 @@ nav a.active,nav a:first-child{background:var(--writer-gold);color:var(--writer-
 .submission-form button:disabled{opacity:.65;cursor:not-allowed}
 .mock-only-note{font-size:10px;line-height:1.8;color:var(--writer-muted);margin:12px 0 0}
 @media(max-width:600px){.profile-public-link{width:100%;justify-content:center}.free-foot a.text-btn{line-height:1.8}}
+
+
+/* Phase 6 UI polish — keep quick links visible without hover. */
+.sb-live-quick .tl2{
+  background:var(--writer-paper);
+  border:1px solid var(--writer-line);
+  border-radius:8px;
+  padding:5px 9px;
+  min-height:42px;
+}
+.sb-live-quick .tl2 a,
+.sb-live-quick .tl2 a:visited{
+  color:var(--writer-navy)!important;
+  opacity:1;
+  visibility:visible;
+  font-weight:700;
+}
+.sb-live-quick .tl2 a:hover,
+.sb-live-quick .tl2 a:focus-visible{
+  color:#805b1d!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.sb-live-quick .tl2 a:focus-visible{
+  outline:2px solid var(--writer-gold);
+  outline-offset:3px;
+  border-radius:3px;
+}
+@media(max-width:700px){
+  .sb-live-quick .tl2{justify-content:center;gap:7px;padding:7px 5px}
+  .sb-live-quick .tl2 a{font-size:12px}
+}
