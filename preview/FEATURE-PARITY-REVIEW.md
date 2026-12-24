@@ -125,3 +125,11 @@ Added dedicated E-paper and Notices mockup pages and shared stylesheet. E-paper 
 - Added comment moderation/reply, writer search/detail (read-only), and editor search/add/remove with selectable permissions; no Delete permission is offered.
 - All demo data is sessionStorage-only. No Supabase calls, live uploads, production actions or main-site edits are made. E-paper file upload and live Wikisource retrieval remain explicitly nonfunctional in this mockup.
 - Static validation: 11/11 tabs and panels, no remaining placeholder blocks, no duplicate IDs, `noindex,nofollow`, JS syntax validation passed. Real-browser/mobile/keyboard/print QA remains pending.
+
+
+## Phase 6 follow-up — image selection and full taxonomy
+
+- Article, notice, advertisement and book cover fields now offer local image file selection with browser preview while retaining the URL alternative. E-paper cover selection also displays a local preview.
+- Local image selection is demonstration-only: it shows the selected file name and browser preview; it does not upload binary data to Storage or create a persistent asset.
+- Admin article and book category selectors load the canonical taxonomy from `category-data.js`: 9 main groups and 107 subcategory items. Labels and stored values are taken directly from the existing canonical data; no category was renamed or removed.
+- Requires real-browser verification after reload; do not mark Phase 6 browser QA passed until the user verifies these controls.
