@@ -35,6 +35,21 @@ body.preview-dark{--cream:#111b27;--paper:#192838;--ink:#e8edf1;--muted:#b5c0ca;
 @media(max-width:650px){.wrap{width:calc(100% - 22px)}.topbar .wrap{align-items:flex-start}.top-left{gap:7px;font-size:10px}.top-right{gap:5px}.soc{width:22px;height:22px}.mast{min-height:100px;padding:10px 0}.mark{width:58px;height:58px;flex-basis:58px;font-size:28px}.mark:after{width:58px}.brand{gap:10px}.brand h1{font-size:25px}.brand p{font-size:12px}.mast-art{display:none}.navinner{min-height:43px}.navinner>a,.navdrop>button{padding:10px 9px;font-size:11px}.navinner .epaper-link{margin-left:5px}.hero{grid-template-columns:1fr}.lead{min-height:275px;padding:22px}.lead h2{font-size:26px}.sidecards{grid-template-columns:1fr 1fr;grid-template-rows:auto}.feature .thumb{height:95px}.feature .featurebody{padding:8px}.feature h3{font-size:14px}.quicktiles{grid-template-columns:1fr 1fr;gap:7px}.tile{padding:11px}.tile b{font-size:14px}.latest-layout{grid-template-columns:1fr 1fr}.notice-list{grid-column:1/-1}.category-strip{grid-template-columns:repeat(4,1fr);gap:7px}.category-tile .catphoto{height:75px}.category-tile strong{font-size:13px}.cards,.poemgrid{grid-template-columns:1fr 1fr}.card .visual{height:105px}.lower-grid{grid-template-columns:1fr 1fr}.epaper{grid-template-columns:100px 1fr;gap:12px}.cover{height:140px;font-size:16px}.epaper .btn{grid-column:1/-1;text-align:center}.footgrid{grid-template-columns:1fr 1fr}.home-about{align-items:flex-start;flex-direction:column}.copyright{flex-direction:column}.quick{justify-content:center}}
 @media(max-width:420px){.top-left .top-divider,.top-left .reader-line{display:none}.brand h1{font-size:22px}.brand p{font-size:11px}.sidecards{grid-template-columns:1fr}.feature{display:grid;grid-template-columns:38% 1fr}.feature .thumb{height:100%;min-height:100px}.quicktiles{grid-template-columns:1fr 1fr}.cards,.poemgrid{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}.lower-card:last-child{grid-column:auto}.category-strip{grid-template-columns:repeat(4,1fr)}.section-head h2{font-size:18px}.footgrid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none;white-space:normal;flex-wrap:wrap;padding:8px 12px;gap:8px}.ticker-window{overflow:visible}.news-ticker{flex-wrap:wrap}.ticker-pause{display:none}}
+
+/* Only the existing homepage navigation: reveal complete live-site subcategory lists. */
+.navdrop .dropmenu{min-width:250px;max-height:70vh;overflow-y:auto;overscroll-behavior:contain}
+.navdrop .dropmenu a{white-space:normal;line-height:1.55}
+.navinner .navdrop>button{height:100%}
+.drawer-category-heading{padding:13px 17px 7px;color:var(--gold);font:700 15px "Noto Serif Bengali";border-top:2px solid var(--gold)}
+.drawer-group{border-bottom:1px solid #ffffff24}
+.drawer-group summary{cursor:pointer;list-style:none;padding:12px 17px;font:600 13px "Noto Sans Bengali"}
+.drawer-group summary::-webkit-details-marker{display:none}
+.drawer-group summary:after{content:"＋";float:right;color:var(--gold)}
+.drawer-group[open] summary:after{content:"−"}
+.drawer-subitems{background:#061d35;padding:3px 0 7px 13px}
+.drawer-subitems a{display:block;padding:8px 13px;color:#f7e9c7;font-size:12px;line-height:1.5}
+.drawer-subitems a:hover{background:var(--navy2);color:var(--gold)}
+.mast-art{transition:opacity .45s ease}
 </style>
 </head>
 <body>
@@ -74,7 +89,8 @@ body.preview-dark{--cream:#111b27;--paper:#192838;--ink:#e8edf1;--muted:#b5c0ca;
  if(form)form.addEventListener('submit',function(e){e.preventDefault();var q=(input.value||'').trim();if(q)location.href='search-results-mockup.html?q='+encodeURIComponent(q);});
  var theme=document.querySelector('[data-theme-toggle]');if(theme){theme.addEventListener('click',function(){var dark=document.body.classList.toggle('preview-dark');theme.setAttribute('aria-pressed',dark?'true':'false');});}
 })();
-</script>\n<script src="homepage-mockup.js" defer></script><script src="category-data.js" defer></script><script src="shared-preview.js" defer></script>
+</script>\n<script src="homepage-category-nav.js" defer></script>
+<script src="homepage-mockup.js" defer></script><script src="category-data.js" defer></script><script src="shared-preview.js" defer></script>
 <script>
 (function(){
  const date=document.querySelector('[data-sb-date]');
