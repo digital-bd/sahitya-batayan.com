@@ -1,0 +1,56 @@
+name: Validate SEO article generation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build-share-pages.mjs"
+      - ".github/workflows/seo-validation.yml"
+      - ".github/workflows/share-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check generator syntax
+        run: node --check scripts/build-share-pages.mjs
+      - name: Generate SEO pages and sitemap
+        run: node scripts/build-share-pages.mjs
+      - name: Validate generated SEO pages and sitemap
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, readdirSync } from 'node:fs';
+          import { join } from 'node:path';
+          const site = 'https://digital-bd.github.io/sahitya-batayan.com/';
+          const xml = readFileSync('sitemap.xml', 'utf8');
+          if (!xml.startsWith('<?xml') || !xml.includes('<urlset') || !xml.includes('</urlset>')) {
+            throw new Error('Sitemap XML structure is invalid');
+          }
+          const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+          if (!urls.length || new Set(urls).size !== urls.length) throw new Error('Sitemap is empty or has duplicate URLs');
+          const pages = readdirSync('a').filter(name => name.endsWith('.html'));
+          if (!pages.length) throw new Error('No article HTML pages generated');
+          const articleUrls = urls.filter(url => url.startsWith(site + 'a/'));
+          if (articleUrls.length > pages.length) throw new Error('Sitemap lists more article URLs than available HTML files');
+          const listedFiles = new Set(articleUrls.map(url => decodeURIComponent(url.slice((site + 'a/').length))));
+          for (const url of articleUrls) {
+            const file = decodeURIComponent(url.slice((site + 'a/').length));
+            if (!pages.includes(file)) throw new Error('Sitemap target HTML file is missing: ' + file);
+            const html = readFileSync(join('a', file), 'utf8');
+            const canonical = html.match(/<link rel="canonical" href="([^"]+)">/);
+            const description = html.match(/<meta name="description" content="([^"]*)">/);
+            if (!canonical || canonical[1] !== url) throw new Error('Canonical mismatch: ' + url);
+            if (!description || description[1].length < 50) throw new Error('Missing/short meta description: ' + url);
+            if (!/<h1>[^<]+<\/h1>/.test(html)) throw new Error('Missing H1: ' + url);
+            if (!html.includes('application/ld+json') || !html.includes('"@type":"Article"')) throw new Error('Missing Article JSON-LD: ' + url);
+          }
+          console.log(`Validated ${listedFiles.size} listed article pages (${pages.length} HTML files including preserved legacy pages) and ${urls.length} sitemap URLs.`);
+          NODE
