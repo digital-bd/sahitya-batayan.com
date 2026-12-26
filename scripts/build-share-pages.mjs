@@ -50,7 +50,7 @@ function xmlEsc(value) {
 async function fetchAll() {
   const rows = [];
   for (let offset = 0; ; offset += PAGE) {
-    const query = "select=id,slug,title,seo_title,seo_description,excerpt,category,author_name,content,cover_image_url,published_at,updated_at,created_at&status=eq.published&order=published_at.desc,id.asc&limit=" + PAGE + "&offset=" + offset;
+    const query = "select=id,slug,title,seo_title,seo_description,canonical_url,excerpt,category,author_name,content,cover_image_url,published_at,updated_at,created_at&status=eq.published&order=published_at.desc,id.asc&limit=" + PAGE + "&offset=" + offset;
     const response = await fetch(SUPABASE_URL + "/rest/v1/articles?" + query, {
       headers: { apikey: KEY, Authorization: "Bearer " + KEY }
     });
