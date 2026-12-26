@@ -84,7 +84,8 @@ function canonicalFor(article, fallback) {
     const parsed = new URL(candidate);
     const site = new URL(SITE);
     if (parsed.protocol !== "https:" || parsed.origin !== site.origin ||
-        !parsed.pathname.startsWith(site.pathname)) {
+        !parsed.pathname.startsWith(site.pathname) ||
+        parsed.pathname !== new URL(fallback).pathname) {
       console.warn("অগ্রহণযোগ্য canonical_url; নিজস্ব URL ব্যবহার:", article.id);
       return fallback;
     }
@@ -171,7 +172,8 @@ function buildSitemap(articles) {
   const entries = STATIC_URLS.map((path) => "  <url><loc>" + xmlEsc(SITE + path) + "</loc></url>");
   for (const article of articles) {
     const file = safeFile(article);
-    const loc = SITE + "a/" + encodeURIComponent(file) + ".html";
+    const self = SITE + "a/" + encodeURIComponent(file) + ".html";
+    const loc = canonicalFor(article, self);
     const lastmod = validDate(article.updated_at) || validDate(article.published_at);
     entries.push("  <url><loc>" + xmlEsc(loc) + "</loc>" + (lastmod ? "<lastmod>" + lastmod + "</lastmod>" : "") + "</url>");
   }
