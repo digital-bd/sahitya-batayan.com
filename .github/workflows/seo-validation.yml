@@ -39,9 +39,11 @@ jobs:
           const pages = readdirSync('a').filter(name => name.endsWith('.html'));
           if (!pages.length) throw new Error('No article HTML pages generated');
           const articleUrls = urls.filter(url => url.startsWith(site + 'a/'));
-          if (articleUrls.length !== pages.length) throw new Error(`Sitemap has ${articleUrls.length} article URLs but ${pages.length} generated HTML pages`);
+          if (articleUrls.length > pages.length) throw new Error('Sitemap lists more article URLs than available HTML files');
+          const listedFiles = new Set(articleUrls.map(url => decodeURIComponent(url.slice((site + 'a/').length))));
           for (const url of articleUrls) {
             const file = decodeURIComponent(url.slice((site + 'a/').length));
+            if (!pages.includes(file)) throw new Error('Sitemap target HTML file is missing: ' + file);
             const html = readFileSync(join('a', file), 'utf8');
             const canonical = html.match(/<link rel="canonical" href="([^"]+)">/);
             const description = html.match(/<meta name="description" content="([^"]*)">/);
@@ -50,5 +52,5 @@ jobs:
             if (!/<h1>[^<]+<\/h1>/.test(html)) throw new Error('Missing H1: ' + url);
             if (!html.includes('application/ld+json') || !html.includes('"@type":"Article"')) throw new Error('Missing Article JSON-LD: ' + url);
           }
-          console.log(`Validated ${articleUrls.length} article pages and ${urls.length} sitemap URLs.`);
+          console.log(`Validated ${listedFiles.size} listed article pages (${pages.length} HTML files including preserved legacy pages) and ${urls.length} sitemap URLs.`);
           NODE
