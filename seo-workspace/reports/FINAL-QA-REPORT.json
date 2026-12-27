@@ -15,9 +15,10 @@
     "editorial_status_counts": {
       "DRAFT": 223,
       "KEEP_EXISTING": 7,
-      "MANUAL_REVIEW_REQUIRED": 20
+      "APPROVED": 9,
+      "MANUAL_REVIEW_REQUIRED": 11
     },
-    "manual_review_count": 20,
+    "manual_review_count": 16,
     "category_exceptions": [
       {
         "article": "শেষ বিকেলের রোদ",
@@ -37,6 +38,7 @@
     "One source title contains an invisible Unicode formatting character; the displayed title text is preserved without that invisible character.",
     "The editor-confirmed category for 'শেষ বিকেলের রোদ' is গল্প; the live database category remains কবিতা. The draft records this exception and does not modify the database.",
     "Some drafts were created from retrieved opening excerpts rather than complete article bodies; the corresponding manual-review flags and notes must be respected.",
-    "Metadata drafts are not approved for publication; no SEO values were written to Supabase or production."
+    "Metadata drafts are not approved for publication; no SEO values were written to Supabase or production.",
+    "Second manual-review batch: 4 SEO metadata records approved by the editor; one poem remains pending editorial-policy review. Approval does not constitute approval of separate fact-check or article-body corrections."
   ]
 }
