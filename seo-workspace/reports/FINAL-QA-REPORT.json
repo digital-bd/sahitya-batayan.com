@@ -13,9 +13,9 @@
     "descriptions_over_180": [],
     "descriptions_with_contact_or_url": [],
     "editorial_status_counts": {
-      "DRAFT": 8,
-      "KEEP_EXISTING": 7,
-      "APPROVED": 231,
+      "DRAFT": 0,
+      "KEEP_EXISTING": 8,
+      "APPROVED": 238,
       "MANUAL_REVIEW_REQUIRED": 3,
       "EXCLUDED_EDITORIAL_POLICY": 1
     },
@@ -59,6 +59,7 @@
     "Manual-review batch 12: all 23 remaining SEO drafts were checked against complete published source texts and approved; seven earlier approvals were retained. No source article or database row was changed.",
     "Batch 13 QA synchronization: 29 of 30 records approved after full-source review; one story remains pending because its published title and complete story text conflict. Counts synchronized to the master and batch file. No database content was changed.",
     "Batch 14: all 30 records synchronized as APPROVED after full-source review. Separate fact-check flags remain for AI medical-accuracy and Lionel Messi timeline claims; SEO copy avoids disputed specifics.",
-    "Batch 15: 29 records approved after full-source review. The school committee election news remains pending a primary confirmation. The 'মৃত্যুক্ষুধা' review's eight purported quotations require separate verification against the novel; SEO copy does not repeat them."
+    "Batch 15: 29 records approved after full-source review. The school committee election news remains pending a primary confirmation. The 'মৃত্যুক্ষুধা' review's eight purported quotations require separate verification against the novel; SEO copy does not repeat them.",
+    "Final reconciliation: master, batch-001, batch-003, batch-014, batch-015 and STATUS.md were checked against one another. All active SEO records are now classified: 238 APPROVED, 8 KEEP_EXISTING, 3 MANUAL_REVIEW_REQUIRED; one separate editorial-policy exclusion. The QA status counts are synchronized. No Supabase rows or production files were changed."
   ]
 }
