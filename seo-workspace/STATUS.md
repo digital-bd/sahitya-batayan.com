@@ -12,11 +12,11 @@ Last checked: 2026-12-27
 - SEO Descriptions under 80 characters: 0.
 - SEO Descriptions over 180 characters: 0.
 - Descriptions containing email addresses or URLs: 0.
-- Editorial status: DRAFT 223; KEEP_EXISTING 7; APPROVED 18; MANUAL_REVIEW_REQUIRED 1; EXCLUDED_EDITORIAL_POLICY 1.
+- Editorial status: DRAFT 223; KEEP_EXISTING 7; APPROVED 19; MANUAL_REVIEW_REQUIRED 0; EXCLUDED_EDITORIAL_POLICY 1.
 - Manual review batch 1 (5 records): all 5 SEO drafts approved.
 - Manual review batch 2 (5 records): 4 SEO drafts approved; 1 excluded from active SEO drafts on editorial-policy grounds.
-- Manual review batch 3 (10 records): 9 SEO drafts approved; 1 news item remains on hold pending independent confirmation of the cited organizational notice.
-- Remaining manual review queue: 1 active record.
+- Manual review batch 3 (10 records): all 10 SEO drafts approved after editor/notice-creator confirmation of the original central notice.
+- Remaining manual review queue: 0 active records.
 
 ## Deliverables
 - `MASTER-SEO-DRAFTS.json` — consolidated active metadata drafts for 249 articles.
@@ -29,7 +29,7 @@ Last checked: 2026-12-27
 - `নিশিপদ্ম`: publication history verified as a 1963 appearance in `মনোরমা`; 2024 refers to a standalone edition, not first publication. Source article body remains unchanged pending separate editing approval.
 - `করতলব খান মসজিদ`: historical metadata uses 1701–1704 and Murshid Quli Khan alias Kartalab Khan; source article's ‘first independent Nawab’ wording requires correction.
 - `রাত পোহাবার প্রশ্নটা আজও রয়ে গেছে`: verified birth date 10 June 1918 and death date 19 October 1974; correct the source article's alternative 10 July statement.
-- `বাংলাদেশ তরুণ কলাম লেখক ফোরামের তিতুমীর কলেজ শাখা` news: independent corroboration of the original notice was not found; SEO approval remains on hold pending primary evidence.
+- `বাংলাদেশ তরুণ কলাম লেখক ফোরামের তিতুমীর কলেজ শাখা` news: the editor/news preparer confirmed that they personally created the original central notice; the notice-source uncertainty was resolved by this first-party confirmation, and SEO metadata was approved.
 - `ঘরের লক্ষী মেয়ে`: description is neutral and identifies the gender-role framing as traditional values, not as universal advice.
 - `অনুতাপের অশ্রু`: full story shows child domestic labour, abuse, neglect and death; SEO description reflects the complete narrative.
 - `ক্ষমতার মুখোশ`: full story checked; description identifies it as fiction to avoid implying real-world allegations.
