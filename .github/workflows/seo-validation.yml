@@ -1,0 +1,52 @@
+name: Validate SEO article generation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build-share-pages.mjs"
+      - "scripts/test-seo-generator.mjs"
+      - "seo/approved-article-metadata.json"
+      - ".github/workflows/seo-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check generator and test syntax
+        run: |
+          node --check scripts/build-share-pages.mjs
+          node --check scripts/test-seo-generator.mjs
+      - name: Run offline SEO regression tests
+        run: node scripts/test-seo-generator.mjs
+      - name: Generate pages from live published records (read-only)
+        run: node scripts/build-share-pages.mjs
+      - name: Validate live SEO metadata reconciliation
+        run: |
+          test -s sitemap.xml
+          test -s seo-build-report.json
+          node --input-type=module <<'NODE'
+          import { readFileSync, readdirSync } from 'node:fs';
+          const report = JSON.parse(readFileSync('seo-build-report.json', 'utf8'));
+          if (report.approvedMetadata.configured !== 241 ||
+              report.approvedMetadata.applied !== 241 ||
+              report.approvedMetadata.missingIds !== 0 ||
+              report.approvedMetadata.titleMismatches !== 0) {
+            throw new Error('Approved metadata reconciliation did not pass: ' + JSON.stringify(report.approvedMetadata));
+          }
+          if (report.generatedPages < 249) throw new Error('Unexpectedly few article pages generated: ' + report.generatedPages);
+          const xml = readFileSync('sitemap.xml', 'utf8');
+          const urls = [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m => m[1]);
+          if (!urls.length || new Set(urls).size !== urls.length) throw new Error('Sitemap is empty or contains duplicate URLs');
+          const pages = readdirSync('a').filter(name => name.endsWith('.html'));
+          if (pages.length < report.generatedPages) throw new Error('Generated article pages are missing');
+          console.log('PASS: live read-only generation reconciled ' + report.approvedMetadata.applied + ' approved metadata records and generated ' + report.generatedPages + ' article pages.');
+          NODE
