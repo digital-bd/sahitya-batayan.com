@@ -13,9 +13,9 @@
     "descriptions_over_180": [],
     "descriptions_with_contact_or_url": [],
     "editorial_status_counts": {
-      "DRAFT": 120,
+      "DRAFT": 98,
       "KEEP_EXISTING": 7,
-      "APPROVED": 121,
+      "APPROVED": 143,
       "MANUAL_REVIEW_REQUIRED": 1,
       "EXCLUDED_EDITORIAL_POLICY": 1
     },
@@ -55,6 +55,7 @@
     "Manual-review batch 9, first five records: four new SEO drafts were approved after full-text checks; two previously approved records in this batch were rechecked and retained. No source article or database row was changed.",
     "Manual-review batch 9: twenty new records were checked against complete source texts and approved; previously approved entries were retained. The essay 'সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা' remains pending independent verification of quotations and bibliographic claims. No source article or database row was changed.",
     "Manual-review batch 10: all 30 SEO metadata drafts were checked against the available complete published texts and approved. The source article quoting Rabindranath Tagore's poem 'প্রাণ' contains a minor wording variant that should be corrected in a separate source-text editorial pass; its SEO description does not depend on the quotation. No source article or database row was changed.",
-    "Manual-review batch 11: all 25 previously draft records were checked against complete published source texts and approved; five earlier approvals were retained. The full 7,346-character story 'একরাত্রি' was read through its ending. No source article or database row was changed."
+    "Manual-review batch 11: all 25 previously draft records were checked against complete published source texts and approved; five earlier approvals were retained. The full 7,346-character story 'একরাত্রি' was read through its ending. No source article or database row was changed.",
+    "Manual-review batch 12: all 23 remaining SEO drafts were checked against complete published source texts and approved; seven earlier approvals were retained. No source article or database row was changed."
   ]
 }
