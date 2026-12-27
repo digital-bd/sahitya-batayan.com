@@ -8,8 +8,8 @@ Last checked: 2026-12-27
 | SEO field gap audit | Complete | 235 missing titles; 238 missing descriptions (2026-12-26 audit) |
 | Workspace branch | Complete | `seo/workspace-2026-12` |
 | Prompt and data schema | Complete | See `CLAUDE-PROMPT.md` and `templates/` |
-| Draft batches | In progress | 3 batch files; 15 Article IDs covered (15/250) |
-| Remaining SEO drafts | Pending | 235 records not yet drafted |
+| Draft batches | In progress | 5 batch files; 25 Article IDs covered (25/250) |
+| Remaining SEO drafts | Pending | 225 records not yet drafted |
 | Metadata QA report | Partial | See `reports/batch-review-001.md`; full 250-record QA not done |
 | Editorial approval | Pending | No draft is approved for publication |
 | Production implementation | Not authorized | Must remain separate; fresh permission required |
@@ -19,6 +19,15 @@ Last checked: 2026-12-27
 - `drafts/batch-001.json` — first 5 records
 - `drafts/batch-002.json` — next 5 records
 - `drafts/batch-003.json` — next 5 records
+- `drafts/batch-004.json` — next 5 records
+- `drafts/batch-005.json` — next 5 records
+
+## QA cautions
+
+- `সুতো কাটা ঘুড়ি`: old SEO title/description were unrelated; draft replaced with metadata based on the poem's kite metaphor.
+- `পোশাকের স্বাধীনতা, সংস্কারের বেড়াজাল`: previous title did not describe the article; revised draft follows the author's account of clothing norms after marriage.
+- `প্রতিহিংসার রাজনীতি`: metadata describes the poem's general anti-violence and justice message without naming political parties or events.
+- `নিত্যযাত্রী`: story's full supplied text supports the description about the accident, Suman's remorse and support for the young woman.
 
 ## QA cautions
 
