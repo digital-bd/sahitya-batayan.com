@@ -8,8 +8,8 @@ Last checked: 2026-12-27
 | SEO field gap audit | Complete | 235 missing titles; 238 missing descriptions (2026-12-26 audit) |
 | Workspace branch | Complete | `seo/workspace-2026-12` |
 | Prompt and data schema | Complete | See `CLAUDE-PROMPT.md` and `templates/` |
-| Draft batches | In progress | 5 batch files; 25 Article IDs covered (25/250) |
-| Remaining SEO drafts | Pending | 225 records not yet drafted |
+| Draft batches | In progress | 7 batch files; 35 Article IDs covered (35/250) |
+| Remaining SEO drafts | Pending | 215 records not yet drafted |
 | Metadata QA report | Partial | See `reports/batch-review-001.md`; full 250-record QA not done |
 | Editorial approval | Pending | No draft is approved for publication |
 | Production implementation | Not authorized | Must remain separate; fresh permission required |
@@ -21,6 +21,14 @@ Last checked: 2026-12-27
 - `drafts/batch-003.json` — next 5 records
 - `drafts/batch-004.json` — next 5 records
 - `drafts/batch-005.json` — next 5 records
+- `drafts/batch-006.json` — next 5 records
+- `drafts/batch-007.json` — next 5 records
+
+## QA cautions
+
+- `নারী হলো কাল সাপিনী`: content contains derogatory generalizations about women; marked `MANUAL_REVIEW_REQUIRED` for editorial policy review. SEO description reports the content neutrally without endorsing its claims.
+- `শুক্রবারে সবার ছুটি হয় না`: author `প্রবাসী` is preserved as the confirmed published name; poem discusses workers whose duties continue on weekly holidays.
+- `হেমন্তের বুক চিরে শীতের নীরব পদচারণা`: description based on retrieved article portion; final check should confirm later paragraphs do not add a major theme.
 
 ## QA cautions
 
