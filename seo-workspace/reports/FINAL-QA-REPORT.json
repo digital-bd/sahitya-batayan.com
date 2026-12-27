@@ -13,9 +13,9 @@
     "descriptions_over_180": [],
     "descriptions_with_contact_or_url": [],
     "editorial_status_counts": {
-      "DRAFT": 223,
+      "DRAFT": 218,
       "KEEP_EXISTING": 7,
-      "APPROVED": 19,
+      "APPROVED": 24,
       "MANUAL_REVIEW_REQUIRED": 0,
       "EXCLUDED_EDITORIAL_POLICY": 1
     },
@@ -46,6 +46,7 @@
     "The 'নিশিপদ্ম' publication history was verified as a 1963 appearance in the collection 'মনোরমা' and a 2024 standalone edition; the source article body still requires a separate edit.",
     "The poem 'কোথা আছো নওজোয়ান' was removed from active SEO drafts and archived with an editorial-policy rationale; the live article and database row were not deleted.",
     "The next 10 manual-review records were checked against full source text or the complete available source record; metadata approvals do not substitute for the separate source-text corrections recorded in editorial notes.",
-    "The editor/news preparer confirmed personal authorship of the original central notice for the Titumir College branch committee news; the final pending SEO metadata record was approved on that first-party confirmation. No source article or database content was changed."
+    "The editor/news preparer confirmed personal authorship of the original central notice for the Titumir College branch committee news; the final pending SEO metadata record was approved on that first-party confirmation. No source article or database content was changed.",
+    "Manual-review batch 4: five records were checked against their complete published article texts; all five SEO metadata drafts were approved. The source article bodies and database rows remain unchanged."
   ]
 }
