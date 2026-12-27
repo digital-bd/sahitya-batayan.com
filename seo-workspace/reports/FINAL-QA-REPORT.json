@@ -13,9 +13,9 @@
     "descriptions_over_180": [],
     "descriptions_with_contact_or_url": [],
     "editorial_status_counts": {
-      "DRAFT": 195,
+      "DRAFT": 180,
       "KEEP_EXISTING": 7,
-      "APPROVED": 46,
+      "APPROVED": 61,
       "MANUAL_REVIEW_REQUIRED": 1,
       "EXCLUDED_EDITORIAL_POLICY": 1
     },
@@ -52,6 +52,7 @@
     "Manual-review batch 6: five complete published poems were checked against source text; all five SEO drafts were approved. No source article or database row was changed.",
     "Manual-review batch 7: four new SEO drafts were checked against complete published texts and approved; the previously editor-approved 'নারী হলো কাল সাপিনী' record remains approved with critical, non-endorsing description. No source article or database row was changed.",
     "Manual-review batch 8: four records were approved after full-text checks. The essay 'সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা' remains MANUAL_REVIEW_REQUIRED because direct quotations, cited works, page references and secondary-source attributions need independent source verification; metadata approval is withheld.",
-    "Manual-review batch 9, first five records: four new SEO drafts were approved after full-text checks; two previously approved records in this batch were rechecked and retained. No source article or database row was changed."
+    "Manual-review batch 9, first five records: four new SEO drafts were approved after full-text checks; two previously approved records in this batch were rechecked and retained. No source article or database row was changed.",
+    "Manual-review batch 9: twenty new records were checked against complete source texts and approved; previously approved entries were retained. The essay 'সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা' remains pending independent verification of quotations and bibliographic claims. No source article or database row was changed."
   ]
 }
