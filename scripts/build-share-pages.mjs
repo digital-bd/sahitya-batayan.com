@@ -101,7 +101,7 @@ function canonicalFor(article, fallback) {
 }
 
 function normalizeSourceTitle(value) {
-  return String(value ?? "").replace(/\\p{Cf}/gu, "").normalize("NFC").replace(/\\s+/g, " ").trim();
+  return String(value ?? "").replace(/\p{Cf}/gu, "").normalize("NFC").replace(/\s+/g, " ").trim();
 }
 function graphemeLength(value) {
   return [...seg.segment(String(value ?? ""))].length;
@@ -187,7 +187,7 @@ function pageHtml(article) {
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
     url: canonical,
     isAccessibleForFree: true,
-    isAccessibleForFree: true,
+
     ...(published ? { datePublished: published } : {}),
     ...(modified ? { dateModified: modified } : {}),
     ...(article.category ? { articleSection: String(article.category) } : {})
@@ -269,6 +269,6 @@ const report = {
   approvedMetadata: reconciliation,
   liveRows: articles.length
 };
-if (SEO_REPORT_PATH) writeFileSync(SEO_REPORT_PATH, JSON.stringify(report, null, 2) + "\\n", "utf8");
+if (SEO_REPORT_PATH) writeFileSync(SEO_REPORT_PATH, JSON.stringify(report, null, 2), "utf8");
 console.log("SEO পাতা তৈরি/হালনাগাদ:", generated.length, "| approved metadata applied:", reconciliation.applied,
   "| normalized title matches:", reconciliation.normalizedTitleMatches, "| পুরোনো URL ফাইল মোছা হয়নি | sitemap.xml হালনাগাদ");
