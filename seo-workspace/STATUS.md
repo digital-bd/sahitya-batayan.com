@@ -8,8 +8,8 @@ Last checked: 2026-12-27
 | SEO field gap audit | Complete | 235 missing titles; 238 missing descriptions (2026-12-26 audit) |
 | Workspace branch | Complete | `seo/workspace-2026-12` |
 | Prompt and data schema | Complete | See `CLAUDE-PROMPT.md` and `templates/` |
-| Draft batches | In progress | 7 batch files; 35 Article IDs covered (35/250) |
-| Remaining SEO drafts | Pending | 215 records not yet drafted |
+| Draft batches | In progress | 8 batch files; 40 Article IDs covered (40/250) |
+| Remaining SEO drafts | Pending | 210 records not yet drafted |
 | Metadata QA report | Partial | See `reports/batch-review-001.md`; full 250-record QA not done |
 | Editorial approval | Pending | No draft is approved for publication |
 | Production implementation | Not authorized | Must remain separate; fresh permission required |
@@ -23,6 +23,12 @@ Last checked: 2026-12-27
 - `drafts/batch-005.json` — next 5 records
 - `drafts/batch-006.json` — next 5 records
 - `drafts/batch-007.json` — next 5 records
+- `drafts/batch-008.json` — records 36–40
+
+## QA cautions
+
+- `সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা।`: long critical essay; only the retrieved portion was used for metadata, and cited quotations/bibliography need full-text fact-checking before publication.
+- `আমি তো মানুষ নই`: poem uses a first-person caricature of an exploitative wealthy person; metadata identifies it as satire and does not attribute the speaker's views directly to the author.
 
 ## QA cautions
 
