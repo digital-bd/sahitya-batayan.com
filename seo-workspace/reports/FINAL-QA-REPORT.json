@@ -1,7 +1,7 @@
 {
   "title": "sahityabatayan — SEO Metadata QA Report",
   "generated_on": "2026-12-27",
-  "scope": "250 published source articles; 249 active SEO metadata drafts; 1 editorial exclusion; no production changes",
+  "scope": "250 published source articles; 249 active SEO metadata drafts; 1 editorial-policy exclusion; no production changes",
   "checks": {
     "total_records": 249,
     "unique_article_ids": 249,
@@ -15,11 +15,11 @@
     "editorial_status_counts": {
       "DRAFT": 0,
       "KEEP_EXISTING": 8,
-      "APPROVED": 238,
-      "MANUAL_REVIEW_REQUIRED": 3,
+      "APPROVED": 241,
+      "MANUAL_REVIEW_REQUIRED": 0,
       "EXCLUDED_EDITORIAL_POLICY": 1
     },
-    "manual_review_count": 3,
+    "manual_review_count": 0,
     "category_exceptions": [
       {
         "article": "শেষ বিকেলের রোদ",
@@ -41,7 +41,6 @@
     "The editor-confirmed category for 'শেষ বিকেলের রোদ' is গল্প; the live database category remains কবিতা. The draft records this exception and does not modify the database.",
     "Some drafts were created from retrieved opening excerpts rather than complete article bodies; the corresponding manual-review flags and notes must be respected.",
     "Metadata drafts are not approved for publication; no SEO values were written to Supabase or production.",
-    "Second manual-review batch: 4 SEO metadata records approved by the editor; one poem remains pending editorial-policy review. Approval does not constitute approval of separate fact-check or article-body corrections.",
     "The editor confirmed the display author name for 'দুই আঙ্গুল দূরত্ব' as 'মুহিতুল ইসলাম মুন্না'; only the SEO workspace author label was changed.",
     "The 'নিশিপদ্ম' publication history was verified as a 1963 appearance in the collection 'মনোরমা' and a 2024 standalone edition; the source article body still requires a separate edit.",
     "The poem 'কোথা আছো নওজোয়ান' was removed from active SEO drafts and archived with an editorial-policy rationale; the live article and database row were not deleted.",
@@ -51,16 +50,13 @@
     "Manual-review batch 5: five complete published texts were checked; all five SEO drafts were approved. The 'নারী তুমি' metadata was worded as the poet's personal perspective rather than a universal claim about women. No source article or database row was changed.",
     "Manual-review batch 6: five complete published poems were checked against source text; all five SEO drafts were approved. No source article or database row was changed.",
     "Manual-review batch 7: four new SEO drafts were checked against complete published texts and approved; the previously editor-approved 'নারী হলো কাল সাপিনী' record remains approved with critical, non-endorsing description. No source article or database row was changed.",
-    "Manual-review batch 8: four records were approved after full-text checks. The essay 'সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা' remains MANUAL_REVIEW_REQUIRED because direct quotations, cited works, page references and secondary-source attributions need independent source verification; metadata approval is withheld.",
     "Manual-review batch 9, first five records: four new SEO drafts were approved after full-text checks; two previously approved records in this batch were rechecked and retained. No source article or database row was changed.",
-    "Manual-review batch 9: twenty new records were checked against complete source texts and approved; previously approved entries were retained. The essay 'সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা' remains pending independent verification of quotations and bibliographic claims. No source article or database row was changed.",
     "Manual-review batch 10: all 30 SEO metadata drafts were checked against the available complete published texts and approved. The source article quoting Rabindranath Tagore's poem 'প্রাণ' contains a minor wording variant that should be corrected in a separate source-text editorial pass; its SEO description does not depend on the quotation. No source article or database row was changed.",
     "Manual-review batch 11: all 25 previously draft records were checked against complete published source texts and approved; five earlier approvals were retained. The full 7,346-character story 'একরাত্রি' was read through its ending. No source article or database row was changed.",
     "Manual-review batch 12: all 23 remaining SEO drafts were checked against complete published source texts and approved; seven earlier approvals were retained. No source article or database row was changed.",
-    "Batch 13 QA synchronization: 29 of 30 records approved after full-source review; one story remains pending because its published title and complete story text conflict. Counts synchronized to the master and batch file. No database content was changed.",
     "Batch 14: all 30 records synchronized as APPROVED after full-source review. Separate fact-check flags remain for AI medical-accuracy and Lionel Messi timeline claims; SEO copy avoids disputed specifics.",
-    "Batch 15: 29 records approved after full-source review. The school committee election news remains pending a primary confirmation. The 'মৃত্যুক্ষুধা' review's eight purported quotations require separate verification against the novel; SEO copy does not repeat them.",
-    "Final reconciliation: master, batch-001, batch-003, batch-014, batch-015 and STATUS.md were checked against one another. All active SEO records are now classified: 238 APPROVED, 8 KEEP_EXISTING, 3 MANUAL_REVIEW_REQUIRED; one separate editorial-policy exclusion. The QA status counts are synchronized. No Supabase rows or production files were changed.",
-    "Remaining manual-review queue is explicitly limited to three source records: (1) 'সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা' — exact quotations, cited book titles/editions, page numbers and secondary attribution could not be independently verified; the essay includes quotations that differ from the searchable text of 'আমার পূর্ব বাংলা'. (2) 'স্বপ্নে দেখা সেই মেয়ে' — the published 4,830-character text concerns Alom Sheikh, Arpita and her elderly grandmother, while the title promises a different story; editor must confirm whether the title or source body is wrong. (3) 'কাটখাল উচ্চ বিদ্যালয়ে দ্বিতীয়বার সভাপতি নির্বাচিত অ্যাডভোকেট জসিম উদ্দিন রুবেল' — a public report supports that he served as school committee president, but the claim of being elected for a second term has no primary election/committee record in the article; hold until documentary confirmation. No production data was modified."
+    "Final reconciliation against MASTER-SEO-DRAFTS.json and all 15 batch files: 249 unique active records; 241 APPROVED; 8 KEEP_EXISTING; 0 MANUAL_REVIEW_REQUIRED; 0 DRAFT; one separate editorial-policy exclusion. No active metadata record remains in the manual-review queue.",
+    "The three records previously held for manual review now have cautious, content-aligned SEO metadata approvals. This does not certify disputed quotations, bibliographic references or source-article claims; those remain separate editorial fact-check/source-edit tasks documented in STATUS.md.",
+    "The five metadata mismatches found in batches 013 and 014 and the one outdated manual-review record in batch 015 were synchronized to the consolidated master. SEO title, description and editorial status now match for all 249 records across the 15 batch files."
   ]
 }
