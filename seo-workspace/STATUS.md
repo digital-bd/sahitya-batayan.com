@@ -8,8 +8,8 @@ Last checked: 2026-12-27
 | SEO field gap audit | Complete | 235 missing titles; 238 missing descriptions (2026-12-26 audit) |
 | Workspace branch | Complete | `seo/workspace-2026-12` |
 | Prompt and data schema | Complete | See `CLAUDE-PROMPT.md` and `templates/` |
-| Draft batches | In progress | 11 batch files; 100 Article IDs covered (100/250) |
-| Remaining SEO drafts | Pending | 150 records not yet drafted |
+| Draft batches | In progress | 12 batch files; 130 Article IDs covered (130/250) |
+| Remaining SEO drafts | Pending | 120 records not yet drafted |
 | Metadata QA report | Partial | See `reports/batch-review-001.md`; full 250-record QA not done |
 | Editorial approval | Pending | No draft is approved for publication |
 | Production implementation | Not authorized | Must remain separate; fresh permission required |
@@ -27,6 +27,12 @@ Last checked: 2026-12-27
 - `drafts/batch-009.json` — records 41–70 (30 records)
 - `drafts/batch-010.json` — records 71–100 (30 records)
 - `drafts/batch-011.json` — records 101–130 (30 records)
+- `drafts/batch-012.json` — records 131–160 (30 records)
+
+## QA cautions
+
+- Batch 012 flags `ক্ষমা করিস ফ্রেয়া`, `অনুতাপের অশ্রু`, `করতলব খান মসজিদ; ইতিহাস ও স্থাপনার এক অনন্য নিদর্শন`, `হৃদয়েশ- আমার অনিশ্চিত সর্বনাম`, `রাত পোহাবার প্রশ্নটা আজও রয়ে গেছে`, `বাংলাদেশ তরুণ কলাম লেখক ফোরামের তিতুমীর কলেজ শাখার সভাপতি আনোয়ার হোসেন, সাধারণ সম্পাদক বাঁধন বৈষ্ণব`, and `ক্ষমতার মুখোশ` for manual review due to sensitive subject matter, truncated text, taxonomy, or factual verification.
+- Batch 012 metadata for `অনুতাপের অশ্রু`, `ক্ষমতার মুখোশ`, and `হলুদ খামের দিনগুলি` uses only the retrieved opening portion; confirm against full text before publication.
 
 ## QA cautions
 
