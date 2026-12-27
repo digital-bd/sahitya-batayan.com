@@ -22,10 +22,10 @@ Last checked: 2026-12-27
 
 ## QA cautions
 
-- `শেষ বিকেলের রোদ`: database category is `কবিতা`, but the retrieved content is prose/story. Marked `MANUAL_REVIEW_REQUIRED`.
+- `শেষ বিকেলের রোদ`: editor confirmed correct category is `গল্প`; workspace draft reflects this while preserving original database category as `source_category` for traceability.
 - `ইস্ফাহান ভ্রমণ...` and `লাইলী ও সজলের গল্প`: retrieved content excerpts were truncated by query/output limits; their metadata must be checked against full content before approval.
 - `শেষ আলিঙ্গন টুকু পাইনি`: existing SEO title is unrelated to the article and needs replacement.
-- `নারীর কণ্ঠে বজ্রনির্ঘোষ`: author field is `প্রবাসী`; identity was not inferred.
+- `নারীর কণ্ঠে বজ্রনির্ঘোষ`: editor confirmed `প্রবাসী` is the author's published name; draft note updated.
 
 ## Safety boundary
 
