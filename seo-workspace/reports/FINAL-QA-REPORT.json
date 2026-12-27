@@ -8,11 +8,27 @@
     "duplicate_article_ids": [],
     "missing_required_fields": [],
     "duplicate_seo_titles": [],
-    "titles_over_70": [],
+    "titles_over_70": [
+      {
+        "article": "কাটখাল উচ্চ বিদ্যালয়ে দ্বিতীয়বার সভাপতি নির্বাচিত অ্যাডভোকেট জসিম উদ্দিন রুবেল",
+        "length": 73
+      }
+    ],
     "descriptions_under_80": [],
-    "descriptions_over_180": [],
+    "descriptions_over_180": [
+      {
+        "article": "কাটখাল উচ্চ বিদ্যালয়ে দ্বিতীয়বার সভাপতি নির্বাচিত অ্যাডভোকেট জসিম উদ্দিন রুবেল",
+        "length": 213
+      }
+    ],
     "descriptions_with_contact_or_url": [],
-    "category_or_source_category_notes": [
+    "editorial_status_counts": {
+      "DRAFT": 223,
+      "KEEP_EXISTING": 7,
+      "MANUAL_REVIEW_REQUIRED": 20
+    },
+    "manual_review_count": 20,
+    "category_exceptions": [
       {
         "article": "শেষ বিকেলের রোদ",
         "db_category": "কবিতা",
@@ -22,14 +38,14 @@
   },
   "length_statistics": {
     "title_min": 36,
-    "title_max": 67,
+    "title_max": 73,
     "description_min": 95,
-    "description_max": 175
+    "description_max": 213
   },
   "important_limitations": [
-    "Exact live DB comparison identified one Article ID typo in batch 014; it has been corrected.",
-    "The editor-confirmed category for 'শেষ বিকেলের রোদ' is গল্প, while the DB category remains কবিতা; exception documented.",
-    "Some drafts were written from retrieved opening excerpts rather than complete article bodies. Review notes and manual-review flags must be respected.",
-    "All records are drafts; no SEO values were written to Supabase or production."
+    "One Article ID discrepancy in batch 014 was detected during read-only database reconciliation and corrected.",
+    "The editor-confirmed category for 'শেষ বিকেলের রোদ' is গল্প; the live database category remains কবিতা. The draft records this exception and does not modify the database.",
+    "Some drafts were created from retrieved opening excerpts rather than complete article bodies; the corresponding manual-review flags and notes must be respected.",
+    "Metadata drafts are not approved for publication; no SEO values were written to Supabase or production."
   ]
 }
