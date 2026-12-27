@@ -28,7 +28,7 @@ jobs:
       - name: Run offline SEO regression tests
         run: node scripts/test-seo-generator.mjs
       - name: Generate pages from live published records (read-only)
-        run: node scripts/build-share-pages.mjs
+        run: SEO_REPORT_PATH=seo-build-report.json node scripts/build-share-pages.mjs
       - name: Validate live SEO metadata reconciliation
         run: |
           test -s sitemap.xml
@@ -44,7 +44,7 @@ jobs:
           }
           if (report.generatedPages < 249) throw new Error('Unexpectedly few article pages generated: ' + report.generatedPages);
           const xml = readFileSync('sitemap.xml', 'utf8');
-          const urls = [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m => m[1]);
+          const urls = [...xml.matchAll(/<loc>(.*?)<[/]loc>/g)].map(m => m[1]);
           if (!urls.length || new Set(urls).size !== urls.length) throw new Error('Sitemap is empty or contains duplicate URLs');
           const pages = readdirSync('a').filter(name => name.endsWith('.html'));
           if (pages.length < report.generatedPages) throw new Error('Generated article pages are missing');
