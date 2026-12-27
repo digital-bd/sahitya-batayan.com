@@ -139,7 +139,7 @@
 - ক্লাসিক কর্নার ও বই: Wikisource URL validation, source/verification fields, author death year, first publication year, posthumous flag এবং মূল Admin-এর আনুমানিক ৬০ বছরের copyright guard অনুসারে validation। বইয়ের ক্ষেত্রে পড়ার/EPUB/কেনার অন্তত একটি লিংক প্রয়োজন; free PDF/EPUB publish করলে verification ও copyright guard প্রযোজ্য। আইনি নিশ্চয়তা নয়।
 - মন্তব্য: pending/approved/rejected filter, approve/reject/reply demo; কোনো email field বা email display নেই। লেখক ব্যবস্থাপনা read-only search/detail; সম্পাদক ব্যবস্থাপনায় sample-user lookup, permission selection, add/remove; Delete permission কোনো editor-কে দেওয়া হয় না।
 - সব পরিবর্তন শুধু sessionStorage-এ; কোনো Supabase, auth, live upload, API বা production action নেই। Admin-only তিনটি ট্যাবের marker অক্ষুণ্ণ।
-- Source QA পুনরায়: JS syntax parse PASS; ১১/১১ tab-panel mapping; ০ placeholder; ০ duplicate ID; noindex,nofollow; demo JS-এ Supabase/API/fetch call নেই; ad placements, SEO fields, book copyright metadata যাচাই করা হয়েছে। GitHub compare-এ পরিবর্তিত ২২টি ফাইলই preview/-এর ভেতরে; production admin.html blob SHA অপরিবর্তিত।
+- Source QA পুনরায়: JS syntax parse PASS; ১১/১১ tab-panel mapping; ০ placeholder; ০ duplicate ID; noindex,nofollow; demo JS-এ Supabase/API/fetch call নেই; ad placements, SEO fields, book copyright metadata যাচাই করা হয়েছে। ওই পর্যায়ের compare snapshot-এ ২২টি preview file পরিবর্তিত ছিল; production admin.html blob SHA অপরিবর্তিত।
 - **বাকি QA:** real browser rendering, mobile viewport/touch, keyboard/screen-reader, print এবং end-to-end browser interactions বাস্তবে চালানো হয়নি। তাই code/static checks সফল হলেও Phase 6-কে পূর্ণ Browser QA Passed বলা যাবে না।
 
 - Admin image fields: article cover, notice image, advertisement image and book cover now accept direct local image selection as well as the existing URL option; e-paper cover selection has an in-browser preview. Selected image names and local previews are UI-only. No binary file is uploaded to Supabase/Storage or persisted as a real asset.
@@ -174,3 +174,7 @@
 - [ ] Screen-reader/keyboard accessibility এবং multi-tab/session behavior।
 
 **সতর্কতা:** এই repository connector-এর মাধ্যমে source inspection ও Git commit করা যায়, কিন্তু এই কাজের পরিবেশে branch preview-কে বাস্তব browser-এ render করে viewport screenshot, touch interaction, print dialog বা screen-reader test চালানোর browser-control সুবিধা নেই। তাই source-level QA-কে PASS বলা যায়; real-browser QA-কে PASS বলা যাবে না। Mockup-কে পূর্ণ QA-passed বা Production-ready হিসেবে চিহ্নিত করা হয়নি। Browser QA সম্পন্ন না হওয়া পর্যন্ত এটি preview/design-complete candidate হিসেবেই থাকবে।
+
+
+### Branch history note
+বর্তমান `main...redesign/homepage-mockup` compare-এ preview-এর বাইরের কিছু root-page পরিবর্তনও দেখা যায়; সেগুলো আগের অনুমোদিত LinkedIn link/icon কাজের branch history। এই mockup-completion কাজের দুইটি commit কেবল `preview/README-TESTING.md` এবং `preview/homepage-mockup.html`-এ হয়েছে। এই কাজের অংশ হিসেবে root page, `main` বা Production-এ কোনো পরিবর্তন করা হয়নি।
