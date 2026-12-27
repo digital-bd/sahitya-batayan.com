@@ -50,7 +50,7 @@ function xmlEsc(value) {
 async function fetchAll() {
   const rows = [];
   for (let offset = 0; ; offset += PAGE) {
-    const query = "select=id,slug,title,seo_title,seo_description,excerpt,category,author_name,content,cover_image_url,published_at,updated_at,created_at&status=eq.published&order=published_at.desc,id.asc&limit=" + PAGE + "&offset=" + offset;
+    const query = "select=id,slug,title,seo_title,seo_description,canonical_url,excerpt,category,author_name,content,cover_image_url,published_at,updated_at,created_at&status=eq.published&order=published_at.desc,id.asc&limit=" + PAGE + "&offset=" + offset;
     const response = await fetch(SUPABASE_URL + "/rest/v1/articles?" + query, {
       headers: { apikey: KEY, Authorization: "Bearer " + KEY }
     });
@@ -63,16 +63,59 @@ async function fetchAll() {
   }
   return rows;
 }
+function plainText(value) {
+  return String(value ?? "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function canonicalFor(article, fallback) {
+  const candidate = String(article.canonical_url || "").trim();
+  if (!candidate) return fallback;
+  try {
+    const parsed = new URL(candidate);
+    const site = new URL(SITE);
+    if (parsed.protocol !== "https:" || parsed.origin !== site.origin ||
+        !parsed.pathname.startsWith(site.pathname) ||
+        parsed.pathname !== new URL(fallback).pathname) {
+      console.warn("অগ্রহণযোগ্য canonical_url; নিজস্ব URL ব্যবহার:", article.id);
+      return fallback;
+    }
+    parsed.search = "";
+    parsed.hash = "";
+    return parsed.href;
+  } catch {
+    console.warn("অবৈধ canonical_url; নিজস্ব URL ব্যবহার:", article.id);
+    return fallback;
+  }
+}
+
 function pageHtml(article) {
   const title = String(article.seo_title || article.title || "সাহিত্য বাতায়ন").replace(/\s+/g, " ").trim();
   const originalTitle = String(article.title || title).replace(/\s+/g, " ").trim();
   const author = String(article.author_name || "সাহিত্য বাতায়ন").replace(/\s+/g, " ").trim();
   const content = String(article.content || "").trim();
   const plain = content.replace(/\s+/g, " ").trim();
-  const description = String(article.seo_description || article.excerpt || cut(plain, 180)).replace(/\s+/g, " ").trim();
+  const seoDescription = plainText(article.seo_description);
+  const excerptText = plainText(article.excerpt);
+  const bodyText = plainText(plain);
+  // Contact details/social links in legacy excerpts are not useful search snippets.
+  const descriptionSource = seoDescription.length >= 50 ? seoDescription
+    : excerptText.length >= 50 ? excerptText : bodyText;
+  const description = cut(descriptionSource || originalTitle, 160).replace(/\s+/g, " ").trim();
+  if (description.length < 50) console.warn("SEO description সংক্ষিপ্ত; সম্পাদকীয় পর্যালোচনা প্রয়োজন:", article.id);
   const image = safeImage(article.cover_image_url);
   const file = safeFile(article);
   const self = SITE + "a/" + encodeURIComponent(file) + ".html";
+  const canonical = canonicalFor(article, self);
   const target = SITE + "index.html#article-" + encodeURIComponent(article.slug || article.id);
   const published = validDate(article.published_at || article.created_at);
   const modified = validDate(article.updated_at) || published;
@@ -80,13 +123,16 @@ function pageHtml(article) {
     .map((p) => "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>").join("\n");
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": "Article",
+    inLanguage: "bn",
     headline: originalTitle,
     description,
     image: [image],
     author: { "@type": "Person", name: author },
     publisher: { "@type": "Organization", name: "সাহিত্য বাতায়ন", email: "sahityabatayan@gmail.com" },
-    mainEntityOfPage: { "@type": "WebPage", "@id": self },
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    url: canonical,
+    isAccessibleForFree: true,
     ...(published ? { datePublished: published } : {}),
     ...(modified ? { dateModified: modified } : {}),
     ...(article.category ? { articleSection: String(article.category) } : {})
@@ -100,12 +146,13 @@ function pageHtml(article) {
 <title>${esc(title)} | সাহিত্য বাতায়ন</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="${esc(self)}">
+<link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="সাহিত্য বাতায়ন"><meta property="og:locale" content="bn_BD">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${esc(self)}"><meta property="og:image" content="${esc(image)}"><meta property="og:image:secure_url" content="${esc(image)}">
+<meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(image)}"><meta property="og:image:secure_url" content="${esc(image)}">
 <meta property="og:image:alt" content="${esc(originalTitle)}">
 ${published ? `<meta property="article:published_time" content="${published}">\n` : ""}${article.category ? `<meta property="article:section" content="${esc(article.category)}">\n` : ""}
+${modified ? `<meta property="article:modified_time" content="${modified}">\n` : ""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
 <script type="application/ld+json">${json}</script>
 <style>body{max-width:850px;margin:32px auto;padding:0 18px;font-family:system-ui,'Noto Sans Bengali',sans-serif;line-height:1.9;color:#20242b}header,footer{border-bottom:1px solid #ddd;padding:12px 0;color:#555}h1{line-height:1.5}article{font-size:18px;white-space:normal}article p{margin:0 0 1.2em}img{max-width:100%;height:auto}a{color:#164c83}</style>
@@ -125,7 +172,8 @@ function buildSitemap(articles) {
   const entries = STATIC_URLS.map((path) => "  <url><loc>" + xmlEsc(SITE + path) + "</loc></url>");
   for (const article of articles) {
     const file = safeFile(article);
-    const loc = SITE + "a/" + encodeURIComponent(file) + ".html";
+    const self = SITE + "a/" + encodeURIComponent(file) + ".html";
+    const loc = canonicalFor(article, self);
     const lastmod = validDate(article.updated_at) || validDate(article.published_at);
     entries.push("  <url><loc>" + xmlEsc(loc) + "</loc>" + (lastmod ? "<lastmod>" + lastmod + "</lastmod>" : "") + "</url>");
   }
