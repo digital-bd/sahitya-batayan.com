@@ -12,11 +12,11 @@ Last checked: 2026-12-27
 - SEO Descriptions under 80 characters: 0.
 - SEO Descriptions over 180 characters: 0.
 - Descriptions containing email addresses or URLs: 0.
-- Editorial status: DRAFT 68; KEEP_EXISTING 7; APPROVED 172; MANUAL_REVIEW_REQUIRED 2; EXCLUDED_EDITORIAL_POLICY 1.
+- Editorial status: DRAFT 8; KEEP_EXISTING 7; APPROVED 231; MANUAL_REVIEW_REQUIRED 3; EXCLUDED_EDITORIAL_POLICY 1.
 - Manual review batch 1 (5 records): all 5 SEO drafts approved.
 - Manual review batch 2 (5 records): 4 SEO drafts approved; 1 excluded from active SEO drafts on editorial-policy grounds.
 - Manual review batch 3 (10 records): all 10 SEO drafts approved after editor/notice-creator confirmation of the original central notice.
-- Remaining manual review queue: 2 active records (essay source/quotation verification; one story title/content mismatch). Next editorial QA batch: batch-014.
+- Remaining manual review queue: 3 active records (essay quotation/source verification; one story title/content mismatch; one school committee election primary-source check). Next editorial QA batch: none; all 15 source batches have been reviewed.
 
 - Manual review batch 4 (5 records): all 5 SEO drafts checked against complete source texts and approved.
 - Manual review batch 5 (5 records): all 5 SEO drafts checked against complete source texts and approved; wording for `নারী তুমি` explicitly frames the gendered viewpoint as the poet's perspective.
@@ -29,6 +29,8 @@ Last checked: 2026-12-27
 - Manual review batch 12 (30 records): all 23 remaining SEO drafts checked against complete source texts and approved; seven earlier approvals retained.
 
 - Manual review batch 13 (30 records): 29 records checked against complete source texts and approved; `স্বপ্নে দেখা সেই মেয়ে` remains on hold because its title and full story text do not align.
+- Manual review batch 14 (30 records): all 30 records checked against complete source texts and approved; `ভুল বসন্ত` metadata revised to reflect its full narrative.
+- Manual review batch 15 (30 records): 29 records checked against complete source texts and approved; the school committee election news remains pending primary confirmation.
 
 ## Deliverables
 - `MASTER-SEO-DRAFTS.json` — consolidated active metadata drafts for 249 articles.
