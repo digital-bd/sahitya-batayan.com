@@ -15,11 +15,11 @@
     "editorial_status_counts": {
       "DRAFT": 223,
       "KEEP_EXISTING": 7,
-      "APPROVED": 18,
-      "MANUAL_REVIEW_REQUIRED": 1,
+      "APPROVED": 19,
+      "MANUAL_REVIEW_REQUIRED": 0,
       "EXCLUDED_EDITORIAL_POLICY": 1
     },
-    "manual_review_count": 1,
+    "manual_review_count": 0,
     "category_exceptions": [
       {
         "article": "শেষ বিকেলের রোদ",
@@ -46,6 +46,6 @@
     "The 'নিশিপদ্ম' publication history was verified as a 1963 appearance in the collection 'মনোরমা' and a 2024 standalone edition; the source article body still requires a separate edit.",
     "The poem 'কোথা আছো নওজোয়ান' was removed from active SEO drafts and archived with an editorial-policy rationale; the live article and database row were not deleted.",
     "The next 10 manual-review records were checked against full source text or the complete available source record; metadata approvals do not substitute for the separate source-text corrections recorded in editorial notes.",
-    "The student-organization office-holder news item remains pending; the cited central notice could not be independently corroborated from an accessible primary source."
+    "The editor/news preparer confirmed personal authorship of the original central notice for the Titumir College branch committee news; the final pending SEO metadata record was approved on that first-party confirmation. No source article or database content was changed."
   ]
 }
