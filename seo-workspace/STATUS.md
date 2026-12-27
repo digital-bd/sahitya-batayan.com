@@ -12,11 +12,13 @@ Last checked: 2026-12-27
 - SEO Descriptions under 80 characters: 0.
 - SEO Descriptions over 180 characters: 0.
 - Descriptions containing email addresses or URLs: 0.
-- Editorial status: DRAFT 223; KEEP_EXISTING 7; APPROVED 19; MANUAL_REVIEW_REQUIRED 0; EXCLUDED_EDITORIAL_POLICY 1.
+- Editorial status: DRAFT 218; KEEP_EXISTING 7; APPROVED 24; MANUAL_REVIEW_REQUIRED 0; EXCLUDED_EDITORIAL_POLICY 1.
 - Manual review batch 1 (5 records): all 5 SEO drafts approved.
 - Manual review batch 2 (5 records): 4 SEO drafts approved; 1 excluded from active SEO drafts on editorial-policy grounds.
 - Manual review batch 3 (10 records): all 10 SEO drafts approved after editor/notice-creator confirmation of the original central notice.
-- Remaining manual review queue: 0 active records.
+- Remaining manual review queue: 0 active records. Next editorial QA batch: batch-005.
+
+- Manual review batch 4 (5 records): all 5 SEO drafts checked against complete source texts and approved.
 
 ## Deliverables
 - `MASTER-SEO-DRAFTS.json` — consolidated active metadata drafts for 249 articles.
