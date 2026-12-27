@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "source_record_count": 250,
+  "records": [
+    {
+      "id": "SOURCE_ARTICLE_UUID",
+      "original_title": "মূল শিরোনাম",
+      "category": "কবিতা",
+      "author_name": "লেখকের নাম",
+      "seo_title": "",
+      "seo_description": "",
+      "existing_seo_title": null,
+      "existing_seo_description": null,
+      "title_char_count": 0,
+      "description_char_count": 0,
+      "editorial_status": "MANUAL_REVIEW_REQUIRED",
+      "review_note": "উৎস কনটেন্ট না দেখে কোনো metadata তৈরি বা অনুমোদন করা যাবে না।"
+    }
+  ]
+}
