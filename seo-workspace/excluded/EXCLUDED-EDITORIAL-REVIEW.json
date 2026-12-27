@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "project": "sahityabatayan",
+  "purpose": "Editorial exclusion log; excluded from active SEO metadata workspace only. The published source article remains unchanged.",
+  "records": [
+    {
+      "id": "f24e49b3-f828-4bc8-9a44-a0d0350eecf3",
+      "original_title": "কোথা আছো নওজোয়ান",
+      "category": "কবিতা",
+      "author_name": "প্রহ্লাদ কুমার প্রভাস (pk)",
+      "previous_seo_title": "কোথা আছো নওজোয়ান: সত্য, প্রতিবাদ ও তরুণদের জাগরণের কবিতা",
+      "previous_seo_description": "সত্যের পক্ষে দাঁড়ানো, অন্যায়ের প্রতিবাদ ও সমাজের অসংগতি দূর করতে তরুণদের জাগ্রত হওয়ার আহ্বান জানিয়েছেন প্রহ্লাদ কুমার প্রভাস তাঁর কবিতায়।",
+      "exclusion_status": "EXCLUDED_EDITORIAL_POLICY",
+      "reason": "পূর্ণ কবিতায় তরুণদের উদ্দেশে সহিংসতার আহ্বান এবং ধর্মবিশ্বাস/ধর্মীয় প্রতীককে অবমাননাকরভাবে উপস্থাপনের অংশ রয়েছে। সাহিত্যিক প্রতিবাদ গ্রহণযোগ্য হলেও সহিংসতা ও ধর্মবিদ্বেষী বক্তব্যকে উৎসাহিত বা স্বাভাবিক করে এমন পাঠকে সম্পাদকীয়ভাবে প্রকাশযোগ্য ধরা হয়নি।",
+      "scope_note": "শুধু SEO Workspace-এর সক্রিয় তালিকা থেকে বাদ। লাইভ ওয়েবসাইট বা Supabase থেকে মুছে ফেলা হয়নি; সেজন্য পৃথক অনুমোদন প্রয়োজন।"
+    }
+  ]
+}
