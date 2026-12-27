@@ -6,6 +6,10 @@ import { spawnSync } from "node:child_process";
 const root = process.cwd();
 const metadataPath = resolve("seo/approved-article-metadata.json");
 const metadata = JSON.parse(readFileSync(metadataPath, "utf8"));
+const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return entities[ch];
+});
 const temp = mkdtempSync(join(tmpdir(), "sahityabatayan-seo-"));
 try {
   const articles = metadata.records.map((item, index) => ({
@@ -46,8 +50,8 @@ try {
   if (files.length !== articles.length) throw new Error("Expected " + articles.length + " pages; found " + files.length);
   for (const item of metadata.records) {
     const html = readFileSync(join(output, item.id + ".html"), "utf8");
-    if (!html.includes("<title>" + item.seo_title + "</title>") ||
-        !html.includes('name="description" content="' + item.seo_description.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '"')) {
+    if (!html.includes("<title>" + escapeHtml(item.seo_title) + "</title>") ||
+        !html.includes('name="description" content="' + escapeHtml(item.seo_description) + '"')) {
       throw new Error("Approved metadata not rendered for " + item.id);
     }
   }
