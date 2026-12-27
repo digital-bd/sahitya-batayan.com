@@ -8,8 +8,8 @@ Last checked: 2026-12-27
 | SEO field gap audit | Complete | 235 missing titles; 238 missing descriptions (2026-12-26 audit) |
 | Workspace branch | Complete | `seo/workspace-2026-12` |
 | Prompt and data schema | Complete | See `CLAUDE-PROMPT.md` and `templates/` |
-| Draft batches | In progress | 10 batch files; 70 Article IDs covered (70/250) |
-| Remaining SEO drafts | Pending | 180 records not yet drafted |
+| Draft batches | In progress | 11 batch files; 100 Article IDs covered (100/250) |
+| Remaining SEO drafts | Pending | 150 records not yet drafted |
 | Metadata QA report | Partial | See `reports/batch-review-001.md`; full 250-record QA not done |
 | Editorial approval | Pending | No draft is approved for publication |
 | Production implementation | Not authorized | Must remain separate; fresh permission required |
@@ -26,6 +26,15 @@ Last checked: 2026-12-27
 - `drafts/batch-008.json` — records 36–40
 - `drafts/batch-009.json` — records 41–70 (30 records)
 - `drafts/batch-010.json` — records 71–100 (30 records)
+- `drafts/batch-011.json` — records 101–130 (30 records)
+
+## QA cautions
+
+- Batch 011 flags `দুই আঙ্গুল দূরত্ব` for author-name spelling/identity reconciliation; the DB spelling `muhitul islam munna` is preserved pending confirmation.
+- `নিশিপদ্ম` book review has publication-history and edition details that require independent fact-checking before publication.
+- `কোথা আছো নওজোয়ান` is flagged for editorial review due to violent and religiously derogatory lines; the metadata summary avoids repeating those lines.
+- `ঘরের লক্ষী মেয়ে` is flagged for review because it presents a one-sided traditional gender-role framing.
+- `দেয়ালচিত্রের স্বপ্নরেখা` may allude to a specific historical event, but no event/date is inferred from the available text.
 
 ## QA cautions
 
