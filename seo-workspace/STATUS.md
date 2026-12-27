@@ -8,8 +8,8 @@ Last checked: 2026-12-27
 | SEO field gap audit | Complete | 235 missing titles; 238 missing descriptions (2026-12-26 audit) |
 | Workspace branch | Complete | `seo/workspace-2026-12` |
 | Prompt and data schema | Complete | See `CLAUDE-PROMPT.md` and `templates/` |
-| Draft batches | In progress | 8 batch files; 40 Article IDs covered (40/250) |
-| Remaining SEO drafts | Pending | 210 records not yet drafted |
+| Draft batches | In progress | 10 batch files; 70 Article IDs covered (70/250) |
+| Remaining SEO drafts | Pending | 180 records not yet drafted |
 | Metadata QA report | Partial | See `reports/batch-review-001.md`; full 250-record QA not done |
 | Editorial approval | Pending | No draft is approved for publication |
 | Production implementation | Not authorized | Must remain separate; fresh permission required |
@@ -24,6 +24,14 @@ Last checked: 2026-12-27
 - `drafts/batch-006.json` — next 5 records
 - `drafts/batch-007.json` — next 5 records
 - `drafts/batch-008.json` — records 36–40
+- `drafts/batch-009.json` — records 41–70 (30 records)
+- `drafts/batch-010.json` — records 71–100 (30 records)
+
+## QA cautions
+
+- Batch 009 includes `ছোট্ট শিফার অদৃশ্য কান্না`, `স্মৃতির আলপথ ধরে রূপসী হেমন্তে`, `আমাদের শৈশব`, `অনমিতা`, and `বাংলা সাহিত্য ও মানব মুক্তির অগ্নিশিখা; কাজী নজরুল ইসলাম` marked for manual review due to truncated text, category/taxonomy uncertainty, or factual quotation checks.
+- Batch 010 includes `রুক্ষতার চাদর সরিয়ে আসেনা শুভ্রাংশু,` and `শেষ আশ্রয়` as drafts needing full-text review; `প্রেমের টক্কর` and `আমাগো দ্যাশ` descriptions are based on retrieved opening portions only.
+- Duplicate-title cases such as `হেমন্তকাল` were disambiguated by author in the SEO title.
 
 ## QA cautions
 
