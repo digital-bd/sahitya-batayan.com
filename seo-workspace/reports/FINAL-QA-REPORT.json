@@ -13,9 +13,9 @@
     "descriptions_over_180": [],
     "descriptions_with_contact_or_url": [],
     "editorial_status_counts": {
-      "DRAFT": 208,
+      "DRAFT": 204,
       "KEEP_EXISTING": 7,
-      "APPROVED": 34,
+      "APPROVED": 38,
       "MANUAL_REVIEW_REQUIRED": 0,
       "EXCLUDED_EDITORIAL_POLICY": 1
     },
@@ -49,6 +49,7 @@
     "The editor/news preparer confirmed personal authorship of the original central notice for the Titumir College branch committee news; the final pending SEO metadata record was approved on that first-party confirmation. No source article or database content was changed.",
     "Manual-review batch 4: five records were checked against their complete published article texts; all five SEO metadata drafts were approved. The source article bodies and database rows remain unchanged.",
     "Manual-review batch 5: five complete published texts were checked; all five SEO drafts were approved. The 'নারী তুমি' metadata was worded as the poet's personal perspective rather than a universal claim about women. No source article or database row was changed.",
-    "Manual-review batch 6: five complete published poems were checked against source text; all five SEO drafts were approved. No source article or database row was changed."
+    "Manual-review batch 6: five complete published poems were checked against source text; all five SEO drafts were approved. No source article or database row was changed.",
+    "Manual-review batch 7: four new SEO drafts were checked against complete published texts and approved; the previously editor-approved 'নারী হলো কাল সাপিনী' record remains approved with critical, non-endorsing description. No source article or database row was changed."
   ]
 }
