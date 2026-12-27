@@ -8,19 +8,9 @@
     "duplicate_article_ids": [],
     "missing_required_fields": [],
     "duplicate_seo_titles": [],
-    "titles_over_70": [
-      {
-        "article": "কাটখাল উচ্চ বিদ্যালয়ে দ্বিতীয়বার সভাপতি নির্বাচিত অ্যাডভোকেট জসিম উদ্দিন রুবেল",
-        "length": 73
-      }
-    ],
+    "titles_over_70": [],
     "descriptions_under_80": [],
-    "descriptions_over_180": [
-      {
-        "article": "কাটখাল উচ্চ বিদ্যালয়ে দ্বিতীয়বার সভাপতি নির্বাচিত অ্যাডভোকেট জসিম উদ্দিন রুবেল",
-        "length": 213
-      }
-    ],
+    "descriptions_over_180": [],
     "descriptions_with_contact_or_url": [],
     "editorial_status_counts": {
       "DRAFT": 223,
@@ -38,12 +28,13 @@
   },
   "length_statistics": {
     "title_min": 36,
-    "title_max": 73,
+    "title_max": 67,
     "description_min": 95,
-    "description_max": 213
+    "description_max": 175
   },
   "important_limitations": [
-    "One Article ID discrepancy in batch 014 was detected during read-only database reconciliation and corrected.",
+    "Article IDs were reconciled against the 250 published database rows; one mistyped ID in batch 014 was corrected.",
+    "One source title contains an invisible Unicode formatting character; the displayed title text is preserved without that invisible character.",
     "The editor-confirmed category for 'শেষ বিকেলের রোদ' is গল্প; the live database category remains কবিতা. The draft records this exception and does not modify the database.",
     "Some drafts were created from retrieved opening excerpts rather than complete article bodies; the corresponding manual-review flags and notes must be respected.",
     "Metadata drafts are not approved for publication; no SEO values were written to Supabase or production."
