@@ -12,11 +12,11 @@ Last checked: 2026-12-27
 - SEO Descriptions under 80 characters: 0.
 - SEO Descriptions over 180 characters: 0.
 - Descriptions containing email addresses or URLs: 0.
-- Editorial status: DRAFT 120; KEEP_EXISTING 7; APPROVED 121; MANUAL_REVIEW_REQUIRED 1; EXCLUDED_EDITORIAL_POLICY 1.
+- Editorial status: DRAFT 98; KEEP_EXISTING 7; APPROVED 143; MANUAL_REVIEW_REQUIRED 1; EXCLUDED_EDITORIAL_POLICY 1.
 - Manual review batch 1 (5 records): all 5 SEO drafts approved.
 - Manual review batch 2 (5 records): 4 SEO drafts approved; 1 excluded from active SEO drafts on editorial-policy grounds.
 - Manual review batch 3 (10 records): all 10 SEO drafts approved after editor/notice-creator confirmation of the original central notice.
-- Remaining manual review queue: 1 active record (essay source/quotation verification). Next editorial QA batch: batch-012.
+- Remaining manual review queue: 1 active record (essay source/quotation verification). Next editorial QA batch: batch-013.
 
 - Manual review batch 4 (5 records): all 5 SEO drafts checked against complete source texts and approved.
 - Manual review batch 5 (5 records): all 5 SEO drafts checked against complete source texts and approved; wording for `নারী তুমি` explicitly frames the gendered viewpoint as the poet's perspective.
@@ -26,6 +26,7 @@ Last checked: 2026-12-27
 - Manual review batch 9 (30 records): all 30 SEO metadata drafts checked against complete source texts and approved.
 - Manual review batch 10 (30 records): all 30 SEO metadata drafts checked against available complete source texts and approved. A Tagore quotation wording variant in one source article is flagged for separate editorial correction.
 - Manual review batch 11 (30 records): all 25 previously draft records checked against complete source texts and approved; five earlier approvals retained. The full story `একরাত্রি` was checked through its ending.
+- Manual review batch 12 (30 records): all 23 remaining SEO drafts checked against complete source texts and approved; seven earlier approvals retained.
 
 ## Deliverables
 - `MASTER-SEO-DRAFTS.json` — consolidated active metadata drafts for 249 articles.
