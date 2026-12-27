@@ -8,8 +8,8 @@ Last checked: 2026-12-27
 | SEO field gap audit | Complete | 235 missing titles; 238 missing descriptions (2026-12-26 audit) |
 | Workspace branch | Complete | `seo/workspace-2026-12` |
 | Prompt and data schema | Complete | See `CLAUDE-PROMPT.md` and `templates/` |
-| Draft batches | In progress | 12 batch files; 130 Article IDs covered (130/250) |
-| Remaining SEO drafts | Pending | 120 records not yet drafted |
+| Draft batches | In progress | 13 batch files; 160 Article IDs covered (160/250) |
+| Remaining SEO drafts | Pending | 90 records not yet drafted |
 | Metadata QA report | Partial | See `reports/batch-review-001.md`; full 250-record QA not done |
 | Editorial approval | Pending | No draft is approved for publication |
 | Production implementation | Not authorized | Must remain separate; fresh permission required |
@@ -28,6 +28,14 @@ Last checked: 2026-12-27
 - `drafts/batch-010.json` — records 71–100 (30 records)
 - `drafts/batch-011.json` — records 101–130 (30 records)
 - `drafts/batch-012.json` — records 131–160 (30 records)
+- `drafts/batch-013.json` — records 161–190 (30 records)
+
+## QA cautions
+
+- Batch 013 was drafted from the published article list and available opening text. The author field `শিক্ষিত মানুষ` is a generic contributor label (শিক্ষার্থী, ইডেন মহিলা কলেজ); preserve it as supplied, do not invent a personal name.
+- `ভাত`, `হতভাগা জান্নাত`, `খোলা দরজার ওপাশে`, `মৃতছায়া`, and `স্বপ্নে দেখা সেই মেয়ে` are stories; SEO descriptions summarize only the retrieved story openings/known themes and should be checked against full published text if later edited.
+- `ডেঙ্গু মশার সভা` describes mosquito-borne disease prevention; description is limited to eliminating standing water and does not repeat unsafe claims about insecticide.
+- `কৈশোরের অসমাপ্ত খাতা` concerns child marriage and girls' education; metadata reflects the article's advocacy theme.
 
 ## QA cautions
 
