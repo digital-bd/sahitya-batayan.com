@@ -12,18 +12,19 @@ Last checked: 2026-12-27
 - SEO Descriptions under 80 characters: 0.
 - SEO Descriptions over 180 characters: 0.
 - Descriptions containing email addresses or URLs: 0.
-- Editorial status: DRAFT 180; KEEP_EXISTING 7; APPROVED 61; MANUAL_REVIEW_REQUIRED 1; EXCLUDED_EDITORIAL_POLICY 1.
+- Editorial status: DRAFT 145; KEEP_EXISTING 7; APPROVED 96; MANUAL_REVIEW_REQUIRED 1; EXCLUDED_EDITORIAL_POLICY 1.
 - Manual review batch 1 (5 records): all 5 SEO drafts approved.
 - Manual review batch 2 (5 records): 4 SEO drafts approved; 1 excluded from active SEO drafts on editorial-policy grounds.
 - Manual review batch 3 (10 records): all 10 SEO drafts approved after editor/notice-creator confirmation of the original central notice.
-- Remaining manual review queue: 1 active record (essay source/quotation verification). Next editorial QA batch: batch-010.
+- Remaining manual review queue: 1 active record (essay source/quotation verification). Next editorial QA batch: batch-011.
 
 - Manual review batch 4 (5 records): all 5 SEO drafts checked against complete source texts and approved.
 - Manual review batch 5 (5 records): all 5 SEO drafts checked against complete source texts and approved; wording for `নারী তুমি` explicitly frames the gendered viewpoint as the poet's perspective.
 - Manual review batch 6 (5 records): all 5 SEO drafts checked against complete source texts and approved.
 - Manual review batch 7 (5 records): four new SEO drafts checked against complete source texts and approved; the previously editor-approved `নারী হলো কাল সাপিনী` entry remains approved with a critical, non-endorsing description.
 - Manual review batch 8 (5 records): four SEO drafts approved after full-text checks; `সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা` remains pending independent verification of direct quotations, publication details and page references.
-- Manual review batch 9 (25 records): 20 new SEO drafts checked against complete source texts and approved; previously approved entries were retained.
+- Manual review batch 9 (30 records): all 30 SEO metadata drafts checked against complete source texts and approved.
+- Manual review batch 10 (30 records): all 30 SEO metadata drafts checked against available complete source texts and approved. A Tagore quotation wording variant in one source article is flagged for separate editorial correction.
 
 ## Deliverables
 - `MASTER-SEO-DRAFTS.json` — consolidated active metadata drafts for 249 articles.
