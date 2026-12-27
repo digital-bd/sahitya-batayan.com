@@ -8,8 +8,8 @@ Last checked: 2026-12-27
 | SEO field gap audit | Complete | 235 missing titles; 238 missing descriptions (2026-12-26 audit) |
 | Workspace branch | Complete | `seo/workspace-2026-12` |
 | Prompt and data schema | Complete | See `CLAUDE-PROMPT.md` and `templates/` |
-| Draft batches | In progress | 13 batch files; 160 Article IDs covered (160/250) |
-| Remaining SEO drafts | Pending | 90 records not yet drafted |
+| Draft batches | In progress | 14 batch files; 190 Article IDs covered (190/250) |
+| Remaining SEO drafts | Pending | 60 records not yet drafted |
 | Metadata QA report | Partial | See `reports/batch-review-001.md`; full 250-record QA not done |
 | Editorial approval | Pending | No draft is approved for publication |
 | Production implementation | Not authorized | Must remain separate; fresh permission required |
@@ -29,6 +29,15 @@ Last checked: 2026-12-27
 - `drafts/batch-011.json` — records 101–130 (30 records)
 - `drafts/batch-012.json` — records 131–160 (30 records)
 - `drafts/batch-013.json` — records 161–190 (30 records)
+- `drafts/batch-014.json` — records 191–220 (30 records)
+
+## QA cautions
+
+- Batch 014 uses published status and original category/author fields as the source of truth. Duplicate generic titles (e.g. `শরৎ`, `শরৎকাল`) are disambiguated by author in the SEO title.
+- `ভুল বসন্ত` is stored in the কবিতা category although its retrieved content opens as prose fiction; preserve the published category pending any separate taxonomy decision.
+- `প্রথম প্রেম` is stored under খেলাধুলা and discusses Lionel Messi; SEO metadata reflects the sports content and does not silently reclassify it.
+- `কৃত্রিম বুদ্ধিমত্তা...` includes dated claims and references to external reports; factual claims and cited report versions should be reviewed separately if the article itself is updated.
+- `অধিকারের পাওনা` references real-world political events and named people; the description summarizes the published poem without adding casualty figures or unsupported details.
 
 ## QA cautions
 
