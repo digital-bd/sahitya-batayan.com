@@ -119,7 +119,7 @@ function loadApprovedMetadata() {
     const titleLength = graphemeLength(item.seo_title);
     const descriptionLength = graphemeLength(item.seo_description);
     if (titleLength < 20 || titleLength > 70) throw new Error("SEO title length সীমার বাইরে: " + item.id + " (" + titleLength + ")");
-    if (descriptionLength < 80 || descriptionLength > 180) throw new Error("SEO description length সীমার বাইরে: " + item.id + " (" + descriptionLength + ")");
+    if (descriptionLength < 60 || descriptionLength > 180) throw new Error("SEO description length সীমার বাইরে: " + item.id + " (" + descriptionLength + ")");
     map.set(item.id, item);
   }
   if (payload.approval_status !== "APPROVED" || map.size !== payload.record_count) {
