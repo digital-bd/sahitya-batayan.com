@@ -12,7 +12,8 @@ Last checked: 2026-12-27
 - SEO Descriptions under 80 characters: 0.
 - SEO Descriptions over 180 characters: 0.
 - Descriptions containing email addresses or URLs: 0.
-- Editorial status: DRAFT 223; KEEP_EXISTING 7; MANUAL_REVIEW_REQUIRED 20.
+- Editorial status: DRAFT 223; KEEP_EXISTING 7; APPROVED 5; MANUAL_REVIEW_REQUIRED 15.
+- Manual review batch 1 (5 records): full source text checked; all 5 SEO drafts approved by user and recorded in workspace. No database or production metadata changed.
 - Manual review required: 20.
 - Metadata length range: titles 36–67 characters; descriptions 95–175 characters.
 
