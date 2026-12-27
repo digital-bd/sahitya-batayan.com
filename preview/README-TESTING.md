@@ -1,11 +1,16 @@
 # সাহিত্য বাতায়ন — Redesign Preview QA
 
-এই শাখার `preview/` ডিরেক্টরিতে চারটি স্বতন্ত্র নকশার নমুনা আছে:
-- `homepage-mockup.html`
-- `article-mockup.html`
-- `category-mockup.html`
-- `author-profile-mockup.html`
-- `shared-preview.css`
+এই শাখার `preview/` ডিরেক্টরিতে নয়টি স্বতন্ত্র নকশার পৃষ্ঠা আছে:
+- `homepage-mockup.html` — প্রচ্ছদ
+- `article-mockup.html` — একক লেখা
+- `category-mockup.html` — বিভাগ ও উপবিভাগ
+- `author-profile-mockup.html` — লেখক পরিচিতি
+- `search-results-mockup.html` — অনুসন্ধান ফলাফল
+- `writer-corner-mockup.html` — লেখক কর্নার ও Free Approval
+- `epaper-mockup.html` — ই-পেপার
+- `notices-mockup.html` — নোটিশ
+- `admin-mockup.html` — ১১টি প্রশাসনিক workspace
+- Shared assets: `shared-preview.css`, `shared-controls.css`, `shared-preview.js`, `category-data.js` এবং সংশ্লিষ্ট page-specific CSS/JS।
 
 ## গুরুত্বপূর্ণ সীমা
 এগুলো এখনো মূল সাইটের `index.html`, `site.js`, `style.css`, `writer.html` বা Supabase-এর সঙ্গে সংযুক্ত নয়। নমুনা লেখা/লেখক-তথ্য বাস্তব ডেটা নয়। চারটি HTML-এ `noindex,nofollow` রাখা হয়েছে। কোনো production ফাইল পরিবর্তন করা হয়নি।
@@ -27,7 +32,7 @@
 - Browser visual testing এই branch review-এ করা হয়নি।
 
 ## Phase 1 — Shared Foundation (implemented on preview branch)
-- Added one reusable logo slot at `preview/assets/sahityabatayan-logo.png` (optional file path). Until the official PNG is uploaded, the visible fallback remains **“সা”**. Uploading the logo to this exact path later replaces the fallback automatically; no HTML edits should be needed.
+- Official Sahitya Batayan logo is present at `preview/assets/sahityabatayan-logo.webp` and is used by the preview mastheads and Admin preview. Keep this exact approved asset; do not replace it with a text placeholder.
 - Added shared header controls and `shared-preview.js` for mobile navigation, page-local preview search, and theme switching. These interactions are mockup-only and do not call Supabase.
 - All four mockups now load the local `shared-preview.css`; the Category and Author Profile pages no longer depend on raw.githubusercontent.com for their shared stylesheet.
 - The original page-specific content order and sample layout are retained. No production files or database objects were changed.
@@ -140,3 +145,32 @@
 - Admin image fields: article cover, notice image, advertisement image and book cover now accept direct local image selection as well as the existing URL option; e-paper cover selection has an in-browser preview. Selected image names and local previews are UI-only. No binary file is uploaded to Supabase/Storage or persisted as a real asset.
 - Admin category selects load the canonical `category-data.js` taxonomy: 9 primary groups and 107 subcategory entries. The article and book category selectors use the same exact group/item labels and values; no taxonomy edits were made.
 - Browser recheck required after hard refresh: verify category option counts, image selection previews, form reset/edit behavior, and all 11 tab interactions. Static/source checks do not replace this browser QA.
+
+
+## Final handoff status — ২৮ ডিসেম্বর ২০২৬
+
+### Scope and protection
+- এই কাজের অনুমোদিত scope কেবল `redesign/homepage-mockup` branch-এর `preview/` directory।
+- `main`, Production, SEO PR #3 / `seo/implementation-2026-12`, Supabase/Database, DNS, Hosting এবং Cloudflare Worker এই কাজের বাইরে; এগুলো পরিবর্তন করা হয়নি।
+- Mockup-এর প্রতিটি পৃষ্ঠা `noindex,nofollow` থাকবে। কোনো preview data-কে live content বা live admin action হিসেবে দেখানো যাবে না।
+
+### Source-level QA checklist
+- [x] নয়টি preview page-এর পৃথক HTML entry point আছে।
+- [x] Official logo asset path: `assets/sahityabatayan-logo.webp`।
+- [x] Admin workspace: ১১টি tab/panel mapping; sample-only actions।
+- [x] Canonical taxonomy: ৯টি প্রধান বিভাগ / ১০৭টি উপবিভাগ; taxonomy source অপরিবর্তিত।
+- [x] Article preview: sample reactions, share, print, font-size এবং moderation-pending comment/reply UI।
+- [x] Writer Corner / Free Approval, E-paper, Notices, Search, Category এবং Author Profile preview routes।
+- [x] Preview-only forms/data; live Supabase/API/Storage operation নয়।
+- [x] Preview pages-এ `noindex,nofollow` নির্দেশনা।
+
+### Browser QA — এখনও অসম্পূর্ণ
+নিচের পরীক্ষাগুলো বাস্তব browser-এ চালানো ও visually inspect করা ছাড়া PASS ঘোষণা করা যাবে না:
+- [ ] 360, 390, 768, 1024 ও 1366 CSS-pixel viewport-এ প্রতিটি page-এর visual layout/overflow।
+- [ ] Touch navigation, drawer open/close, search, theme toggle এবং keyboard focus order।
+- [ ] Admin-এর ১১টি tab, form validation, create/edit/reset, image preview এবং sessionStorage behavior।
+- [ ] Article reactions, share handoff, print dialog/output এবং comment/reply demo।
+- [ ] Category/search filters, Writer Corner links, E-paper archive/reader controls এবং Notice filters/details।
+- [ ] Screen-reader/keyboard accessibility এবং multi-tab/session behavior।
+
+**সতর্কতা:** এই repository connector-এর মাধ্যমে source inspection ও Git commit করা যায়, কিন্তু এই কাজের পরিবেশে branch preview-কে বাস্তব browser-এ render করে viewport screenshot, touch interaction, print dialog বা screen-reader test চালানোর browser-control সুবিধা নেই। তাই source-level QA-কে PASS বলা যায়; real-browser QA-কে PASS বলা যাবে না। Mockup-কে পূর্ণ QA-passed বা Production-ready হিসেবে চিহ্নিত করা হয়নি। Browser QA সম্পন্ন না হওয়া পর্যন্ত এটি preview/design-complete candidate হিসেবেই থাকবে।
