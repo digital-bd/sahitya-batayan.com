@@ -16,7 +16,7 @@ Last checked: 2026-12-27
 - Manual review batch 1 (5 records): all 5 SEO drafts approved.
 - Manual review batch 2 (5 records): 4 SEO drafts approved; 1 excluded from active SEO drafts on editorial-policy grounds.
 - Manual review batch 3 (10 records): all 10 SEO drafts approved after editor/notice-creator confirmation of the original central notice.
-- Remaining manual review queue: 3 active records (essay quotation/source verification; one story title/content mismatch; one school committee election primary-source check). Next editorial QA batch: none; all 15 source batches and residual draft records have been reviewed.
+- Remaining manual review queue: 3 active records — `সৈয়দ আলী আহসান: প্রকৃতি ও স্বদেশ ভাবনা` (exact quotations, cited works/editions, page numbers and secondary attribution need verification); `স্বপ্নে দেখা সেই মেয়ে` (the 4,830-character published text concerns Alom Sheikh, Arpita and her elderly grandmother, while the title promises a different story); `কাটখাল উচ্চ বিদ্যালয়ে দ্বিতীয়বার সভাপতি নির্বাচিত অ্যাডভোকেট জসিম উদ্দিন রুবেল` (second-term election claim needs signed committee/election evidence). Next editorial QA batch: none; all 15 source batches and residual draft records have been reviewed.
 
 - Manual review batch 4 (5 records): all 5 SEO drafts checked against complete source texts and approved.
 - Manual review batch 5 (5 records): all 5 SEO drafts checked against complete source texts and approved; wording for `নারী তুমি` explicitly frames the gendered viewpoint as the poet's perspective.
