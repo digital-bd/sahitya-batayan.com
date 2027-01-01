@@ -132,6 +132,8 @@
 (function(){
   'use strict';
   function initLiveMasthead(){
+    var dateNode=document.querySelector('[data-sb-date]');
+    if(dateNode)dateNode.textContent=new Intl.DateTimeFormat('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date());
     var menuButton=document.getElementById('menuBtn');
     var drawer=document.getElementById('drawer');
     var overlay=document.getElementById('dovl');
@@ -234,17 +236,19 @@
       window.location.href='search-results-mockup.html?q='+encodeURIComponent(query);
     });
 
-    if(themeButton){
-      var savedTheme=null;
-      try{savedTheme=window.localStorage.getItem('sb-preview-theme');}catch(ignore){}
-      if(savedTheme==='dark')document.body.classList.add('preview-dark');
-      themeButton.setAttribute('aria-pressed',document.body.classList.contains('preview-dark')?'true':'false');
-      themeButton.addEventListener('click',function(){
-        var dark=document.body.classList.toggle('preview-dark');
-        themeButton.setAttribute('aria-pressed',dark?'true':'false');
+    var themeButtons=['themeBtn','drawerTheme','topThemeBtn'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+    var savedTheme=null;
+    try{savedTheme=window.localStorage.getItem('sb-preview-theme');}catch(ignore){}
+    if(savedTheme==='dark')document.body.classList.add('preview-dark');
+    themeButtons.forEach(function(button){
+      button.setAttribute('aria-pressed',document.body.classList.contains('preview-dark')?'true':'false');
+      button.addEventListener('click',function(){
+        var dark=!document.body.classList.contains('preview-dark');
+        document.body.classList.toggle('preview-dark',dark);
+        themeButtons.forEach(function(control){control.setAttribute('aria-pressed',dark?'true':'false');});
         try{window.localStorage.setItem('sb-preview-theme',dark?'dark':'light');}catch(ignore){}
       });
-    }
+    });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLiveMasthead);
   else initLiveMasthead();
