@@ -1,80 +1,130 @@
 # সাহিত্য বাতায়ন — Feature Parity Review
-তারিখ: ২৩ ডিসেম্বর ২০২৬
-পরিধি: কেবল `redesign/homepage-mockup` শাখার চারটি Preview Mockup বনাম `main` শাখার বিদ্যমান পাবলিক পেজের কোড-পাঠভিত্তিক তুলনা।
-সীমা: এটি source inspection; বাস্তব ব্রাউজার, Supabase, admin panel বা live data দিয়ে end-to-end পরীক্ষা নয়। কোনো production file, database, hosting, DNS বা Search Console পরিবর্তন করা হয়নি।
 
-## ১. সারসংক্ষেপ
+সর্বশেষ হালনাগাদ: ১ জানুয়ারি ২০২৭  
+পরিধি: `redesign/homepage-mockup` শাখার Preview UI, পূর্ববর্তী Phase 4–6 বাস্তবায়ন-নোট এবং উপলভ্য source-level verification।  
+উদ্দেশ্য: মকআপকে মূল সাইটে নেওয়ার আগে কোন UI প্রস্তুত, কোনটির backend integration বাকি, আর কোনটির QA বাকি—তা আলাদা করে চিহ্নিত করা।  
+নিরাপত্তা-সীমা: এই নথি হালনাগাদ ছাড়া কোনো production file, `main` branch, Supabase/Database, Storage, Cloudflare Worker, DNS, Hosting বা Search Console পরিবর্তন করা হয়নি। মকআপের নকশা/লেআউট/ফিচারও পরিবর্তন করা হয়নি।
 
-চারটি নতুন মকআপে মূল কনটেন্টের কাঠামো এবং shared header/footer-এর ভিত্তি আছে। Article, Category ও Author Profile পেজে কিছু স্থানীয় UI interaction যোগ হয়েছে। তবে বর্তমান মকআপগুলো এখনো live site-এর feature-complete বিকল্প নয়। বিশেষ করে লেখার engagement/comment workflow, global search, writer workflow, e-paper, notices, ad placements, ticker এবং SEO/share-preview আচরণ পূর্ণভাবে প্রতিফলিত হয়নি।
+## ১. বর্তমান সারসংক্ষেপ
 
-**সিদ্ধান্ত:** নতুন ডিজাইনকে production-এ নেওয়ার আগে নিচের Must-have parity gap পূরণ এবং browser QA দরকার। এই রিপোর্টে কোনো gap-কে live implementation হিসেবে দাবি করা হয়নি।
+Phase 4–6-এ Article, Category, Author Profile, Search, Writer Corner, Free Approval, E-paper, Notices এবং Admin-এর জন্য উল্লেখযোগ্য Preview UI তৈরি হয়েছে। তাই প্রাথমিক Feature Parity তালিকার “অনুপস্থিত/অসম্পূর্ণ” চিহ্নগুলোকে বর্তমান অবস্থা হিসেবে ব্যবহার করা যাবে না। নিচের মূল্যায়নটি পরবর্তী Phase-গুলোর implementation note ও source-level checks মিলিয়ে হালনাগাদ করা হয়েছে।
 
-## ২. পেজভিত্তিক তুলনা
+**গুরুত্বপূর্ণ পার্থক্য:** Preview UI-তে কোনো control বা screen থাকা মানেই সেটি live data, authentication, database enforcement বা production service-এর সঙ্গে কাজ করছে—এমন নয়।
 
-| পেজ/অংশ | লাইভ সাইটে যাচাইকৃত সুবিধা | বর্তমান মকআপ | অবস্থা / করণীয় |
-|---|---|---|---|
-| Homepage | Hero/featured, recent, editor picks, poems, stories, category sections, all publications | Hero, recent, picks, poems, stories, category blocks, publication list | আংশিক; dynamic content ও সব section-এর data behaviour এখনো নেই |
-| Homepage navigation | Drawer, dynamic category groups, quick links, search, theme | Shared menu/search/theme controls | আংশিক; menu ও theme preview-only, search শুধু বর্তমান mockup-এর কনটেন্টে |
-| Homepage ticker | Site.js-এ scrolling/ticker renderer আছে | আলাদা ticker module/strip parity নিশ্চিত নয় | অনুপস্থিত/যাচাই বাকি |
-| Homepage ads | Top, mid, side, portrait, bottom ও book placement; active date filtering | Book/publication content block আছে; পূর্ণ ad slots নেই | Must-have gap |
-| Article content | Title, author, date, read-time, cover, formatted body, print header/footer | মূল article layout ও sample content আছে | আংশিক |
-| Article engagement | পাঁচ reaction: Love, Like, Care, Wow, Sad; view count | তিনটি local demo reaction | অসম্পূর্ণ; পাঁচটি reaction ও view-count presentation দরকার |
-| Article comments | Name/email/body submission, moderation status, approved public display, nested replies | Local demo comment form; no backend | UI আংশিক; threaded reply/status/approval display অনুপস্থিত |
-| Article sharing | Facebook, WhatsApp, Telegram, email, copy link | Copy-link demo | অসম্পূর্ণ; সব share target এবং canonical share URL design দরকার |
-| Article print & text | Print/PDF, print masthead/footer, persistent font-size controls | Print, local font size | আংশিক; print styling ও size reset/persistence মিলিয়ে নিতে হবে |
-| Related articles | Same-category and related group fallback, up to six | Related article list | দৃশ্যমান কাঠামো আছে; dynamic logic নেই |
-| Article SEO | Dynamic description, canonical route strategy, NewsArticle JSON-LD, share-page metadata | Mockup noindex; sample content | Preview-এ noindex ঠিক আছে; production integration আলাদা পর্যায়ে |
-| Category page | Live data-driven listing and navigation from categories | Sample card grid and local category filter | আংশিক; category counts, sorting, pagination, empty/loading states নেই |
-| Author profile | Author name, bio, stats, authored content concept | Profile summary, sample stats, cards, local filter | আংশিক; বাস্তব লেখক তথ্য/লেখার data contract যাচাই ও সংযোগ বাকি |
-| Writer corner | Signup, email verification, login/logout, draft/submission, status tracking, editorial note | Homepage CTA links to existing writer page | মকআপে পূর্ণ writer journey নেই; separate writer page-এ বর্তমান workflow আছে |
-| Free Approval | ৫টি editor-reviewed/published eligible writing-এর পর Admin grant; daily limit ১টি; database enforced | কেবল লেখক কর্নারের CTA | Must-have parity gap; নীতিমালা ও status UI স্পষ্টভাবে দেখাতে হবে, নিয়ম বদলানো যাবে না |
-| E-paper | HTML/PDF reader, PDF view/download, previous/next, fullscreen, archive, year/month/search filters | Homepage e-paper teaser/link only | Must-have gap; আলাদা E-paper page layout দরকার |
-| Notices | Active date window, priority order, image, body, file attachment | Homepage notice CTA/link only | Must-have gap; notice list/detail visual state দরকার |
-| Ads / book ads | Active date, placement, sponsored label, external link | Book/publication section | আংশিক; sponsor disclosure ও placement parity দরকার |
-| Global footer | About, contact, privacy, writer login, e-paper, notices, categories, social links | Shared footer base | আংশিক; সব route ও social destinations যাচাই করতে হবে |
+## ২. তিন-অবস্থার Feature Parity তালিকা
 
-## ৩. Live workflow-এর গুরুত্বপূর্ণ নিয়ম — অপরিবর্তনীয়
+### A. Preview UI Implemented — মকআপে UI/ডেমো আছে
 
-1. **Writer submission:** নিবন্ধন, ইমেইল যাচাই, লগইন, লেখা জমা, draft/status tracking এবং editorial note-এর বিদ্যমান workflow বজায় থাকবে।
-2. **Free Approval:** পাঁচটি যোগ্য সম্পাদক-অনুমোদিত/প্রকাশিত লেখা পূর্ণ হলে Admin অনুমোদন দিতে পারেন; সক্রিয় হলে দৈনিক সর্বোচ্চ একটি লেখা স্বপ্রকাশের নিয়ম থাকবে। ডেটাবেজের enforcement-ই চূড়ান্ত।
-3. **Comments:** পাঠক নাম, ইমেইল ও মন্তব্য জমা দিতে পারবেন; অনুমোদনের আগে public display নয়। Reply/thread এবং moderator status আচরণ অক্ষুণ্ণ রাখতে হবে।
-4. **Engagement:** Love, Like, Care, Wow, Sad এবং view count—সবগুলোই থাকবে। Preview demo count কখনো live count হিসেবে দেখানো যাবে না।
-5. **E-paper:** HTML ও PDF উভয় রিডার/ডাউনলোড, archive filters, previous/next এবং fullscreen সুবিধা বজায় রাখতে হবে।
-6. **Notices:** active date window, priority, image ও attachment behaviour বজায় রাখতে হবে।
-7. **Security:** role permissions, RLS, moderation ও Chief Admin-only delete নীতিতে এই redesign পর্যায়ে কোনো পরিবর্তন নয়।
+| ফিচার | বর্তমান যাচাইকৃত UI | সীমা/নোট |
+|---|---|---|
+| Homepage sections | Hero/featured, recent, editor picks, poetry, story, category, publication blocks | কনটেন্ট নমুনা; live dynamic data নয় |
+| Header/navigation | Shared menu, search entry, theme controls ও preview page navigation | Preview behaviour; production route integration আলাদা |
+| Homepage ticker | Latest-updates ticker, pause/resume, reduced-motion support | Sample/local content |
+| Homepage ad placements | top, side/in-content, portrait, bottom ও book placement placeholder | বিজ্ঞাপন inventory, date filtering, tracking বা live advertiser নেই |
+| Article reading | Breadcrumb, cover treatment, reading flow, topic/related links, author link | Sample article; পূর্ণ live article body/data নয় |
+| Article engagement | পাঁচ reaction: Love, Like, Care, Wow, Sad; sample-labelled view count | Local demo; live reaction/view count নয় |
+| Article comments | Comment form, approved sample comment, author reply, reply form, pending-moderation feedback | Local-only; বাস্তব moderation নয় |
+| Article sharing | Facebook, WhatsApp, Telegram, Email, Copy link | Browser handoff/production canonical URL এখনো QA বাকি |
+| Article reader tools | Font-size controls/reset, print layout, print masthead/footer | Browser print dialog বাস্তবে QA হয়নি |
+| Category | ৯টি প্রধান বিভাগ/১০৭টি উপবিভাগের taxonomy, Bengali search, clear/reset, count, empty state, sample cards, sorting | Pagination/loading ও live data আলাদা যাচাই/সংযোগ বাকি |
+| Author Profile | Sample identity, bio, stats, article list, category filter, navigation | বাস্তব লেখক/লেখার তথ্য নয় |
+| Search Results | Query-driven results page, sample title/body/topic/category/author matching, count ও empty state | সম্পূর্ণ global live search নয় |
+| Writer Corner | Login/registration views, dashboard, submission form, history/status, editorial note, profile preview | সবই local demo |
+| Free Approval | ৫/৫ progress, Admin grant/suspend preview, daily one-submission demo guard | SessionStorage demo; backend rule নয় |
+| E-paper | Reader shell, previous/next, online/PDF/fullscreen demo controls, archive search/filter | Sample issue; real PDF/Storage নয় |
+| Notices | Priority/filter, search, detail expansion, contact ও attachment-style UI | Sample notice; real attachment নয় |
+| Admin | ১১টি tab/panel; article queue/edit/status/archive/delete demo; notices, ads, e-paper, books/classics, comments, writers, Free Approval, editors workspaces | Local sessionStorage demo; live Admin action নয় |
+| Admin image fields | Local file selection ও browser preview; URL alternative | File upload/persistent Storage asset নয় |
+| Admin taxonomy | Article/book selectors-এ canonical ৯/১০৭ taxonomy | Source-level integration; browser reload QA বাকি |
 
-## ৪. SEO ও প্রকাশনা-সম্পর্কিত শর্ত
+### B. Backend Integration Pending — UI আছে বা specification আছে, কিন্তু live service সংযোগ বাকি
 
-- Preview pages-এ `noindex,nofollow` থাকবে।
-- Production migration-এর আগে canonical URL, dynamic meta description, Open Graph/share preview, NewsArticle JSON-LD, sitemap ও robots behaviour আলাদাভাবে যাচাই করতে হবে।
-- Existing article share-page URL strategy এবং Cloudflare Worker preview behaviour ভাঙা যাবে না।
-- Category/author/article internal links production route-এ যাওয়ার আগে route map নির্ধারণ করতে হবে।
+| ফিচার | কী সংযোগ/বাস্তবায়ন বাকি |
+|---|---|
+| Homepage content | Supabase/live source থেকে sections, latest/editor picks/category content আনা |
+| Navigation/search | Production route mapping এবং সব প্রকাশিত লেখা নিয়ে global search/index |
+| Ticker | Live latest updates data source |
+| Advertisements | Live ad records, active-date filtering, placement rendering, sponsored disclosure ও প্রয়োজনীয় tracking |
+| Article | Live article data, canonical URL, dynamic metadata/JSON-LD ও share-preview handoff |
+| Reactions/views | Database-backed reaction ও view-count behaviour |
+| Comments | Real submission, pending/approved/rejected moderation, threaded replies ও privacy rules |
+| Related articles | Live category/related fallback logic |
+| Category | Live category listing, counts, pagination/loading এবং production routes |
+| Author Profile | Real author identity, biography, statistics, authored articles ও stable route/data contract |
+| Writer Corner | Existing registration/email verification/login/session, submission, draft/status ও editorial-note workflow-এর সঙ্গে UI সংযোগ |
+| Free Approval | Admin approval, eligibility count ও দৈনিক সীমার database/RPC enforcement |
+| E-paper | Real issue records, HTML/PDF reader/download, file proxy/Storage, archive filters |
+| Notices | Live notice records, active-date/priority logic, image ও attachment storage |
+| Admin | Real authentication, role/permission checks, RLS-protected CRUD, moderation and audit-safe actions |
+| Admin uploads | Supabase Storage upload, validation, persistence and secure file paths |
+| Footer/social | Verified official social destinations এবং production route validation |
 
-## ৫. অগ্রাধিকারভিত্তিক পরবর্তী কাজ
+### C. Browser QA Pending — বাস্তব ব্রাউজারে যাচাই বাকি
 
-### P0 — ডিজাইন ও ফিচার পারিটি
-- Article: পাঁচ reaction, view count, nested comments/reply states, complete share tools, print typography.
-- Homepage: ticker, ad placements, book ads এবং সব quick-link destination.
-- Writer corner: signup/login/submission/status/Free Approval journey-এর design specification.
-- E-paper ও Notices-এর পৃথক page mockup/section specification.
+| পরীক্ষার ক্ষেত্র | প্রয়োজনীয় যাচাই |
+|---|---|
+| Responsive layout | 360, 390, 768, 1024 ও 1366 CSS-pixel viewport-এ overflow, spacing ও layout |
+| Navigation | Drawer open/close, internal links, search submit, theme toggle |
+| Article | Reactions, share handoff, font controls, print dialog/output, comments/replies demo |
+| Category/Search | Search, sorting, clear/reset, empty state, pagination থাকলে সেটি |
+| Writer/Admin | Forms, validation, tab switching, deep links, sessionStorage state, image preview |
+| E-paper/Notices | Archive filters, previous/next, fullscreen, PDF action state, notice search/detail |
+| Accessibility | Keyboard traversal, visible focus, semantic structure ও screen-reader review |
+| Release safety | Broken links/assets, noindex/nofollow, production route map ও preview/live separation |
 
-### P1 — Listing ও discovery
-- Category sort, pagination, counts, empty/loading states.
-- Author profile-এর real-data fields, authored article list ও profile navigation.
-- Global search result state; শুধু current mockup-এর local search নয়।
+**পরীক্ষার সততা:** Source-level checks সফল হওয়া browser QA পাস হওয়ার সমান নয়। বাস্তব browser rendering, touch, print dialog ও screen-reader পরীক্ষা না হওয়া পর্যন্ত Browser QA status Pending থাকবে।
 
-### P2 — Release readiness
-- 360, 390, 768, 1024, 1366px browser QA.
-- Keyboard/accessibility, broken-link, print preview ও noindex checks.
-- Preview-vs-live route map এবং production parity checklist.
+## ৩. অপরিবর্তনীয় production workflow ও নীতিমালা
 
-## ৬. যাচাইয়ের সীমাবদ্ধতা
+1. Writer submission-এর বিদ্যমান registration, email verification, login, draft/status tracking ও editorial note workflow অক্ষুণ্ণ থাকবে।
+2. Free Approval: পাঁচটি যোগ্য সম্পাদক-অনুমোদিত/প্রকাশিত লেখা পূর্ণ হলে Admin অনুমোদন দিতে পারেন; সক্রিয় হলে দৈনিক সর্বোচ্চ একটি লেখা স্বপ্রকাশের নিয়ম থাকবে। Database enforcement-ই চূড়ান্ত।
+3. Comments: নাম, ইমেইল ও মন্তব্য জমা; অনুমোদনের আগে public display নয়; reply/thread ও moderator status বজায় থাকবে। Public thread-এ email প্রকাশ নয়।
+4. Engagement: Love, Like, Care, Wow, Sad এবং view count থাকবে। Preview sample count-কে live count বলা যাবে না।
+5. E-paper: HTML/PDF reader ও download, archive filters, previous/next, fullscreen এবং বিদ্যমান file-proxy/storage behaviour অক্ষুণ্ণ থাকবে।
+6. Notices: active date window, priority, image ও attachment behaviour বজায় থাকবে।
+7. Security: role permissions, RLS, moderation এবং Chief Admin-only delete নীতিতে অনুমোদন ছাড়া পরিবর্তন নয়।
+8. বিজ্ঞাপনের placement key অপরিবর্তিত: `top`, `side`, `portrait`, `bottom`, `book`।
+9. বিদ্যমান article URL, SEO fields, share URL strategy, Cloudflare Worker behaviour ও internal links ভাঙা যাবে না। `writer.html`-এর SEO fields অপরিবর্তিত থাকবে।
 
-এই review-তে `main` branch-এর `index.html`, `site.js`, `style.css`, `writer.html`, `epaper.html`, `notices.html` এবং চারটি preview HTML/JS/CSS source পর্যালোচনা করা হয়েছে। Admin-এর সব tab, database schema/RPC, live RLS policy, real user states এবং actual mobile rendering এই পর্যায়ে পুনরায় পরীক্ষা করা হয়নি। তাই সেসব বিষয়ে অনুমান করে সিদ্ধান্ত দেওয়া হয়নি।
+## ৪. আজকের চূড়ান্তকরণ: একে একে কাজের ক্রম
 
-## ৭. পরবর্তী বাস্তবায়নের প্রস্তাব
+প্রতিটি ধাপ আলাদাভাবে যাচাই করে তারপর পরের ধাপে যাওয়া হবে। কোনো ধাপে design/layout পরিবর্তন স্বয়ংক্রিয়ভাবে করা হবে না।
 
-পরবর্তী নিরাপদ ধাপ হবে P0-এর Article mockup parity সম্পন্ন করা, তারপর Homepage ticker/ad placement, এরপর Writer/E-paper/Notices-এর পৃথক UI specification। প্রতিটি ধাপে শুধু preview branch-এ কাজ হবে; production integration আলাদা অনুমোদন ছাড়া হবে না।
+1. **Phase A — Preview UI inventory:** নয়টি preview page, সব প্রধান control, route/link এবং parity status-এর source-level পুনরায় মিল।
+2. **Phase B — Category/Search/Author:** sorting, pagination, loading state, search scope ও author data contract-এর প্রকৃত অবস্থা আলাদা করে যাচাই।
+3. **Phase C — Article/Homepage:** engagement, comments, share, print, ticker, ad placements ও quick links যাচাই।
+4. **Phase D — Writer/Free Approval:** existing live workflow-এর সঙ্গে field-by-field ও rule-by-rule parity যাচাই।
+5. **Phase E — E-paper/Notices/Admin:** live features, file/storage behaviour, permissions ও Admin workflows-এর parity যাচাই।
+6. **Phase F — Browser QA:** বাস্তব browser access পাওয়া গেলে নির্ধারিত viewport ও interaction test; না পাওয়া গেলে স্পষ্টভাবে Blocked/Pending হিসেবে নথিভুক্ত।
+7. **Phase G — Production migration readiness:** route map, data mapping, SEO/share, security, rollback plan ও deployment checklist। এটি আলাদা অনুমোদন ছাড়া শুরু হবে না।
+
+প্রতিটি কাজের ফল হবে: **Verified / Pending / Blocked / Not Applicable**। যেটি বর্তমান পরিবেশে সম্ভব নয়, সেটি বাদ দেওয়া হবে না; কারণ ও প্রয়োজনীয় access/tool উল্লেখ করে Pending বা Blocked রাখা হবে।
+
+## ৫. Scope ও সীমাবদ্ধতা
+
+- এই review কেবল mockup branch-এর preview ও উপলভ্য source-level evidence নিয়ে।
+- Preview forms/actions-এর local/sessionStorage state-কে live backend capability হিসেবে গণ্য করা হয়নি।
+- Real Supabase schema/RPC/RLS, production user states, actual uploads, real email verification এবং live browser behaviour এই নথি থেকে PASS ঘোষণা করা যাবে না।
+- Browser-control সুবিধা না থাকলে viewport screenshot, touch, print dialog বা screen-reader test সম্পন্ন হয়েছে বলে দাবি করা যাবে না।
+- Production, `main`, Supabase, Storage, Cloudflare Worker, DNS, Hosting ও Search Console পরিবর্তন এই review-এর অংশ নয়।
+
+## ৬. Release gate — মূল সাইটে নেওয়ার আগে
+
+Mockup-এর design freeze অক্ষুণ্ণ রেখে নিচের সব বিষয় যাচাই করতে হবে:
+- [ ] Feature parity status প্রতিটি পৃষ্ঠায় Verified/Pending/Blocked হিসেবে চিহ্নিত।
+- [ ] Live backend integration plan ও data mapping প্রস্তুত।
+- [ ] Writer, comments, Free Approval, Admin permissions ও Chief Admin-only delete policy যাচাইকৃত।
+- [ ] E-paper, notices, ad placements ও uploads-এর storage/path behaviour যাচাইকৃত।
+- [ ] SEO, canonical, Open Graph, JSON-LD, sitemap, robots ও share preview যাচাইকৃত।
+- [ ] Responsive/browser/accessibility QA সম্পন্ন অথবা স্পষ্ট blocker নথিভুক্ত।
+- [ ] Rollback ও production deployment plan প্রস্তুত।
+- [ ] Production-এ নেওয়ার আগে পৃথক ও স্পষ্ট অনুমোদন পাওয়া।
+
+---
+
+## Historical implementation log
+
+নিচের নোটগুলো পূর্ববর্তী Phase-গুলোর কাজের ইতিহাস। এগুলো বর্তমান status table-এর বিকল্প নয়; কোনো পুরোনো “অসম্পূর্ণ” মন্তব্য বর্তমান অবস্থা বোঝাতে ব্যবহার করা যাবে না।
 
 ## Article Mockup P0 implementation update — ২৩ ডিসেম্বর ২০২৬
 Article preview source now includes all five reaction choices, one-at-a-time local selection, five share targets, copy-link, sample-labelled view count, print masthead/footer, font-size reset, approved sample comment and author-reply display, reply submission UI, and pending-moderation feedback. These are mockup-only and do not persist or call Supabase. Status: **preview UI implemented; browser QA and live integration not done**.
